@@ -14,4 +14,7 @@ export const paths = {
   inventoryDir: data('inventory'),
   inventorySchema: data('inventory', 'inventory.schema.json'),
   mechanicsDir: data('mechanics'),
+  resultsDir: data('results'),
+  sampleResults: data('results', 'sample.json'),
+  resultsSchema: data('results', 'results.schema.json'),
 };

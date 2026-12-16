@@ -15,6 +15,7 @@ import { computeCp, InventorySchema, validateInventory, type Inventory } from '.
 import { formatJson } from '../src/data/json-format.ts';
 import { guessSpeciesId, listSeasons, loadLineups, normalizeLineups, parseLeekduckLineups } from '../src/data/lineups.ts';
 import { listMechanicsProfiles, loadMechanics, rocketCpm } from '../src/data/mechanics.ts';
+import { crossCheckResults, loadResults, ResultsFileSchema } from '../src/data/results.ts';
 import { paths } from '../src/data/paths.ts';
 
 const fixture = (name: string) => readFileSync(path.join(import.meta.dirname, 'fixtures', name), 'utf8');
@@ -175,6 +176,32 @@ describe('mechanics profiles', () => {
     for (const key of ['damage', 'shadow', 'rocketStats.formula', 'npc.pauseTurns', 'wallClock']) {
       expect(sources[key]?.refs.length, key).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('results contract', () => {
+  const lineups = loadLineups();
+
+  it('loads results (or the sample) that agree with the lineup snapshot', () => {
+    const results = loadResults(lineups.season);
+    expect(crossCheckResults(results, lineups)).toEqual([]);
+  });
+
+  it('flags wrong team sizes and misaligned matchups', () => {
+    const sample = ResultsFileSchema.parse(JSON.parse(readFileSync(paths.sampleResults, 'utf8')));
+    const team = sample.rockets[0]!.yours!;
+    const broken = {
+      ...sample,
+      rockets: [
+        {
+          ...sample.rockets[0]!,
+          yours: { ...team, attackers: [team.attackers[0]!], matchups: [team.matchups[1]!, team.matchups[0]!, team.matchups[2]!] },
+        },
+      ],
+    };
+    const issues = crossCheckResults(broken, lineups);
+    expect(issues).toContainEqual(expect.stringContaining('1 attackers, expected 2'));
+    expect(issues).toContainEqual(expect.stringContaining('slot 1: matchups'));
   });
 });
 

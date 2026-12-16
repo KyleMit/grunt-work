@@ -1,5 +1,393 @@
 {
   "$schema": "./inventory.schema.json",
   "version": 1,
-  "pokemon": []
+  "pokemon": [
+    {
+      "id": "reshiram-shadow-1",
+      "speciesId": "reshiram",
+      "variant": "shadow",
+      "level": 45,
+      "ivs": { "atk": 15, "def": 9, "hp": 15 },
+      "cp": 4240,
+      "fastMove": "FIRE_FANG",
+      "chargedMoves": ["FUSION_FLARE", "CRUNCH"]
+    },
+    {
+      "id": "annihilape-1",
+      "speciesId": "annihilape",
+      "variant": "normal",
+      "level": 50,
+      "ivs": { "atk": 14, "def": 14, "hp": 12 },
+      "cp": 3648,
+      "fastMove": "LOW_KICK",
+      "chargedMoves": ["RAGE_FIST", "NIGHT_SLASH"],
+      "notes": "Lucky."
+    },
+    {
+      "id": "dragonite-shadow-1",
+      "speciesId": "dragonite",
+      "variant": "shadow",
+      "level": 48,
+      "ivs": { "atk": 15, "def": 12, "hp": 13 },
+      "cp": 4138,
+      "fastMove": "DRAGON_BREATH",
+      "chargedMoves": ["THUNDER_PUNCH", "SUPER_POWER"]
+    },
+    {
+      "id": "kartana-1",
+      "speciesId": "kartana",
+      "variant": "normal",
+      "level": 46.5,
+      "ivs": { "atk": 13, "def": 12, "hp": 15 },
+      "cp": 3931,
+      "fastMove": "RAZOR_LEAF",
+      "chargedMoves": ["LEAF_BLADE", "SACRED_SWORD"],
+      "notes": "Lucky."
+    },
+    {
+      "id": "hydreigon-shadow-1",
+      "speciesId": "hydreigon",
+      "variant": "shadow",
+      "level": 50,
+      "ivs": { "atk": 13, "def": 13, "hp": 15 },
+      "cp": 4048,
+      "fastMove": "BITE",
+      "chargedMoves": ["BRUTAL_SWING", "FLY"]
+    },
+    {
+      "id": "chandelure-shadow-1",
+      "speciesId": "chandelure",
+      "variant": "shadow",
+      "level": 50,
+      "ivs": { "atk": 15, "def": 9, "hp": 11 },
+      "cp": 3595,
+      "fastMove": "ASTONISH",
+      "chargedMoves": ["FLAME_CHARGE", "SHADOW_BALL"]
+    },
+    {
+      "id": "thundurus-therian-1",
+      "speciesId": "thundurus_therian",
+      "variant": "normal",
+      "level": 27,
+      "ivs": { "atk": 15, "def": 15, "hp": 12 },
+      "cp": 2802,
+      "fastMove": "VOLT_SWITCH",
+      "chargedMoves": ["WILDBOLT_STORM"],
+      "notes": "Lucky."
+    },
+    {
+      "id": "rampardos-shadow-1",
+      "speciesId": "rampardos",
+      "variant": "shadow",
+      "level": 50,
+      "ivs": { "atk": 15, "def": 2, "hp": 10 },
+      "cp": 3489,
+      "fastMove": "SMACK_DOWN",
+      "chargedMoves": ["ROCK_SLIDE", "FLAMETHROWER"]
+    },
+    {
+      "id": "raikou-shadow-1",
+      "speciesId": "raikou",
+      "variant": "shadow",
+      "level": 41.5,
+      "ivs": { "atk": 12, "def": 9, "hp": 13 },
+      "cp": 3411,
+      "fastMove": "THUNDER_SHOCK",
+      "chargedMoves": ["WILD_CHARGE"]
+    },
+    {
+      "id": "gardevoir-shadow-1",
+      "speciesId": "gardevoir",
+      "variant": "shadow",
+      "level": 50,
+      "ivs": { "atk": 14, "def": 15, "hp": 13 },
+      "cp": 3464,
+      "fastMove": "CHARM",
+      "chargedMoves": ["DAZZLING_GLEAM", "SHADOW_BALL"]
+    },
+    {
+      "id": "darkrai-shadow-1",
+      "speciesId": "darkrai",
+      "variant": "shadow",
+      "level": 39.5,
+      "ivs": { "atk": 11, "def": 15, "hp": 14 },
+      "cp": 3653,
+      "fastMove": "SNARL",
+      "chargedMoves": ["FOUL_PLAY"]
+    },
+    {
+      "id": "metagross-shadow-1",
+      "speciesId": "metagross",
+      "variant": "shadow",
+      "level": 49,
+      "ivs": { "atk": 15, "def": 7, "hp": 14 },
+      "cp": 4155,
+      "fastMove": "BULLET_PUNCH",
+      "chargedMoves": ["METEOR_MASH", "PSYCHIC"]
+    },
+    {
+      "id": "sneasler-1",
+      "speciesId": "sneasler",
+      "variant": "normal",
+      "level": 46.5,
+      "ivs": { "atk": 14, "def": 13, "hp": 12 },
+      "cp": 3435,
+      "fastMove": "POISON_JAB",
+      "chargedMoves": ["AERIAL_ACE", "X_SCISSOR"],
+      "notes": "Lucky."
+    },
+    {
+      "id": "tyranitar-shadow-1",
+      "speciesId": "tyranitar",
+      "variant": "shadow",
+      "level": 36,
+      "ivs": { "atk": 15, "def": 10, "hp": 13 },
+      "cp": 3559,
+      "fastMove": "SMACK_DOWN",
+      "chargedMoves": ["STONE_EDGE"]
+    },
+    {
+      "id": "darmanitan-standard-shadow-1",
+      "speciesId": "darmanitan_standard",
+      "variant": "shadow",
+      "level": 41.5,
+      "ivs": { "atk": 13, "def": 6, "hp": 13 },
+      "cp": 3018,
+      "fastMove": "FIRE_FANG",
+      "chargedMoves": ["OVERHEAT", "ROCK_SLIDE"]
+    },
+    {
+      "id": "xurkitree-1",
+      "speciesId": "xurkitree",
+      "variant": "normal",
+      "level": 38,
+      "ivs": { "atk": 13, "def": 12, "hp": 12 },
+      "cp": 3739,
+      "fastMove": "THUNDER_SHOCK",
+      "chargedMoves": ["DISCHARGE"],
+      "notes": "Lucky."
+    },
+    {
+      "id": "excadrill-shadow-1",
+      "speciesId": "excadrill",
+      "variant": "shadow",
+      "level": 50,
+      "ivs": { "atk": 15, "def": 15, "hp": 5 },
+      "cp": 3595,
+      "fastMove": "MUD_SLAP",
+      "chargedMoves": ["DRILL_RUN", "ROCK_SLIDE"]
+    },
+    {
+      "id": "machamp-shadow-1",
+      "speciesId": "machamp",
+      "variant": "shadow",
+      "level": 50,
+      "ivs": { "atk": 15, "def": 15, "hp": 15 },
+      "cp": 3455,
+      "fastMove": "COUNTER",
+      "chargedMoves": ["CROSS_CHOP", "ROCK_SLIDE"]
+    },
+    {
+      "id": "vikavolt-shadow-1",
+      "speciesId": "vikavolt",
+      "variant": "shadow",
+      "level": 50,
+      "ivs": { "atk": 15, "def": 14, "hp": 14 },
+      "cp": 3505,
+      "fastMove": "BUG_BITE",
+      "chargedMoves": ["X_SCISSOR", "DISCHARGE"]
+    },
+    {
+      "id": "dragapult-1",
+      "speciesId": "dragapult",
+      "variant": "normal",
+      "level": 47.5,
+      "ivs": { "atk": 15, "def": 15, "hp": 13 },
+      "cp": 3858,
+      "fastMove": "ASTONISH",
+      "chargedMoves": ["SHADOW_BALL"]
+    },
+    {
+      "id": "kyogre-shadow-1",
+      "speciesId": "kyogre",
+      "variant": "shadow",
+      "level": 49,
+      "ivs": { "atk": 14, "def": 9, "hp": 8 },
+      "cp": 4452,
+      "fastMove": "WATERFALL",
+      "chargedMoves": ["ORIGIN_PULSE", "AVALANCHE"]
+    },
+    {
+      "id": "terrakion-1",
+      "speciesId": "terrakion",
+      "variant": "normal",
+      "level": 50,
+      "ivs": { "atk": 12, "def": 14, "hp": 14 },
+      "cp": 4116,
+      "fastMove": "DOUBLE_KICK",
+      "chargedMoves": ["SACRED_SWORD", "ROCK_SLIDE"],
+      "notes": "Lucky."
+    },
+    {
+      "id": "magnezone-shadow-1",
+      "speciesId": "magnezone",
+      "variant": "shadow",
+      "level": 50,
+      "ivs": { "atk": 15, "def": 11, "hp": 14 },
+      "cp": 3580,
+      "fastMove": "VOLT_SWITCH",
+      "chargedMoves": ["WILD_CHARGE", "MIRROR_SHOT"]
+    },
+    {
+      "id": "garchomp-shadow-1",
+      "speciesId": "garchomp",
+      "variant": "shadow",
+      "level": 50,
+      "ivs": { "atk": 11, "def": 15, "hp": 15 },
+      "cp": 4414,
+      "fastMove": "DRAGON_TAIL",
+      "chargedMoves": ["BREAKING_SWIPE"]
+    },
+    {
+      "id": "dialga-shadow-1",
+      "speciesId": "dialga",
+      "variant": "shadow",
+      "level": 43,
+      "ivs": { "atk": 8, "def": 15, "hp": 13 },
+      "cp": 4073,
+      "fastMove": "DRAGON_BREATH",
+      "chargedMoves": ["DRACO_METEOR"]
+    },
+    {
+      "id": "rhyperior-shadow-1",
+      "speciesId": "rhyperior",
+      "variant": "shadow",
+      "level": 50,
+      "ivs": { "atk": 13, "def": 13, "hp": 10 },
+      "cp": 4128,
+      "fastMove": "SMACK_DOWN",
+      "chargedMoves": ["BREAKING_SWIPE", "ROCK_WRECKER"]
+    },
+    {
+      "id": "blacephalon-1",
+      "speciesId": "blacephalon",
+      "variant": "normal",
+      "level": 37.5,
+      "ivs": { "atk": 15, "def": 15, "hp": 13 },
+      "cp": 3159,
+      "fastMove": "ASTONISH",
+      "chargedMoves": ["SHADOW_BALL"]
+    },
+    {
+      "id": "kyurem-white-1",
+      "speciesId": "kyurem_white",
+      "variant": "normal",
+      "level": 50,
+      "ivs": { "atk": 15, "def": 15, "hp": 12 },
+      "cp": 5176,
+      "fastMove": "ICE_FANG",
+      "chargedMoves": ["ICE_BURN", "FUSION_FLARE"],
+      "notes": "Lucky."
+    },
+    {
+      "id": "reshiram-1",
+      "speciesId": "reshiram",
+      "variant": "normal",
+      "level": 35,
+      "ivs": { "atk": 14, "def": 12, "hp": 14 },
+      "cp": 3704,
+      "fastMove": "FIRE_FANG",
+      "chargedMoves": ["FUSION_FLARE"]
+    },
+    {
+      "id": "hoopa-unbound-1",
+      "speciesId": "hoopa_unbound",
+      "variant": "normal",
+      "level": 44.5,
+      "ivs": { "atk": 15, "def": 13, "hp": 14 },
+      "cp": 4206,
+      "fastMove": "CONFUSION",
+      "chargedMoves": ["PSYCHIC", "DARK_PULSE"]
+    },
+    {
+      "id": "blaziken-shadow-1",
+      "speciesId": "blaziken",
+      "variant": "shadow",
+      "level": 43.5,
+      "ivs": { "atk": 14, "def": 4, "hp": 8 },
+      "cp": 2808,
+      "fastMove": "COUNTER",
+      "chargedMoves": ["AURA_SPHERE", "BLAZE_KICK"]
+    },
+    {
+      "id": "staraptor-shadow-1",
+      "speciesId": "staraptor",
+      "variant": "shadow",
+      "level": 41.5,
+      "ivs": { "atk": 15, "def": 14, "hp": 13 },
+      "cp": 2856,
+      "fastMove": "GUST",
+      "chargedMoves": ["FLY"]
+    },
+    {
+      "id": "heatran-shadow-1",
+      "speciesId": "heatran",
+      "variant": "shadow",
+      "level": 46,
+      "ivs": { "atk": 15, "def": 8, "hp": 6 },
+      "cp": 3901,
+      "fastMove": "FIRE_SPIN",
+      "chargedMoves": ["MAGMA_STORM"]
+    },
+    {
+      "id": "naganadel-1",
+      "speciesId": "naganadel",
+      "variant": "normal",
+      "level": 22.5,
+      "ivs": { "atk": 13, "def": 12, "hp": 14 },
+      "cp": 2002,
+      "fastMove": "POISON_JAB",
+      "chargedMoves": ["SLUDGE_BOMB"]
+    },
+    {
+      "id": "nihilego-1",
+      "speciesId": "nihilego",
+      "variant": "normal",
+      "level": 32.5,
+      "ivs": { "atk": 15, "def": 10, "hp": 15 },
+      "cp": 3487,
+      "fastMove": "POISON_JAB",
+      "chargedMoves": ["SLUDGE_BOMB"]
+    },
+    {
+      "id": "alakazam-shadow-1",
+      "speciesId": "alakazam",
+      "variant": "shadow",
+      "level": 47.5,
+      "ivs": { "atk": 5, "def": 14, "hp": 5 },
+      "cp": 3126,
+      "fastMove": "CONFUSION",
+      "chargedMoves": ["FUTURE_SIGHT", "FIRE_PUNCH"]
+    },
+    {
+      "id": "tyranitar-shadow-2",
+      "speciesId": "tyranitar",
+      "variant": "shadow",
+      "level": 50,
+      "ivs": { "atk": 12, "def": 5, "hp": 14 },
+      "cp": 4180,
+      "fastMove": "BITE",
+      "chargedMoves": ["BRUTAL_SWING", "STONE_EDGE"]
+    },
+    {
+      "id": "mewtwo-1",
+      "speciesId": "mewtwo",
+      "variant": "normal",
+      "level": 50,
+      "ivs": { "atk": 15, "def": 15, "hp": 15 },
+      "cp": 4724,
+      "fastMove": "CONFUSION",
+      "chargedMoves": ["PSYSTRIKE"]
+    }
+  ]
 }

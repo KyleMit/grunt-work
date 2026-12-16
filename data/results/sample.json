@@ -1,0 +1,247 @@
+{
+  "$schema": "./results.schema.json",
+  "version": 1,
+  "sample": true,
+  "season": "2026-10-02",
+  "levelProfile": "budget",
+  "generatedAt": "2026-12-16T19:34:54.506Z",
+  "inputs": {
+    "gamemasterRelevantHash": "f6d9245cde576cc42858d7de2fa4a6cd2242a42479fde50110aa4db221e3e9e2",
+    "lineupSeason": "2026-10-02",
+    "inventorySha256": "946b743fa7279d3c4001c795f01ef32170794053588ee13858cb0b59fff140bd",
+    "mechanicsProfile": "rocket-2026-03",
+    "trainerLevel": 80
+  },
+  "rockets": [
+    {
+      "rocketId": "normal-type-male-grunt",
+      "yours": {
+        "attackers": [
+          {
+            "speciesId": "machamp",
+            "variant": "shadow",
+            "level": 50,
+            "ivs": { "atk": 15, "def": 15, "hp": 15 },
+            "fastMove": "COUNTER",
+            "chargedMoves": ["CROSS_CHOP", "ROCK_SLIDE"],
+            "inventoryId": "machamp-shadow-1"
+          },
+          {
+            "speciesId": "rampardos",
+            "variant": "shadow",
+            "level": 50,
+            "ivs": { "atk": 15, "def": 2, "hp": 10 },
+            "fastMove": "SMACK_DOWN",
+            "chargedMoves": ["ROCK_SLIDE", "FLAMETHROWER"],
+            "inventoryId": "rampardos-shadow-1"
+          }
+        ],
+        "typicalSeconds": 32,
+        "worstSeconds": 38,
+        "faintChance": 0.04,
+        "buddyChance": 0,
+        "matchups": [
+          [
+            {
+              "speciesId": "teddiursa",
+              "attacker": 0,
+              "attackType": "fighting",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            },
+            {
+              "speciesId": "hoothoot",
+              "attacker": 1,
+              "attackType": "rock",
+              "via": "fast",
+              "threat": false,
+              "trap": true
+            },
+            {
+              "speciesId": "porygon",
+              "attacker": 0,
+              "attackType": "fighting",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            }
+          ],
+          [
+            {
+              "speciesId": "loudred",
+              "attacker": 0,
+              "attackType": "fighting",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            },
+            {
+              "speciesId": "stufful",
+              "attacker": 0,
+              "attackType": "fighting",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            },
+            {
+              "speciesId": "starly",
+              "attacker": 1,
+              "attackType": "rock",
+              "via": "fast",
+              "threat": false,
+              "trap": true
+            }
+          ],
+          [
+            {
+              "speciesId": "ursaring",
+              "attacker": 0,
+              "attackType": "fighting",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            },
+            {
+              "speciesId": "swellow",
+              "attacker": 1,
+              "attackType": "rock",
+              "via": "fast",
+              "threat": true,
+              "trap": true
+            },
+            {
+              "speciesId": "kangaskhan",
+              "attacker": 0,
+              "attackType": "fighting",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            }
+          ]
+        ]
+      },
+      "ideal": [
+        {
+          "tier": "S",
+          "attackers": [
+            {
+              "speciesId": "machamp",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "COUNTER",
+              "chargedMoves": ["CROSS_CHOP", "ROCK_SLIDE"]
+            },
+            {
+              "speciesId": "rampardos",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "SMACK_DOWN",
+              "chargedMoves": ["ROCK_SLIDE", "FLAMETHROWER"]
+            }
+          ],
+          "typicalSeconds": 30,
+          "worstSeconds": 35,
+          "faintChance": 0.04,
+          "buddyChance": 0,
+          "matchups": [
+            [
+              {
+                "speciesId": "teddiursa",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "hoothoot",
+                "attacker": 1,
+                "attackType": "rock",
+                "via": "fast",
+                "threat": false,
+                "trap": true
+              },
+              {
+                "speciesId": "porygon",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "loudred",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "stufful",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "starly",
+                "attacker": 1,
+                "attackType": "rock",
+                "via": "fast",
+                "threat": false,
+                "trap": true
+              }
+            ],
+            [
+              {
+                "speciesId": "ursaring",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "swellow",
+                "attacker": 1,
+                "attackType": "rock",
+                "via": "fast",
+                "threat": true,
+                "trap": true
+              },
+              {
+                "speciesId": "kangaskhan",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "inventoryId": "machamp-shadow-1",
+      "fastMove": "COUNTER",
+      "chargedMoves": ["CROSS_CHOP", "ROCK_SLIDE"],
+      "rocketIds": ["normal-type-male-grunt"]
+    },
+    {
+      "inventoryId": "rampardos-shadow-1",
+      "fastMove": "SMACK_DOWN",
+      "chargedMoves": ["ROCK_SLIDE", "FLAMETHROWER"],
+      "rocketIds": ["normal-type-male-grunt"]
+    }
+  ]
+}
