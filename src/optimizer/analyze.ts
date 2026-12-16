@@ -32,6 +32,8 @@ export interface AnalyzeOptions extends SolveSetup {
   /** Only these rockets (default: all in the lineup snapshot). */
   rocketIds?: readonly string[];
   log?: (line: string) => void;
+  /** Use this solver instead of creating one (tests); the caller closes it. */
+  solver?: Solver;
 }
 
 export interface Assignment {
@@ -76,7 +78,8 @@ export async function analyze(opts: AnalyzeOptions): Promise<AnalyzeOutput> {
     inventoryFile,
     ...(opts.limits ? { limits: opts.limits } : {}),
   };
-  const solver: Solver = opts.workers > 0 ? new WorkerPool(setup, opts.workers) : new InProcessSolver(setup);
+  const solver: Solver =
+    opts.solver ?? (opts.workers > 0 ? new WorkerPool(setup, opts.workers) : new InProcessSolver(setup));
   const timings: AnalyzeOutput['timings'] = [];
   const notes: string[] = [];
   const assignments: Assignment[] = [];
@@ -223,6 +226,6 @@ export async function analyze(opts: AnalyzeOptions): Promise<AnalyzeOutput> {
     if (issues.length) throw new Error(`Results fail the cross-check:\n${issues.join('\n')}`);
     return { results, assignments, notes, timings };
   } finally {
-    await solver.close();
+    if (!opts.solver) await solver.close();
   }
 }
