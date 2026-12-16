@@ -1,10 +1,18 @@
 import { indexGamemaster, type Gamemaster, type GmPokemon } from '../data/gamemaster.ts';
 import type { Rocket, RocketKind } from '../data/lineups.ts';
 import { rocketCpm, type MechanicsProfile } from '../data/mechanics.ts';
-import { Battle, battleRules, NEVER_CHARGED, stateKey, type BattleRules, type TeamState } from './battle.ts';
+import {
+  Battle,
+  battleRules,
+  NEVER_CHARGED,
+  stateKey,
+  type BattleRules,
+  type PlayerPolicy,
+  type TeamState,
+} from './battle.ts';
 import { DamageModel } from './damage.ts';
 import { EXCLUDED_MOVES, MoveBook, type BattleMove, type MoveOverrides } from './moves.ts';
-import { DEFAULT_POLICY, RiskPolicy, type PolicyParams } from './policy.ts';
+import { DEFAULT_POLICY, QuickPolicy, RiskPolicy, type PolicyParams } from './policy.ts';
 import { playerStats, rocketRank, rocketStats, typesOf, type Combatant, type Ivs, type Stats } from './stats.ts';
 
 /** How a battle that your team can't finish is scored. Model choices, not mechanics. */
@@ -27,6 +35,8 @@ export interface EngineContext {
   trainerLevel: number;
   rcpm: number;
   policy: RiskPolicy;
+  /** No playouts, a simple swap rule. Several times faster than `policy`; for pre-screening teams. */
+  quickPolicy: QuickPolicy;
   outcome: OutcomeParams;
   defenders: Map<string, DefenderSpec>;
 }
@@ -53,13 +63,17 @@ export function createContext(opts: {
     trainerLevel: opts.trainerLevel,
     rcpm: opts.rcpm ?? rocketCpm(opts.profile, opts.trainerLevel),
     policy: undefined as unknown as RiskPolicy,
+    quickPolicy: undefined as unknown as QuickPolicy,
     outcome: opts.outcome ?? DEFAULT_OUTCOME,
     defenders,
   };
-  ctx.policy = new RiskPolicy(opts.policy ?? DEFAULT_POLICY, (speciesId) => {
+  const params = opts.policy ?? DEFAULT_POLICY;
+  const policy = new RiskPolicy(params, (speciesId) => {
     for (const d of defenders.values()) if (d.speciesId === speciesId) return d.charged;
     return [];
   });
+  ctx.policy = policy;
+  ctx.quickPolicy = new QuickPolicy(params, (b) => policy.assumedThreat(b));
   return ctx;
 }
 
@@ -203,10 +217,13 @@ export class TeamEvaluator {
   segments = 0;
   readonly ctx: EngineContext;
   readonly team: readonly Combatant[];
+  readonly policy: PlayerPolicy;
 
-  constructor(ctx: EngineContext, team: readonly Combatant[]) {
+  /** `policy` defaults to the context's risk policy. */
+  constructor(ctx: EngineContext, team: readonly Combatant[], policy: PlayerPolicy = ctx.policy) {
     this.ctx = ctx;
     this.team = team;
+    this.policy = policy;
   }
 
   initialState(lead: number, kind: RocketKind): TeamState {
@@ -229,12 +246,19 @@ export class TeamEvaluator {
     this.segments++;
     const ctx = this.ctx;
     const npc = defenderCombatant(ctx, d, fast, charged);
+    if (state.hp.every((h) => h <= 0)) {
+      // The last attacker went down with the previous defender (a double knockout): this one is
+      // left to the buddy.
+      r = { state, seconds: 0, faints: 0, lost: true, npcHpLeft: 1, maxNpcEnergy: 0, playerCharged: 0, npcCharged: 0 };
+      this.memo.set(key, r);
+      return r;
+    }
     const b = Battle.start(ctx.rules, ctx.dmg, this.team, npc, charged, state, {
       slotsAfter,
       npcPausedTurns: first ? 0 : ctx.rules.pauseAfterReplacement,
     });
-    if (b.hp[b.active]! <= 0) b.bringIn(ctx.policy.replacement(b), false);
-    b.run(ctx.policy);
+    if (b.hp[b.active]! <= 0) b.bringIn(this.policy.replacement(b), false);
+    b.run(this.policy);
     r = {
       state: b.teamState(),
       seconds: b.seconds,

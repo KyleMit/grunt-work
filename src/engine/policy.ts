@@ -37,6 +37,8 @@ export interface PolicyParams {
   swapRatio: number;
   /** …or when it would knock the defender out with fast moves in this share of the time. */
   swapSpeedRatio: number;
+  /** QuickPolicy (pre-screening only): swap when a benched attacker's ratio is this share of the active one's. */
+  quickSwapRatio: number;
 }
 
 export const DEFAULT_POLICY: PolicyParams = {
@@ -51,6 +53,7 @@ export const DEFAULT_POLICY: PolicyParams = {
   horizonTurns: 160,
   swapRatio: 0.8,
   swapSpeedRatio: 0.75,
+  quickSwapRatio: 0.5,
 };
 
 /** The Rocket's charged-move pool per defender species, for planning before it's revealed. */
@@ -153,6 +156,31 @@ export class BasePolicy implements PlayerPolicy {
 
   shield(b: Battle, damage: number): boolean {
     return shouldShield(b, damage, this.params);
+  }
+}
+
+/**
+ * The base policy plus a simple swap rule: swap when a benched attacker's kill-time to die-time
+ * ratio is at most `quickSwapRatio` of the active one's. No playouts, so several times faster than
+ * the risk policy; the optimizer uses it to pre-screen teams.
+ */
+export class QuickPolicy extends BasePolicy {
+  override decide(b: Battle): number {
+    if (b.canSwap()) {
+      const current = matchupRatio(b, b.active);
+      let best = -1;
+      let bestRatio = this.params.quickSwapRatio * current;
+      b.hp.forEach((h, i) => {
+        if (i === b.active || h < 0.3 * b.team[i]!.hp) return;
+        const r = matchupRatio(b, i);
+        if (r < bestRatio) {
+          bestRatio = r;
+          best = i;
+        }
+      });
+      if (best >= 0) return SWAP + best;
+    }
+    return super.decide(b);
   }
 }
 
