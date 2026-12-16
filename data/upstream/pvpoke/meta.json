@@ -1,0 +1,14 @@
+{
+  "source": "https://raw.githubusercontent.com/pvpoke/pvpoke/e19c05632673bfa9b5f4ea6e4516fb76e1c5297e/src/data/gamemaster.json",
+  "upstreamCommit": "e19c05632673bfa9b5f4ea6e4516fb76e1c5297e",
+  "upstreamCommitDate": "2026-12-13T22:17:05Z",
+  "upstreamTimestamp": "2026-12-13 21:54:36",
+  "fetchedAt": "2026-12-16T15:19:42.241Z",
+  "rawSha256": "68308dc5a862595c6b6a51ab4397201f2e1a1714a3c0609c6e50f1c60e4bf8e1",
+  "sectionHashes": {
+    "pokemon": "1f13fde9a68f043c6761c30e73992f36b878c2f0c4b036b8c994cfcc4a363389",
+    "moves": "4d52c061a616467eba9782c4ad4d0e4074abed3aefe81300241b24fae6a8a01a",
+    "shadowPokemon": "a91946173d3d2d1d1cd0f032e294f5920de6389636b4892fdf5e4a46ff36d714"
+  },
+  "relevantHash": "f6d9245cde576cc42858d7de2fa4a6cd2242a42479fde50110aa4db221e3e9e2"
+}

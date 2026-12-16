@@ -1,0 +1,6 @@
+{
+  "$comment": "leekduck names that do not map to a pvpoke speciesId by the default rule (regional prefix → suffix, lowercase, underscores).",
+  "overrides": {
+    "Darmanitan": "darmanitan_standard"
+  }
+}

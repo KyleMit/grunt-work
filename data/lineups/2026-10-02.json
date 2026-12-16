@@ -1,0 +1,870 @@
+{
+  "season": "2026-10-02",
+  "source": { "url": "https://leekduck.com/rocket-lineups/", "fetchedAt": "2026-12-16T15:20:44.049Z" },
+  "rockets": [
+    {
+      "id": "giovanni",
+      "name": "Giovanni",
+      "kind": "boss",
+      "type": null,
+      "gender": null,
+      "quote": "I will not tolerate your interference.",
+      "slots": [
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Persian", "speciesId": "persian", "shinyAvailable": false }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Kangaskhan", "speciesId": "kangaskhan", "shinyAvailable": false },
+            { "name": "Rhyperior", "speciesId": "rhyperior", "shinyAvailable": false },
+            { "name": "Machamp", "speciesId": "machamp", "shinyAvailable": false }
+          ]
+        },
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Zekrom", "speciesId": "zekrom", "shinyAvailable": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cliff",
+      "name": "Cliff",
+      "kind": "leader",
+      "type": null,
+      "gender": null,
+      "quote": "My strength comes from my loyalty to Team GO Rocket.",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Cubone", "speciesId": "cubone", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Snorlax", "speciesId": "snorlax", "shinyAvailable": false },
+            { "name": "Golurk", "speciesId": "golurk", "shinyAvailable": false },
+            { "name": "Galarian Weezing", "speciesId": "weezing_galarian", "shinyAvailable": false }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Tyranitar", "speciesId": "tyranitar", "shinyAvailable": false },
+            { "name": "Camerupt", "speciesId": "camerupt", "shinyAvailable": false },
+            { "name": "Gallade", "speciesId": "gallade", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arlo",
+      "name": "Arlo",
+      "kind": "leader",
+      "type": null,
+      "gender": null,
+      "quote": "It's time to learn your place in the world.",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Alolan Grimer", "speciesId": "grimer_alolan", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Steelix", "speciesId": "steelix", "shinyAvailable": false },
+            { "name": "Golurk", "speciesId": "golurk", "shinyAvailable": false },
+            { "name": "Slowbro", "speciesId": "slowbro", "shinyAvailable": false }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Alakazam", "speciesId": "alakazam", "shinyAvailable": false },
+            { "name": "Charizard", "speciesId": "charizard", "shinyAvailable": false },
+            { "name": "Scizor", "speciesId": "scizor", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sierra",
+      "name": "Sierra",
+      "kind": "leader",
+      "type": null,
+      "gender": null,
+      "quote": "I envy you—you get to battle me!",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Pancham", "speciesId": "pancham", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Blastoise", "speciesId": "blastoise", "shinyAvailable": false },
+            { "name": "Flygon", "speciesId": "flygon", "shinyAvailable": false },
+            { "name": "Ferrothorn", "speciesId": "ferrothorn", "shinyAvailable": false }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Milotic", "speciesId": "milotic", "shinyAvailable": false },
+            { "name": "Houndoom", "speciesId": "houndoom", "shinyAvailable": false },
+            { "name": "Steelix", "speciesId": "steelix", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "normal-type-male-grunt",
+      "name": "Normal-type Male Grunt",
+      "kind": "grunt",
+      "type": "normal",
+      "gender": "male",
+      "quote": "Normal does not mean weak.",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Teddiursa", "speciesId": "teddiursa", "shinyAvailable": true },
+            { "name": "Hoothoot", "speciesId": "hoothoot", "shinyAvailable": true },
+            { "name": "Porygon", "speciesId": "porygon", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Loudred", "speciesId": "loudred", "shinyAvailable": true },
+            { "name": "Stufful", "speciesId": "stufful", "shinyAvailable": true },
+            { "name": "Starly", "speciesId": "starly", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Ursaring", "speciesId": "ursaring", "shinyAvailable": false },
+            { "name": "Swellow", "speciesId": "swellow", "shinyAvailable": false },
+            { "name": "Kangaskhan", "speciesId": "kangaskhan", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fire-type-female-grunt",
+      "name": "Fire-type Female Grunt",
+      "kind": "grunt",
+      "type": "fire",
+      "gender": "female",
+      "quote": "Do you know how hot Pokémon fire breath can get?",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Litwick", "speciesId": "litwick", "shinyAvailable": true },
+            { "name": "Ponyta", "speciesId": "ponyta", "shinyAvailable": true },
+            { "name": "Torchic", "speciesId": "torchic", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Magmar", "speciesId": "magmar", "shinyAvailable": false },
+            { "name": "Blaziken", "speciesId": "blaziken", "shinyAvailable": false },
+            { "name": "Camerupt", "speciesId": "camerupt", "shinyAvailable": false }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Darmanitan", "speciesId": "darmanitan_standard", "shinyAvailable": false },
+            { "name": "Delphox", "speciesId": "delphox", "shinyAvailable": false },
+            { "name": "Magmortar", "speciesId": "magmortar", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-type-female-grunt",
+      "name": "Water-type Female Grunt",
+      "kind": "grunt",
+      "type": "water",
+      "gender": "female",
+      "quote": "These waters are treacherous!",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Mudkip", "speciesId": "mudkip", "shinyAvailable": true },
+            { "name": "Tentacool", "speciesId": "tentacool", "shinyAvailable": true },
+            { "name": "Krabby", "speciesId": "krabby", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Dewpider", "speciesId": "dewpider", "shinyAvailable": false },
+            { "name": "Swampert", "speciesId": "swampert", "shinyAvailable": false },
+            { "name": "Sharpedo", "speciesId": "sharpedo", "shinyAvailable": false }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Walrein", "speciesId": "walrein", "shinyAvailable": false },
+            { "name": "Greninja", "speciesId": "greninja", "shinyAvailable": false },
+            { "name": "Tentacruel", "speciesId": "tentacruel", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-type-male-grunt",
+      "name": "Water-type Male Grunt",
+      "kind": "grunt",
+      "type": "water",
+      "gender": "male",
+      "quote": "These waters are treacherous!",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Magikarp", "speciesId": "magikarp", "shinyAvailable": true },
+            { "name": "Feebas", "speciesId": "feebas", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Magikarp", "speciesId": "magikarp", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Magikarp", "speciesId": "magikarp", "shinyAvailable": false },
+            { "name": "Gyarados", "speciesId": "gyarados", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electric-type-female-grunt",
+      "name": "Electric-type Female Grunt",
+      "kind": "grunt",
+      "type": "electric",
+      "gender": "female",
+      "quote": "Get ready to be shocked!",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Voltorb", "speciesId": "voltorb", "shinyAvailable": true },
+            { "name": "Shinx", "speciesId": "shinx", "shinyAvailable": true },
+            { "name": "Helioptile", "speciesId": "helioptile", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Electabuzz", "speciesId": "electabuzz", "shinyAvailable": true },
+            { "name": "Magnemite", "speciesId": "magnemite", "shinyAvailable": true },
+            { "name": "Alolan Geodude", "speciesId": "geodude_alolan", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Luxray", "speciesId": "luxray", "shinyAvailable": false },
+            { "name": "Ampharos", "speciesId": "ampharos", "shinyAvailable": false },
+            { "name": "Galvantula", "speciesId": "galvantula", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grass-type-male-grunt",
+      "name": "Grass-type Male Grunt",
+      "kind": "grunt",
+      "type": "grass",
+      "gender": "male",
+      "quote": "Don't tangle with us!",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Phantump", "speciesId": "phantump", "shinyAvailable": true },
+            { "name": "Fomantis", "speciesId": "fomantis", "shinyAvailable": true },
+            { "name": "Tangela", "speciesId": "tangela", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Lileep", "speciesId": "lileep", "shinyAvailable": false },
+            { "name": "Sceptile", "speciesId": "sceptile", "shinyAvailable": false },
+            { "name": "Morelull", "speciesId": "morelull", "shinyAvailable": false }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Chesnaught", "speciesId": "chesnaught", "shinyAvailable": false },
+            { "name": "Trevenant", "speciesId": "trevenant", "shinyAvailable": false },
+            { "name": "Cradily", "speciesId": "cradily", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ice-type-female-grunt",
+      "name": "Ice-type Female Grunt",
+      "kind": "grunt",
+      "type": "ice",
+      "gender": "female",
+      "quote": "You're gonna be frozen in your tracks.",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Seel", "speciesId": "seel", "shinyAvailable": true },
+            { "name": "Delibird", "speciesId": "delibird", "shinyAvailable": true },
+            { "name": "Spheal", "speciesId": "spheal", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Sealeo", "speciesId": "sealeo", "shinyAvailable": false },
+            { "name": "Froslass", "speciesId": "froslass", "shinyAvailable": false },
+            { "name": "Alolan Ninetales", "speciesId": "ninetales_alolan", "shinyAvailable": false }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Aurorus", "speciesId": "aurorus", "shinyAvailable": false },
+            { "name": "Froslass", "speciesId": "froslass", "shinyAvailable": false },
+            { "name": "Glalie", "speciesId": "glalie", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fighting-type-female-grunt",
+      "name": "Fighting-type Female Grunt",
+      "kind": "grunt",
+      "type": "fighting",
+      "gender": "female",
+      "quote": "This buff physique isn't just for show!",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Timburr", "speciesId": "timburr", "shinyAvailable": true },
+            { "name": "Mankey", "speciesId": "mankey", "shinyAvailable": true },
+            { "name": "Makuhita", "speciesId": "makuhita", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Hitmontop", "speciesId": "hitmontop", "shinyAvailable": true },
+            { "name": "Hitmonlee", "speciesId": "hitmonlee", "shinyAvailable": true },
+            { "name": "Hitmonchan", "speciesId": "hitmonchan", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Conkeldurr", "speciesId": "conkeldurr", "shinyAvailable": false },
+            { "name": "Annihilape", "speciesId": "annihilape", "shinyAvailable": false },
+            { "name": "Infernape", "speciesId": "infernape", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poison-type-female-grunt",
+      "name": "Poison-type Female Grunt",
+      "kind": "grunt",
+      "type": "poison",
+      "gender": "female",
+      "quote": "Coiled and ready to strike!",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Oddish", "speciesId": "oddish", "shinyAvailable": true },
+            { "name": "Zubat", "speciesId": "zubat", "shinyAvailable": true },
+            { "name": "Qwilfish", "speciesId": "qwilfish", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Galarian Weezing", "speciesId": "weezing_galarian", "shinyAvailable": true },
+            { "name": "Nidorino", "speciesId": "nidorino", "shinyAvailable": true },
+            { "name": "Nidorina", "speciesId": "nidorina", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Weezing", "speciesId": "weezing", "shinyAvailable": false },
+            { "name": "Toxicroak", "speciesId": "toxicroak", "shinyAvailable": false },
+            { "name": "Amoonguss", "speciesId": "amoonguss", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ground-type-male-grunt",
+      "name": "Ground-type Male Grunt",
+      "kind": "grunt",
+      "type": "ground",
+      "gender": "male",
+      "quote": "You'll be defeated into the ground!",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Rhyhorn", "speciesId": "rhyhorn", "shinyAvailable": true },
+            { "name": "Gligar", "speciesId": "gligar", "shinyAvailable": true },
+            { "name": "Trapinch", "speciesId": "trapinch", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Gligar", "speciesId": "gligar", "shinyAvailable": true },
+            { "name": "Claydol", "speciesId": "claydol", "shinyAvailable": true },
+            { "name": "Vibrava", "speciesId": "vibrava", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Golurk", "speciesId": "golurk", "shinyAvailable": false },
+            { "name": "Hippowdon", "speciesId": "hippowdon", "shinyAvailable": false },
+            { "name": "Flygon", "speciesId": "flygon", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flying-type-female-grunt",
+      "name": "Flying-type Female Grunt",
+      "kind": "grunt",
+      "type": "flying",
+      "gender": "female",
+      "quote": "Battle against my Flying-type Pokémon!",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Taillow", "speciesId": "taillow", "shinyAvailable": true },
+            { "name": "Rookidee", "speciesId": "rookidee", "shinyAvailable": true },
+            { "name": "Swablu", "speciesId": "swablu", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Scyther", "speciesId": "scyther", "shinyAvailable": true },
+            { "name": "Zubat", "speciesId": "zubat", "shinyAvailable": true },
+            { "name": "Gligar", "speciesId": "gligar", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Dragonite", "speciesId": "dragonite", "shinyAvailable": false },
+            { "name": "Toucannon", "speciesId": "toucannon", "shinyAvailable": false },
+            { "name": "Swanna", "speciesId": "swanna", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psychic-type-male-grunt",
+      "name": "Psychic-type Male Grunt",
+      "kind": "grunt",
+      "type": "psychic",
+      "gender": "male",
+      "quote": "Are you scared of psychics that use unseen power?",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Wobbuffet", "speciesId": "wobbuffet", "shinyAvailable": true },
+            { "name": "Ralts", "speciesId": "ralts", "shinyAvailable": true },
+            { "name": "Drowzee", "speciesId": "drowzee", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Drowzee", "speciesId": "drowzee", "shinyAvailable": true },
+            { "name": "Duosion", "speciesId": "duosion", "shinyAvailable": true },
+            { "name": "Wobbuffet", "speciesId": "wobbuffet", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Gallade", "speciesId": "gallade", "shinyAvailable": false },
+            { "name": "Malamar", "speciesId": "malamar", "shinyAvailable": false },
+            { "name": "Reuniclus", "speciesId": "reuniclus", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bug-type-male-grunt",
+      "name": "Bug-type Male Grunt",
+      "kind": "grunt",
+      "type": "bug",
+      "gender": "male",
+      "quote": "Go, my super bug Pokémon!",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Venonat", "speciesId": "venonat", "shinyAvailable": true },
+            { "name": "Weedle", "speciesId": "weedle", "shinyAvailable": true },
+            { "name": "Wimpod", "speciesId": "wimpod", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Pinsir", "speciesId": "pinsir", "shinyAvailable": true },
+            { "name": "Anorith", "speciesId": "anorith", "shinyAvailable": true },
+            { "name": "Dewpider", "speciesId": "dewpider", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Scizor", "speciesId": "scizor", "shinyAvailable": false },
+            { "name": "Scolipede", "speciesId": "scolipede", "shinyAvailable": false },
+            { "name": "Vikavolt", "speciesId": "vikavolt", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rock-type-male-grunt",
+      "name": "Rock-type Male Grunt",
+      "kind": "grunt",
+      "type": "rock",
+      "gender": "male",
+      "quote": "Let's rock and roll!",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Onix", "speciesId": "onix", "shinyAvailable": true },
+            { "name": "Kabuto", "speciesId": "kabuto", "shinyAvailable": true },
+            { "name": "Cranidos", "speciesId": "cranidos", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Shieldon", "speciesId": "shieldon", "shinyAvailable": true },
+            { "name": "Graveler", "speciesId": "graveler", "shinyAvailable": true },
+            { "name": "Cranidos", "speciesId": "cranidos", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Tyrantrum", "speciesId": "tyrantrum", "shinyAvailable": false },
+            { "name": "Golem", "speciesId": "golem", "shinyAvailable": false },
+            { "name": "Aurorus", "speciesId": "aurorus", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ghost-type-male-grunt",
+      "name": "Ghost-type Male Grunt",
+      "kind": "grunt",
+      "type": "ghost",
+      "gender": "male",
+      "quote": "Ke...ke...ke...ke...ke...ke!",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Duskull", "speciesId": "duskull", "shinyAvailable": true },
+            { "name": "Sandygast", "speciesId": "sandygast", "shinyAvailable": true },
+            { "name": "Yamask", "speciesId": "yamask", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Dusclops", "speciesId": "dusclops", "shinyAvailable": false },
+            { "name": "Sableye", "speciesId": "sableye", "shinyAvailable": false },
+            { "name": "Cofagrigus", "speciesId": "cofagrigus", "shinyAvailable": false }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Gengar", "speciesId": "gengar", "shinyAvailable": false },
+            { "name": "Froslass", "speciesId": "froslass", "shinyAvailable": false },
+            { "name": "Cofagrigus", "speciesId": "cofagrigus", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dragon-type-female-grunt",
+      "name": "Dragon-type Female Grunt",
+      "kind": "grunt",
+      "type": "dragon",
+      "gender": "female",
+      "quote": "ROAR! ...How'd that sound?",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Noibat", "speciesId": "noibat", "shinyAvailable": true },
+            { "name": "Deino", "speciesId": "deino", "shinyAvailable": true },
+            { "name": "Axew", "speciesId": "axew", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Alolan Exeggutor", "speciesId": "exeggutor_alolan", "shinyAvailable": false },
+            { "name": "Dragonair", "speciesId": "dragonair", "shinyAvailable": false },
+            { "name": "Gabite", "speciesId": "gabite", "shinyAvailable": false }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Dragonite", "speciesId": "dragonite", "shinyAvailable": false },
+            { "name": "Garchomp", "speciesId": "garchomp", "shinyAvailable": false },
+            { "name": "Salamence", "speciesId": "salamence", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dark-type-female-grunt",
+      "name": "Dark-type Female Grunt",
+      "kind": "grunt",
+      "type": "dark",
+      "gender": "female",
+      "quote": "Wherever there is light, there is also shadow.",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Carvanha", "speciesId": "carvanha", "shinyAvailable": true },
+            { "name": "Poochyena", "speciesId": "poochyena", "shinyAvailable": true },
+            { "name": "Alolan Rattata", "speciesId": "rattata_alolan", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Sneasel", "speciesId": "sneasel", "shinyAvailable": true },
+            { "name": "Houndour", "speciesId": "houndour", "shinyAvailable": true },
+            { "name": "Absol", "speciesId": "absol", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Liepard", "speciesId": "liepard", "shinyAvailable": false },
+            { "name": "Hydreigon", "speciesId": "hydreigon", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steel-type-male-grunt",
+      "name": "Steel-type Male Grunt",
+      "kind": "grunt",
+      "type": "steel",
+      "gender": "male",
+      "quote": "You're no match for my iron will!",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Alolan Sandshrew", "speciesId": "sandshrew_alolan", "shinyAvailable": true },
+            { "name": "Aron", "speciesId": "aron", "shinyAvailable": true },
+            { "name": "Beldum", "speciesId": "beldum", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Lairon", "speciesId": "lairon", "shinyAvailable": false },
+            { "name": "Skarmory", "speciesId": "skarmory", "shinyAvailable": false },
+            { "name": "Metang", "speciesId": "metang", "shinyAvailable": false }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Aggron", "speciesId": "aggron", "shinyAvailable": false },
+            { "name": "Alolan Sandslash", "speciesId": "sandslash_alolan", "shinyAvailable": false },
+            { "name": "Probopass", "speciesId": "probopass", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fairy-type-female-grunt",
+      "name": "Fairy-type Female Grunt",
+      "kind": "grunt",
+      "type": "fairy",
+      "gender": "female",
+      "quote": "Check out my cute Pokémon!",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Ralts", "speciesId": "ralts", "shinyAvailable": true },
+            { "name": "Snubbull", "speciesId": "snubbull", "shinyAvailable": true },
+            { "name": "Alolan Vulpix", "speciesId": "vulpix_alolan", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Snubbull", "speciesId": "snubbull", "shinyAvailable": true },
+            { "name": "Galarian Weezing", "speciesId": "weezing_galarian", "shinyAvailable": true },
+            { "name": "Kirlia", "speciesId": "kirlia", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Alolan Ninetales", "speciesId": "ninetales_alolan", "shinyAvailable": false },
+            { "name": "Galarian Weezing", "speciesId": "weezing_galarian", "shinyAvailable": false },
+            { "name": "Granbull", "speciesId": "granbull", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "male-grunt",
+      "name": "Male Grunt",
+      "kind": "grunt",
+      "type": null,
+      "gender": "male",
+      "quote": "Winning is for winners.",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Bulbasaur", "speciesId": "bulbasaur", "shinyAvailable": true },
+            { "name": "Charmander", "speciesId": "charmander", "shinyAvailable": true },
+            { "name": "Squirtle", "speciesId": "squirtle", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Ivysaur", "speciesId": "ivysaur", "shinyAvailable": false },
+            { "name": "Charmeleon", "speciesId": "charmeleon", "shinyAvailable": false },
+            { "name": "Wartortle", "speciesId": "wartortle", "shinyAvailable": false }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Venusaur", "speciesId": "venusaur", "shinyAvailable": false },
+            { "name": "Charizard", "speciesId": "charizard", "shinyAvailable": false },
+            { "name": "Blastoise", "speciesId": "blastoise", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "female-grunt",
+      "name": "Female Grunt",
+      "kind": "grunt",
+      "type": null,
+      "gender": "female",
+      "quote": "Winning is for winners.",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Snorlax", "speciesId": "snorlax", "shinyAvailable": true },
+            { "name": "Lapras", "speciesId": "lapras", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Poliwrath", "speciesId": "poliwrath", "shinyAvailable": false },
+            { "name": "Gardevoir", "speciesId": "gardevoir", "shinyAvailable": false },
+            { "name": "Snorlax", "speciesId": "snorlax", "shinyAvailable": false }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Gyarados", "speciesId": "gyarados", "shinyAvailable": false },
+            { "name": "Dragonite", "speciesId": "dragonite", "shinyAvailable": false },
+            { "name": "Snorlax", "speciesId": "snorlax", "shinyAvailable": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decoy-female-grunt",
+      "name": "Decoy Female Grunt",
+      "kind": "grunt",
+      "type": null,
+      "gender": "female",
+      "quote": "Fooled ya, twerp.",
+      "slots": [
+        {
+          "catchable": true,
+          "options": [
+            { "name": "Bellsprout", "speciesId": "bellsprout", "shinyAvailable": true }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Raticate", "speciesId": "raticate", "shinyAvailable": false },
+            { "name": "Weepinbell", "speciesId": "weepinbell", "shinyAvailable": false }
+          ]
+        },
+        {
+          "catchable": false,
+          "options": [
+            { "name": "Raticate", "speciesId": "raticate", "shinyAvailable": false },
+            { "name": "Snorlax", "speciesId": "snorlax", "shinyAvailable": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

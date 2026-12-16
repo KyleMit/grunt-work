@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "number", "const": 1 },
+    "pokemon": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "description": "Stable id, unique within the file, e.g. \"terrakion-1\". Saved teams refer to it."
+          },
+          "speciesId": {
+            "type": "string",
+            "description": "pvpoke speciesId of the non-shadow form, e.g. \"terrakion\", \"weezing_galarian\"."
+          },
+          "variant": {
+            "default": "normal",
+            "type": "string",
+            "enum": ["normal", "shadow", "purified"]
+          },
+          "level": { "type": "number", "minimum": 1, "maximum": 51, "multipleOf": 0.5 },
+          "ivs": {
+            "type": "object",
+            "properties": {
+              "atk": { "type": "integer", "minimum": 0, "maximum": 15 },
+              "def": { "type": "integer", "minimum": 0, "maximum": 15 },
+              "hp": { "type": "integer", "minimum": 0, "maximum": 15 }
+            },
+            "required": ["atk", "def", "hp"]
+          },
+          "cp": {
+            "description": "CP shown in game, used to sanity-check level and IVs.",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "fastMove": { "type": "string", "description": "pvpoke moveId, e.g. \"DOUBLE_KICK\"." },
+          "chargedMoves": {
+            "anyOf": [
+              {
+                "type": "array",
+                "prefixItems": [
+                  { "type": "string" }
+                ],
+                "items": false,
+                "minItems": 1,
+                "maxItems": 1
+              },
+              {
+                "type": "array",
+                "prefixItems": [
+                  { "type": "string" },
+                  { "type": "string" }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ],
+            "description": "Current charged moves. Two entries means the second move is unlocked."
+          },
+          "lockedMoveset": {
+            "description": "Don't suggest TMs for this Pokémon (e.g. it is kept for another mode).",
+            "type": "boolean"
+          },
+          "nickname": { "type": "string" },
+          "notes": { "type": "string" }
+        },
+        "required": ["id", "speciesId", "level", "ivs", "fastMove", "chargedMoves"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["version", "pokemon"],
+  "additionalProperties": false,
+  "title": "grunt-work inventory (version 1)"
+}

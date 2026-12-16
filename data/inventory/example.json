@@ -1,0 +1,60 @@
+{
+  "$schema": "./inventory.schema.json",
+  "version": 1,
+  "pokemon": [
+    {
+      "id": "terrakion-1",
+      "speciesId": "terrakion",
+      "variant": "normal",
+      "level": 40,
+      "ivs": { "atk": 15, "def": 15, "hp": 15 },
+      "fastMove": "DOUBLE_KICK",
+      "chargedMoves": ["SACRED_SWORD", "ROCK_SLIDE"],
+      "notes": "Stun-locks the Snorlax grunt: Sacred Sword is ready again every 3 Double Kicks.",
+      "cp": 3698
+    },
+    {
+      "id": "machamp-shadow-1",
+      "speciesId": "machamp",
+      "variant": "shadow",
+      "level": 50,
+      "ivs": { "atk": 15, "def": 15, "hp": 15 },
+      "fastMove": "COUNTER",
+      "chargedMoves": ["ROCK_SLIDE", "DYNAMIC_PUNCH"],
+      "notes": "Rock Slide covers Starly/Hoothoot after a swap.",
+      "cp": 3455
+    },
+    {
+      "id": "cranidos-shadow-1",
+      "speciesId": "cranidos",
+      "variant": "shadow",
+      "level": 50,
+      "ivs": { "atk": 15, "def": 13, "hp": 14 },
+      "fastMove": "TAKE_DOWN",
+      "chargedMoves": ["ROCK_TOMB", "ANCIENT_POWER"],
+      "notes": "Normal grunt lead.",
+      "cp": 2028
+    },
+    {
+      "id": "darkrai-shadow-1",
+      "speciesId": "darkrai",
+      "variant": "shadow",
+      "level": 40,
+      "ivs": { "atk": 14, "def": 15, "hp": 15 },
+      "fastMove": "SNARL",
+      "chargedMoves": ["SHADOW_BALL", "DARK_PULSE"],
+      "cp": 3727
+    },
+    {
+      "id": "vikavolt-shadow-1",
+      "speciesId": "vikavolt",
+      "variant": "shadow",
+      "level": 45,
+      "ivs": { "atk": 15, "def": 12, "hp": 13 },
+      "fastMove": "BUG_BITE",
+      "chargedMoves": ["X_SCISSOR"],
+      "notes": "Second move not unlocked yet.",
+      "cp": 3272
+    }
+  ]
+}

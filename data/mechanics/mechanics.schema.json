@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string" },
+    "description": { "type": "string" },
+    "effectiveFrom": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "turnSeconds": { "type": "number", "minimum": 0 },
+    "damage": {
+      "type": "object",
+      "properties": {
+        "formula": { "type": "string", "description": "Documentation only; the engine implements it." },
+        "trainerBattleBonus": { "type": "number", "exclusiveMinimum": 0 },
+        "stab": { "type": "number", "exclusiveMinimum": 0 },
+        "superEffective": { "type": "number", "exclusiveMinimum": 0 },
+        "resisted": { "type": "number", "exclusiveMinimum": 0 },
+        "doubleResisted": { "type": "number", "exclusiveMinimum": 0 },
+        "shieldedDamage": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+      },
+      "required": ["formula", "trainerBattleBonus", "stab", "superEffective", "resisted", "doubleResisted", "shieldedDamage"]
+    },
+    "shadow": {
+      "type": "object",
+      "properties": {
+        "attack": { "type": "number", "exclusiveMinimum": 0 },
+        "defense": { "type": "number", "exclusiveMinimum": 0 },
+        "rocketDefendersAreShadow": { "type": "boolean" }
+      },
+      "required": ["attack", "defense", "rocketDefendersAreShadow"]
+    },
+    "rocketStats": {
+      "type": "object",
+      "properties": {
+        "formula": { "type": "string", "description": "Documentation only; the engine implements it." },
+        "attackIvFromBase": {
+          "type": "object",
+          "properties": {
+            "factor": { "type": "number" },
+            "offset": { "type": "number" }
+          },
+          "required": ["factor", "offset"],
+          "description": "attackIV = floor(factor * baseAtk + offset)"
+        },
+        "defenseIv": { "type": "number" },
+        "hpFactor": { "type": "number" },
+        "hpIv": { "type": "number" },
+        "rankMultiplier": {
+          "type": "object",
+          "properties": {
+            "grunt": { "type": "number", "exclusiveMinimum": 0 },
+            "leader": { "type": "number", "exclusiveMinimum": 0 },
+            "boss": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "required": ["grunt", "leader", "boss"]
+        },
+        "rcpmPrecision": {
+          "type": "string",
+          "enum": ["float32", "float64"]
+        },
+        "rcpmByTrainerLevel": {
+          "type": "object",
+          "propertyNames": { "type": "string", "pattern": "^\\d+$" },
+          "additionalProperties": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      },
+      "required": ["formula", "attackIvFromBase", "defenseIv", "hpFactor", "hpIv", "rankMultiplier", "rcpmPrecision", "rcpmByTrainerLevel"]
+    },
+    "npc": {
+      "type": "object",
+      "properties": {
+        "pauseTurns": {
+          "type": "object",
+          "properties": {
+            "afterChargedMove": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Either side. Added on top of the post-charge no-input turn."
+            },
+            "afterReplacement": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "description": "A Pokémon entering after a faint, either side."
+            },
+            "afterPlayerSwap": { "type": "integer", "minimum": 0, "maximum": 9007199254740991, "description": "Your manual swap." }
+          },
+          "required": ["afterChargedMove", "afterReplacement", "afterPlayerSwap"]
+        },
+        "pauseAddsToPostChargeLock": { "type": "boolean" },
+        "replacementPauseOverridesRunning": { "type": "boolean" },
+        "fastMoveInFlightStillLands": { "type": "boolean" },
+        "chargedMovePolicy": {
+          "type": "string",
+          "enum": ["when-affordable"]
+        },
+        "movePool": {
+          "type": "string",
+          "enum": ["current-pool", "all-including-elite-legacy"]
+        },
+        "shields": {
+          "type": "object",
+          "properties": {
+            "grunt": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+            "leader": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+            "boss": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+          },
+          "required": ["grunt", "leader", "boss"]
+        },
+        "shieldPolicy": {
+          "type": "string",
+          "enum": ["first-player-charged-moves"]
+        }
+      },
+      "required": ["pauseTurns", "pauseAddsToPostChargeLock", "replacementPauseOverridesRunning", "fastMoveInFlightStillLands", "chargedMovePolicy", "movePool", "shields", "shieldPolicy"]
+    },
+    "turnRules": {
+      "type": "object",
+      "properties": {
+        "energyCap": { "type": "integer", "exclusiveMinimum": 0, "maximum": 9007199254740991 },
+        "noInputTurnAfterChargedMove": { "type": "boolean" },
+        "chargedMovePriority": {
+          "type": "string",
+          "enum": ["higher-raw-attack"]
+        },
+        "cmpLoserStillFires": { "type": "boolean" }
+      },
+      "required": ["energyCap", "noInputTurnAfterChargedMove", "chargedMovePriority", "cmpLoserStillFires"]
+    },
+    "player": {
+      "type": "object",
+      "properties": {
+        "shields": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "swapCooldownSeconds": { "type": "number", "minimum": 0 },
+        "freeSwapAfterFaint": { "type": "boolean" }
+      },
+      "required": ["shields", "swapCooldownSeconds", "freeSwapAfterFaint"]
+    },
+    "timer": {
+      "type": "object",
+      "properties": {
+        "baseSeconds": { "type": "number", "minimum": 0 },
+        "perChargedMoveSeconds": { "type": "number", "minimum": 0 }
+      },
+      "required": ["baseSeconds", "perChargedMoveSeconds"]
+    },
+    "wallClock": {
+      "type": "object",
+      "properties": {
+        "playerChargedMoveSeconds": { "type": "number", "minimum": 0 },
+        "npcChargedMoveSeconds": { "type": "number", "minimum": 0 },
+        "faintSwitchSeconds": { "type": "number", "minimum": 0 },
+        "perBattleOverheadSeconds": { "type": "number", "minimum": 0, "description": "Intro/outro; nobody models it, so 0 by default." }
+      },
+      "required": ["playerChargedMoveSeconds", "npcChargedMoveSeconds", "faintSwitchSeconds", "perBattleOverheadSeconds"]
+    },
+    "sensitivity": {
+      "type": "object",
+      "properties": {
+        "pauseTurnsDelta": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 }
+        },
+        "alternateAfterPlayerSwap": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "alternatePlayerChargedMoveSeconds": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 0 }
+        }
+      },
+      "required": ["pauseTurnsDelta"],
+      "description": "Variations to re-run so a recommendation can be labeled robust or fragile."
+    },
+    "sources": {
+      "type": "object",
+      "propertyNames": { "type": "string" },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "confidence": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "refs": {
+            "minItems": 1,
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "note": { "type": "string" }
+        },
+        "required": ["confidence", "refs"]
+      }
+    }
+  },
+  "required": ["id", "description", "effectiveFrom", "turnSeconds", "damage", "shadow", "rocketStats", "npc", "turnRules", "player", "timer", "wallClock", "sensitivity", "sources"],
+  "additionalProperties": false,
+  "title": "grunt-work Rocket mechanics profile"
+}

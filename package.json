@@ -1,0 +1,27 @@
+{
+  "name": "grunt-work",
+  "private": true,
+  "description": "Picks Pokémon GO Team GO Rocket counters: fastest safe teams per grunt and leader.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "sync": "pnpm sync:gamemaster && pnpm sync:lineups",
+    "sync:gamemaster": "node scripts/sync-gamemaster.ts",
+    "sync:lineups": "node scripts/sync-lineups.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "validate:inventory": "node scripts/validate-inventory.ts",
+    "schemas": "node scripts/write-schemas.ts"
+  },
+  "dependencies": {
+    "node-html-parser": "^9.0.22",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
