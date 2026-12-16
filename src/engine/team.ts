@@ -83,6 +83,15 @@ export function species(ctx: EngineContext, speciesId: string): GmPokemon {
   return p;
 }
 
+/**
+ * The gamemaster entry whose move pool applies: pvpoke's `_shadow` entry for a shadow when it has
+ * one (a few shadows lack moves the normal form has, e.g. Shadow Mewtwo has no Counter), else the
+ * species itself. Stats are the same either way.
+ */
+export function movePoolEntry(ctx: EngineContext, speciesId: string, shadow: boolean): GmPokemon {
+  return (shadow ? ctx.pokemon.get(`${speciesId}_shadow`) : undefined) ?? species(ctx, speciesId);
+}
+
 // ---------------------------------------------------------------------------
 // Attackers
 
@@ -145,7 +154,7 @@ export function buildDefender(ctx: EngineContext, speciesId: string, kind: Rocke
   let d = ctx.defenders.get(key);
   if (!d) {
     const p = species(ctx, speciesId);
-    const pool = rocketMovePool(ctx, p);
+    const pool = rocketMovePool(ctx, movePoolEntry(ctx, speciesId, ctx.profile.shadow.rocketDefendersAreShadow));
     d = {
       key,
       speciesId,
@@ -236,6 +245,7 @@ export class TeamEvaluator {
       shields: this.ctx.profile.player.shields,
       npcShields: this.ctx.profile.npc.shields[kind],
       swapWait: 0,
+      inputLocked: false,
     };
   }
 
@@ -275,8 +285,10 @@ export class TeamEvaluator {
 
   /**
    * Every (fast, charged) moveset of the defender, equally likely. A charged move the NPC never
-   * had the energy for can't change the battle (the player plans around the pool, not the real
-   * move), so those share one simulation run with a charged move it never reaches.
+   * had the energy for can't change the battle, so those share one simulation run with a charged
+   * move it never reaches. That holds only for policies that don't look at the NPC's charged move
+   * before it is used (`Battle.npcRevealed`); this project's policies plan against the pool's most
+   * damaging move until then. A policy that peeks would make this shortcut wrong.
    */
   outcomes(state: TeamState, d: DefenderSpec, slotsAfter: number, first: boolean): Outcome[] {
     const key = `${stateKey(state)}#${d.key}#${slotsAfter}#${first ? 1 : 0}`;

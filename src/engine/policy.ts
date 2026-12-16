@@ -259,17 +259,17 @@ export class RiskPolicy extends BasePolicy implements PlayerPolicy {
 
     const fires = b.npcShields > 0 && ks.length ? [cheapest(b, ks)] : ks;
     let bestAction = FAST;
-    let bestCost = this.playout(b, new FirstThen(FAST, this.base));
+    let bestCost = this.playout(b, new FirstThen(FAST, this.base), true);
     let hold = false;
     if (ks.length) {
-      const holdCost = this.playout(b, this.fastOnly);
+      const holdCost = this.playout(b, this.fastOnly, true);
       if (holdCost < bestCost) {
         bestCost = holdCost;
         hold = true;
       }
     }
     for (const k of fires) {
-      const c = this.playout(b, new FirstThen(k, this.base));
+      const c = this.playout(b, new FirstThen(k, this.base), true);
       if (c < bestCost) {
         bestCost = c;
         bestAction = k;
@@ -277,7 +277,7 @@ export class RiskPolicy extends BasePolicy implements PlayerPolicy {
       }
     }
     for (const j of swaps) {
-      const c = this.playout(b, new FirstThen(SWAP + j, this.base));
+      const c = this.playout(b, new FirstThen(SWAP + j, this.base), true);
       if (c < bestCost) {
         bestCost = c;
         bestAction = SWAP + j;
@@ -295,7 +295,7 @@ export class RiskPolicy extends BasePolicy implements PlayerPolicy {
       if (h <= 0) return;
       const trial = b.clone();
       trial.bringIn(i, false);
-      const c = this.playout(trial, this.base, b);
+      const c = this.playout(trial, this.base, false, b);
       if (c < bestCost) {
         bestCost = c;
         best = i;
@@ -320,8 +320,9 @@ export class RiskPolicy extends BasePolicy implements PlayerPolicy {
   /**
    * Plays the current defender out from `b` with `policy` and returns its risk-adjusted cost,
    * measured from `origin` (defaults to `b`). Stops at the first faint on either side.
+   * `midTurn`: `b` is waiting for this turn's decision, so the playout finishes this turn first.
    */
-  private playout(b: Battle, policy: PlayerPolicy, origin: Battle = b): number {
+  private playout(b: Battle, policy: PlayerPolicy, midTurn: boolean, origin: Battle = b): number {
     this.playouts++;
     const p = this.params;
     const sim = b.clone();
@@ -329,7 +330,8 @@ export class RiskPolicy extends BasePolicy implements PlayerPolicy {
     if (!sim.npcRevealed) sim.setNpcCharged(this.assumedThreat(sim));
     const faintsBefore = origin.playerFaints;
     const stop = sim.turn + p.horizonTurns;
-    while (sim.turn < stop && sim.playerFaints === faintsBefore && sim.step(policy));
+    let going = midTurn ? sim.finishTurn(policy) : true;
+    while (going && sim.turn < stop && sim.playerFaints === faintsBefore) going = sim.step(policy);
 
     let cost = sim.seconds - origin.seconds;
     if (!sim.done) cost += (sim.nHp / sim.npc.hp) * p.unfinishedSeconds;

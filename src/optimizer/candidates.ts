@@ -3,7 +3,7 @@ import type { Inventory } from '../data/inventory.ts';
 import type { LevelProfile } from '../data/results.ts';
 import { EXCLUDED_MOVES } from '../engine/moves.ts';
 import type { Ivs } from '../engine/stats.ts';
-import { buildAttacker, type AttackerSpec, type EngineContext } from '../engine/team.ts';
+import { buildAttacker, movePoolEntry, type AttackerSpec, type EngineContext } from '../engine/team.ts';
 import type { Combatant } from '../engine/stats.ts';
 
 /** A Pokémon the optimizer may use, with every moveset it may run. */
@@ -59,8 +59,8 @@ export function makeCandidate(ctx: EngineContext, build: Build, moveset: Moveset
 
 /** Tags that rule a gamemaster entry out of ideal teams (docs/decisions.md: no megas). */
 const EXCLUDED_TAGS = new Set(['mega', 'supermega', 'duplicate', 'duplicateeuic', 'teambuilderexclude']);
-/** Pokémon at the budget profile's lower level (L40): legendary and mythical, plus ultra beasts. */
-const BUDGET_L40_TAGS = new Set(['legendary', 'mythical', 'ultrabeast']);
+/** Pokémon at the budget profile's lower level (L40): legendary and mythical (docs/decisions.md). */
+const BUDGET_L40_TAGS = new Set(['legendary', 'mythical']);
 const HUNDO: Ivs = { atk: 15, def: 15, hp: 15 };
 
 export function budgetLevel(p: GmPokemon, profile: LevelProfile): number {
@@ -80,12 +80,13 @@ export function idealBuilds(ctx: EngineContext, levelProfile: LevelProfile): Bui
     if (p.released === false || p.speciesId.endsWith('_shadow')) continue;
     if ((p.tags ?? []).some((t) => EXCLUDED_TAGS.has(t))) continue;
     if ((p as GmPokemon & { formChange?: unknown }).formChange) continue;
-    const fastMoves = p.fastMoves.filter((m) => !EXCLUDED_MOVES.has(m));
-    const chargedMoves = p.chargedMoves.filter((m) => !EXCLUDED_MOVES.has(m));
-    if (!fastMoves.length || !chargedMoves.length) continue;
     const level = budgetLevel(p, levelProfile);
     const variants: Build['variant'][] = ctx.shadowEligible.has(p.speciesId) ? ['normal', 'shadow'] : ['normal'];
     for (const variant of variants) {
+      const moves = movePoolEntry(ctx, p.speciesId, variant === 'shadow');
+      const fastMoves = moves.fastMoves.filter((m) => !EXCLUDED_MOVES.has(m));
+      const chargedMoves = moves.chargedMoves.filter((m) => !EXCLUDED_MOVES.has(m));
+      if (!fastMoves.length || !chargedMoves.length) continue;
       builds.push({
         key: `${p.speciesId}:${variant}`,
         group: p.speciesId,
@@ -112,8 +113,8 @@ export function idealBuilds(ctx: EngineContext, levelProfile: LevelProfile): Bui
  */
 export function ownedBuilds(ctx: EngineContext, inventory: Inventory): Build[] {
   return inventory.pokemon.map((p) => {
-    const species = ctx.pokemon.get(p.speciesId);
-    if (!species) throw new Error(`Inventory ${p.id}: unknown species ${p.speciesId}`);
+    if (!ctx.pokemon.has(p.speciesId)) throw new Error(`Inventory ${p.id}: unknown species ${p.speciesId}`);
+    const species = movePoolEntry(ctx, p.speciesId, p.variant === 'shadow');
     const special = new Set([...(species.eliteMoves ?? []), ...(species.legacyMoves ?? [])]);
     const tm = (pool: string[], known: readonly string[]) =>
       p.lockedMoveset

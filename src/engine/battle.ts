@@ -31,6 +31,10 @@ export interface BattleRules {
   pauseAfterSwap: number;
   pauseAddsToLock: boolean;
   replacementOverrides: boolean;
+  /** No new inputs from either side the turn after a charged move (pvpoke). */
+  noInputAfterCharged: boolean;
+  /** An NPC fast move already in flight when a pause starts still lands. */
+  fastInFlightLands: boolean;
   cmpLoserStillFires: boolean;
   energyCap: number;
   swapTurns: number;
@@ -38,7 +42,11 @@ export interface BattleRules {
   npcChargedSeconds: number;
   faintSeconds: number;
   swapSeconds: number;
-  /** Safety limit per segment: the battle timer's base length, in turns. */
+  /**
+   * Runaway guard per segment, at the battle timer's base length in turns. The in-game timer
+   * itself (per battle, extended per charged move) isn't modelled: the slowest team in the
+   * results takes about a fifth of it.
+   */
   maxTurns: number;
 }
 
@@ -51,6 +59,8 @@ export function battleRules(profile: MechanicsProfile): BattleRules {
     pauseAfterSwap: profile.npc.pauseTurns.afterPlayerSwap,
     pauseAddsToLock: profile.npc.pauseAddsToPostChargeLock,
     replacementOverrides: profile.npc.replacementPauseOverridesRunning,
+    noInputAfterCharged: profile.turnRules.noInputTurnAfterChargedMove,
+    fastInFlightLands: profile.npc.fastMoveInFlightStillLands,
     cmpLoserStillFires: profile.turnRules.cmpLoserStillFires,
     energyCap: profile.turnRules.energyCap,
     swapTurns: Math.round(profile.player.swapCooldownSeconds / t),
@@ -74,10 +84,12 @@ export interface TeamState {
   npcShields: number;
   /** Turns until a manual swap is allowed. */
   swapWait: number;
+  /** The previous defender went down to a charged move, so the next turn takes no inputs. */
+  inputLocked: boolean;
 }
 
 export function stateKey(s: TeamState): string {
-  return `${s.active}|${s.hp.join(',')}|${s.energy.join(',')}|${s.atkStage},${s.defStage}|${s.shields},${s.npcShields}|${s.swapWait}`;
+  return `${s.active}|${s.hp.join(',')}|${s.energy.join(',')}|${s.atkStage},${s.defStage}|${s.shields},${s.npcShields}|${s.swapWait}|${s.inputLocked ? 1 : 0}`;
 }
 
 export interface PlayerPolicy {
@@ -191,6 +203,7 @@ export class Battle {
     b.shields = state.shields;
     b.npcShields = state.npcShields;
     b.swapReady = state.swapWait;
+    b.prevCharged = state.inputLocked;
     b.nHp = npc.hp;
     b.pauseThrough = opts.npcPausedTurns;
 
@@ -282,16 +295,31 @@ export class Battle {
   /** Plays one turn. Returns false once the segment is over. */
   step(policy: PlayerPolicy): boolean {
     if (this.done || this.lost) return false;
-    const r = this.rules;
-    const turn = ++this.turn;
+    this.beginTurn();
+    return this.finishTurn(policy);
+  }
+
+  /** Starts the next turn: the turn counter and cooldowns move on, nothing is decided yet. */
+  beginTurn(): void {
+    this.turn++;
     if (this.pCd > 0) this.pCd--;
     if (this.nCd > 0) this.nCd--;
+  }
+
+  /**
+   * Decides and resolves the current turn. A policy that plans by simulation calls this on a
+   * clone of the battle it is deciding for, so its trial action happens on the same turn.
+   */
+  finishTurn(policy: PlayerPolicy): boolean {
+    const r = this.rules;
+    const turn = this.turn;
     const prev = this.prevCharged;
+    const locked = prev && r.noInputAfterCharged;
 
     // Decisions (simultaneous, before anything resolves). No new inputs the turn after a charged move.
     let pCharged = -1;
     let nCharged = false;
-    if (!prev && this.pCd === 0) {
+    if (!locked && this.pCd === 0) {
       const action = policy.decide(this);
       if (action >= SWAP) {
         this.swapTo(action - SWAP);
@@ -305,7 +333,7 @@ export class Battle {
         this.pCd += 1;
       }
     }
-    if (!prev && this.nCd === 0 && turn > this.pauseThrough) {
+    if (!locked && this.nCd === 0 && turn > this.pauseThrough) {
       if (this.nEnergy > this.maxNpcEnergyAtInput) this.maxNpcEnergyAtInput = this.nEnergy;
       if (this.nEnergy >= this.npcCharged.energy) {
         nCharged = true;
@@ -364,11 +392,12 @@ export class Battle {
     }
     this.prevCharged = pCharged >= 0 || nCharged;
 
-    // Faints. Replacements arrive after the turn; nothing in flight crosses a faint.
+    // Faints. Replacements arrive after the turn; nothing in flight crosses a faint. The faint
+    // switch time counts once per turn, and only when a replacement follows.
     const npcDown = this.nHp <= 0;
     const playerDown = this.hp[this.active]! <= 0;
     if (npcDown || playerDown) {
-      this.seconds += r.faintSeconds;
+      if (npcDown ? this.slotsAfter > 0 : this.aliveCount() > 0) this.seconds += r.faintSeconds;
       this.events++;
       if (playerDown) this.playerFaints++;
       if (npcDown) {
@@ -445,6 +474,7 @@ export class Battle {
     const r = this.rules;
     const until = turn + (r.pauseAddsToLock ? 1 : 0) + r.pauseAfterCharged;
     if (until > this.pauseThrough) this.pauseThrough = until;
+    if (!r.fastInFlightLands) this.nFastStart = -1;
     this.events++;
   }
 
@@ -493,6 +523,7 @@ export class Battle {
     this.bringIn(i, true);
     this.swapReady = this.turn + r.swapTurns;
     this.pauseThrough = Math.max(this.pauseThrough, this.turn + r.pauseAfterSwap);
+    if (!r.fastInFlightLands) this.nFastStart = -1;
     this.seconds += r.swapSeconds;
     // The swap takes this turn; the new Pokémon acts next turn.
     this.pCd = 1;
@@ -515,6 +546,7 @@ export class Battle {
       shields: this.shields,
       npcShields: this.npcShields,
       swapWait: Math.max(0, this.swapReady - this.turn),
+      inputLocked: this.prevCharged && this.rules.noInputAfterCharged,
     };
   }
 }

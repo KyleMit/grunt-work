@@ -1,6 +1,7 @@
 import type { Rocket } from '../data/lineups.ts';
 import type { Attacker, Matchup, TeamResult } from '../data/results.ts';
 import type { BattleMove } from '../engine/moves.ts';
+import { effectivenessSteps } from '../engine/type-chart.ts';
 import type { DefenderSpec, RocketSpec, TeamOutcome } from '../engine/team.ts';
 import type { Candidate } from './candidates.ts';
 import { duelCost } from './objective.ts';
@@ -36,9 +37,12 @@ export function mainType(rocket: Rocket, spec: RocketSpec): string | null {
   return null;
 }
 
-/** Super effective (any multiplier above 1). */
-function superEffective(opt: Optimizer, move: Pick<BattleMove, 'type'>, types: readonly string[]): boolean {
-  return opt.ctx.dmg.effectiveness(move.type, types) > 1;
+/**
+ * Super effective: more weaknesses than resistances. Counted in type-chart steps, because the
+ * float32 multipliers make a neutral double type (1.6 × 0.625) come out a hair above 1.
+ */
+function superEffective(move: Pick<BattleMove, 'type'>, types: readonly string[]): boolean {
+  return effectivenessSteps(move.type, types) > 0;
 }
 
 /**
@@ -54,27 +58,27 @@ export function matchups(opt: Optimizer, rocket: Rocket, spec: RocketSpec, membe
     });
     const enemyMoves = [...def.fast, ...def.charged];
     if (duels[best]!.faintChance > NO_ANSWER_FAINT_CHANCE) {
-      const threat = members.some((m) => enemyMoves.some((mv) => superEffective(opt, mv, m.combatant.types)));
+      const threat = members.some((m) => enemyMoves.some((mv) => superEffective(mv, m.combatant.types)));
       return { attacker: null, attackType: null, via: null, threat };
     }
     const a = members[best]!.combatant;
     let attackType: string | null = null;
     let via: Matchup['via'] = null;
-    if (superEffective(opt, a.fast, def.types)) {
+    if (superEffective(a.fast, def.types)) {
       attackType = a.fast.type;
       via = 'fast';
     } else {
-      let bestEff = 1;
+      let bestSteps = 0;
       for (const m of a.charged) {
-        const eff = opt.ctx.dmg.effectiveness(m.type, def.types);
-        if (eff > bestEff) {
-          bestEff = eff;
+        const steps = effectivenessSteps(m.type, def.types);
+        if (steps > bestSteps) {
+          bestSteps = steps;
           attackType = m.type;
           via = 'charged';
         }
       }
     }
-    const threat = enemyMoves.some((mv) => superEffective(opt, mv, a.types));
+    const threat = enemyMoves.some((mv) => superEffective(mv, a.types));
     return { attacker: best, attackType, via, threat };
   };
 
@@ -105,7 +109,7 @@ export function matchups(opt: Optimizer, rocket: Rocket, spec: RocketSpec, membe
         main !== null &&
         def.types.includes(main) &&
         teamTypes.length > 0 &&
-        !teamTypes.some((t) => superEffective(opt, { type: t }, def.types)),
+        !teamTypes.some((t) => superEffective({ type: t }, def.types)),
     })),
   );
 }

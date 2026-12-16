@@ -128,8 +128,82 @@ describe('charged moves', () => {
   });
 });
 
+describe('profile switches', () => {
+  it('without the post-charge no-input turn, both sides act on the turn after a charged move', () => {
+    const b = setup({ energy: [35], charged: null, fast: 'LICK' });
+    b.rules = { ...b.rules, noInputAfterCharged: false };
+    const decided: number[] = [];
+    const policy = scripted((x) => (decided.push(x.turn), x.turn === 1 ? 0 : FAST));
+    b.step(policy);
+    b.step(policy);
+    expect(decided).toEqual([1, 2]);
+    expect(b.teamState().inputLocked).toBe(false);
+  });
+
+  it('an NPC fast move in flight when a pause starts lands only if the profile says so', () => {
+    // Mud Slap (3 turns) starts on turn 1 and is still in flight when Cross Chop resolves.
+    const hpAfter = (lands: boolean) => {
+      const b = setup({ energy: [35], charged: null, fast: 'MUD_SLAP' });
+      b.rules = { ...b.rules, fastInFlightLands: lands };
+      b.run(scripted((x) => (x.turn === 1 ? 0 : FAST)), 4);
+      return { lost: b.team[0]!.hp - b.hp[0]!, hit: b.npcDamage(0) };
+    };
+    const landed = hpAfter(true);
+    expect(landed.lost).toBe(landed.hit);
+    expect(hpAfter(false).lost).toBe(0);
+  });
+});
+
+describe('carrying over between defenders', () => {
+  it('a knockout by a charged move locks the first turn against the next defender', () => {
+    const b = setup({ energy: [35], charged: null });
+    b.nHp = 1;
+    b.step(scripted(() => 0));
+    expect(b.done).toBe(true);
+    const state = b.teamState();
+    expect(state.inputLocked).toBe(true);
+
+    const team = [buildAttacker(ctx, machamp)];
+    const d = buildDefender(ctx, 'ursaring', 'grunt');
+    const next = Battle.start(ctx.rules, ctx.dmg, team, defenderCombatant(ctx, d, d.fast[0]!, NEVER_CHARGED), NEVER_CHARGED, state, {
+      slotsAfter: 0,
+      npcPausedTurns: 0,
+    });
+    const decided: number[] = [];
+    next.run(scripted((x) => (decided.push(x.turn), FAST)), 3);
+    expect(decided[0]).toBe(2);
+  });
+
+  it('the risk policy decides for the current turn: it fires before an NPC fast move in flight lands', () => {
+    // Mud Slap started on turn 1 lands at the end of turn 3 and would knock Machamp out; a
+    // Counter started on turn 3 lands on turn 4, too late. Cross Chop on turn 3 wins first.
+    const b = setup({ energy: [35], charged: null, fast: 'MUD_SLAP' });
+    b.nHp = 2 * b.playerDamage(0);
+    b.hp[0] = b.npcDamage(0);
+    const fast = scripted(() => FAST);
+    b.step(fast);
+    b.step(fast);
+    b.step(ctx.policy);
+    expect(b.done).toBe(true);
+    expect(b.playerFaints).toBe(0);
+    expect(b.playerCharged).toBe(1);
+  });
+});
+
 describe('wall-clock time', () => {
-  it('is turns × 0.5 s plus 10 s per player charged move, 7 s per NPC charged move and 1 s per faint', () => {
+  it('counts the faint switch time only when a replacement follows', () => {
+    const seconds = (slotsAfter: number) => {
+      const b = setup({ energy: [35], charged: null });
+      b.slotsAfter = slotsAfter;
+      b.nHp = 1;
+      b.step(scripted(() => 0));
+      return b.seconds;
+    };
+    expect(seconds(0)).toBe(profile.wallClock.playerChargedMoveSeconds);
+    expect(seconds(1)).toBe(profile.wallClock.playerChargedMoveSeconds + profile.wallClock.faintSwitchSeconds);
+  });
+
+  it('is turns × 0.5 s plus 10 s per player charged move, 7 s per NPC charged move and 1 s per faint a replacement follows', () => {
     const b = setup({ team: [machamp, rampardos], defender: 'kangaskhan', charged: 'CRUNCH' });
     const policy = ctx.policy;
     let chargedTurns = 0;
@@ -145,7 +219,8 @@ describe('wall-clock time', () => {
       (b.turn - chargedTurns) * profile.turnSeconds +
       b.playerCharged * w.playerChargedMoveSeconds +
       b.npcChargedCount * w.npcChargedMoveSeconds +
-      (b.playerFaints + 1) * w.faintSwitchSeconds +
+      // Every player faint here is followed by a replacement; the defender's only if more come.
+      (b.playerFaints + (b.slotsAfter > 0 ? 1 : 0)) * w.faintSwitchSeconds +
       swaps * (w.playerSwapSeconds ?? 0);
     expect(b.seconds).toBeCloseTo(expected, 9);
   });

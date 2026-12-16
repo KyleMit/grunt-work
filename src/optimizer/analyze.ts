@@ -103,7 +103,10 @@ export async function analyze(opts: AnalyzeOptions): Promise<AnalyzeOutput> {
   };
 
   try {
-    const idealJobs = rockets.map((r) => run({ rocketId: r.id, pool: 'ideal' }));
+    // Started now, awaited at the end; the catch keeps an early failure from being unhandled
+    // while the owned-Pokémon work runs (the await below still throws it).
+    const idealJobs = Promise.all(rockets.map((r) => run({ rocketId: r.id, pool: 'ideal' })));
+    idealJobs.catch(() => {});
     const yours = new Map<string, SolvedTeam | undefined>();
     const locks: Record<string, Moveset> = {};
     await Promise.all(
@@ -135,20 +138,26 @@ export async function analyze(opts: AnalyzeOptions): Promise<AnalyzeOutput> {
       if (!contested.length) break;
       const [id, groups] = contested[0]!;
 
-      // What each rocket using it would lose without it.
+      // What each rocket using it would lose without it. The search is heuristic, so a search
+      // without it can find a better team than the first one; that rocket then takes the better
+      // team and doesn't need this Pokémon at all (loss 0).
       const users = [...groups.values()].flatMap((g) => g.rockets);
       const without = new Map(
         await Promise.all(
           users.map(async (rocketId) => {
             const r = await run({ rocketId, pool: 'yours', locks: { ...locks }, excluded: [id] });
-            return [rocketId, r.teams[0]?.score ?? NO_TEAM_SECONDS] as const;
+            const team = r.teams[0];
+            if (team && team.score < yours.get(rocketId)!.score) yours.set(rocketId, team);
+            return [rocketId, team?.score ?? NO_TEAM_SECONDS] as const;
           }),
         ),
       );
+      // Sum over the rockets that share a moveset: every grunt counts equally (docs/decisions.md),
+      // so the moveset goes where the season loses the most seconds without it.
       const losses = [...groups.values()]
         .map((g) => ({
           ...g,
-          loss: g.rockets.reduce((s, rocketId) => s + without.get(rocketId)! - yours.get(rocketId)!.score, 0),
+          loss: g.rockets.reduce((s, rocketId) => s + Math.max(0, without.get(rocketId)! - yours.get(rocketId)!.score), 0),
         }))
         .sort((a, b) => b.loss - a.loss);
       const [winner, runnerUp] = [losses[0]!, losses[1]!];
@@ -178,7 +187,7 @@ export async function analyze(opts: AnalyzeOptions): Promise<AnalyzeOutput> {
       );
     }
 
-    const ideal = new Map((await Promise.all(idealJobs)).map((r) => [r.job.rocketId, r.teams]));
+    const ideal = new Map((await idealJobs).map((r) => [r.job.rocketId, r.teams]));
     const rocketResults: RocketResult[] = lineups.rockets
       .filter((r) => !wanted || wanted.has(r.id))
       .map((r) => ({
