@@ -120,6 +120,7 @@
     "playerChargedMoveSeconds": 10,
     "npcChargedMoveSeconds": 7,
     "faintSwitchSeconds": 1,
+    "playerSwapSeconds": 2,
     "perBattleOverheadSeconds": 0
   },
   "sensitivity": {
@@ -185,7 +186,7 @@
     "wallClock": {
       "confidence": "low",
       "refs": ["https://github.com/danshestak/shadow-battler/blob/1919fe84d855007944d28508c53ab6ddcc7b22b9/backend/src/main/java/com/shadowbattler/simulator/model/battle/BattleContext.java#L27-L39", "https://github.com/pvpoke/pvpoke/blob/e19c05632673bfa9b5f4ea6e4516fb76e1c5297e/src/js/battle/Battle.js#L58"],
-      "note": "Only shadow-battler models clock time. The 10 s player charged move includes the swipe minigame. The +7 s timer extension per charged move supports the 7 s NPC figure."
+      "note": "Only shadow-battler models clock time. The 10 s player charged move includes the swipe minigame. The +7 s timer extension per charged move supports the 7 s NPC figure. playerSwapSeconds (2 s to open the swap menu and pick) is this project's estimate; no engine models it."
     }
   }
 }
