@@ -21,12 +21,13 @@ function siteData(): Plugin {
     },
     configureServer(server) {
       server.watcher.add(inputs);
-      server.watcher.on('change', (file) => {
+      const reload = (file: string) => {
         if (!isInput(file)) return;
         const mod = server.moduleGraph.getModuleById(RESOLVED);
         if (mod) server.moduleGraph.invalidateModule(mod);
         server.ws.send({ type: 'full-reload' });
-      });
+      };
+      server.watcher.on('change', reload).on('add', reload).on('unlink', reload);
     },
   };
 }

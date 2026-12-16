@@ -242,18 +242,24 @@ export function MoveList({ moves }: { moves: MemberMove[] }) {
 
 // ---------------------------------------------------------------------------
 
-function WeaknessGrid({ rows, wide, plain }: { rows: GridCell[][]; wide: boolean; plain: boolean }) {
+function WeaknessGrid({ rows, wide, plain }: { rows: (GridCell | null)[][]; wide: boolean; plain: boolean }) {
+  const columns = Math.max(3, ...rows.map((row) => row.length));
   return (
-    <div className="wgrid" data-wide={wide || undefined} data-plain={plain || undefined}>
+    <div
+      className="wgrid"
+      data-wide={wide || undefined}
+      data-plain={plain || undefined}
+      style={{ '--columns': columns } as CSSProperties}
+    >
       {rows.map((cells, i) => (
         <div key={i} className="wgrid__round" role="group" aria-label={`Round ${i + 1}`}>
           <span className="wgrid__num" aria-hidden="true">
             {i + 1}
           </span>
           <div className="wgrid__cells">
-            {cells.map((c, j) => (
-              <Cell key={`${c.speciesId}-${j}`} cell={c} wide={wide} plain={plain} />
-            ))}
+            {cells.map((c, j) =>
+              c ? <Cell key={`${c.speciesId}-${j}`} cell={c} wide={wide} plain={plain} /> : <div key={j} aria-hidden="true" />,
+            )}
           </div>
         </div>
       ))}

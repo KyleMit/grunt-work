@@ -77,24 +77,50 @@ export function teamAttackTypes(team: SiteTeam, data: Pick<SiteData, 'moves'>): 
   return out;
 }
 
+function alignAnswerColumns(
+  cells: GridCell[],
+  answerColumns: ReadonlyMap<string, number>,
+  width: number,
+): (GridCell | null)[] {
+  const aligned: (GridCell | null)[] = [];
+  for (const [i, cell] of cells.entries()) {
+    const type = cell.trap || cell.noAnswer ? null : cell.attackType;
+    // Anchor the first defender of each type. Further defenders of that type go beside it.
+    const preferred = type && type !== cells[i - 1]?.attackType ? answerColumns.get(type) : undefined;
+    const column = preferred ?? aligned.length;
+    if (column < aligned.length || column >= width) return cells;
+    while (aligned.length < column) aligned.push(null);
+    aligned.push(cell);
+  }
+  return aligned;
+}
+
 /**
  * One row per lineup slot. With a team, defenders line up by the type that answers them: the type
  * answering the most defenders in the whole lineup comes first, odd ones out next to last and
- * defenders with no answer last. Without a team the lineup order is kept and nothing is lit.
+ * defenders with no answer last. If the preferred columns cannot fit in order, pack the row.
+ * Without a team the lineup order is kept and nothing is lit.
  */
 export function weaknessGrid(
   rocket: SiteRocket,
   team: SiteTeam | null,
   data: Pick<SiteData, 'species' | 'moves'>,
-): GridCell[][] {
+): (GridCell | null)[][] {
   const attackTypes = team ? teamAttackTypes(team, data) : new Set<string>();
   const typeCount = new Map<string, number>();
+  const answeredTypes = new Set<string>();
   if (team) {
     for (const slot of team.matchups) {
-      for (const m of slot) if (m.attackType) typeCount.set(m.attackType, (typeCount.get(m.attackType) ?? 0) + 1);
+      for (const m of slot) {
+        if (!m.attackType) continue;
+        typeCount.set(m.attackType, (typeCount.get(m.attackType) ?? 0) + 1);
+        if (!m.trap && m.attacker !== null) answeredTypes.add(m.attackType);
+      }
     }
   }
   const typeRank = [...typeCount.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t);
+  const answerColumns = new Map(typeRank.filter((type) => answeredTypes.has(type)).map((type, column) => [type, column]));
+  const width = Math.max(0, ...rocket.slots.map((slot) => slot.options.length));
 
   return rocket.slots.map((slot, i) => {
     const cells = slot.options.map((o, j): GridCell & { order: number[] } => {
@@ -120,7 +146,8 @@ export function weaknessGrid(
       for (let k = 0; k < a.order.length; k++) if (a.order[k] !== b.order[k]) return a.order[k]! - b.order[k]!;
       return 0;
     });
-    return cells.map(({ order: _, ...cell }) => cell);
+    const row = cells.map(({ order: _, ...cell }) => cell);
+    return team ? alignAnswerColumns(row, answerColumns, width) : row;
   });
 }
 
@@ -242,7 +269,7 @@ export function ownedRows(data: Pick<SiteData, 'inventory' | 'species' | 'moves'
 
 /** Lowercased text a rocket matches on: name, quote, defenders and the profile's team members. */
 export function searchText(rocket: SiteRocket, data: Pick<SiteData, 'species'>, result?: SiteRocketResult): string {
-  const names = rocket.slots.flatMap((s) => s.options.map((o) => data.species[o.speciesId]?.name ?? o.name));
+  const names = rocket.slots.flatMap((s) => s.options.flatMap((o) => [o.name, data.species[o.speciesId]?.name]));
   const teams = result ? [...(result.yours ? [result.yours] : []), ...result.ideal] : [];
   const members = teams.flatMap((t) => t.attackers.map((a) => data.species[a.speciesId]?.name ?? a.speciesId));
   return [rocket.name, rocket.quote, rocket.kind, ...names, ...members].join(' ').toLowerCase();

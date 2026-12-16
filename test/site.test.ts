@@ -1,15 +1,25 @@
-import { describe, expect, it } from 'vitest';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { loadInventory } from '../src/data/inventory.ts';
 import { loadLineups } from '../src/data/lineups.ts';
 import { loadMechanics } from '../src/data/mechanics.ts';
+import { paths } from '../src/data/paths.ts';
 import { ResultsFileSchema } from '../src/data/results.ts';
 import { weaknesses } from '../src/data/type-chart.ts';
 import { expectedAssetFiles, listResultsFiles, missingAssetFiles, neededSpecies } from '../src/site/assets.ts';
 import { buildSiteData, resolveResultsFile } from '../src/site/site-data.ts';
-import { memberMoves, ownedRows, teamOptions, weaknessGrid } from '../web/src/model.ts';
-import { readFileSync } from 'node:fs';
+import { memberMoves, ownedRows, searchText, teamOptions, weaknessGrid } from '../web/src/model.ts';
 
 const m = loadMechanics().damage;
+const loadSample = () => ResultsFileSchema.parse(JSON.parse(readFileSync(paths.sampleResults, 'utf8')));
+
+function tempResultsDir() {
+  const dir = mkdtempSync(join(tmpdir(), 'grunt-work-results-'));
+  onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
 
 describe('type chart', () => {
   it('lists weaknesses with double weaknesses first', () => {
@@ -33,21 +43,51 @@ describe('site assets', () => {
   });
 });
 
+describe('results selection', () => {
+  it('prefers real results from the current season, then an earlier season, and only falls back to the sample for budget', () => {
+    const dir = tempResultsDir();
+    const season = loadLineups().season;
+    const nextSeason = '2099-01-01';
+    expect(resolveResultsFile(season, 'budget', dir)).toBe(paths.sampleResults);
+    expect(resolveResultsFile(season, 'max', dir)).toBeNull();
+
+    const writeResults = (date: string) => {
+      const seasonDir = join(dir, date);
+      const file = join(seasonDir, 'budget.json');
+      const sample = loadSample();
+      mkdirSync(seasonDir);
+      writeFileSync(
+        file,
+        JSON.stringify({ ...sample, season: date, sample: false, inputs: { ...sample.inputs, lineupSeason: date } }),
+      );
+      return file;
+    };
+    const current = writeResults(season);
+    expect(resolveResultsFile(season, 'budget', dir)).toBe(current);
+    expect(resolveResultsFile(nextSeason, 'budget', dir)).toBe(current);
+    expect(resolveResultsFile(nextSeason, 'max', dir)).toBeNull();
+    const next = writeResults(nextSeason);
+    expect(resolveResultsFile(nextSeason, 'budget', dir)).toBe(next);
+  });
+});
+
 describe('site data', () => {
-  const data = buildSiteData();
+  const data = buildSiteData({ budget: paths.sampleResults });
   const results = data.profiles[0]!;
   const rocket = (id: string) => data.rockets.find((r) => r.id === id)!;
 
   it('ships every rocket in the lineup snapshot, and budget results first', () => {
     expect(data.rockets).toHaveLength(loadLineups().rockets.length);
     expect(results.profile).toBe('budget');
+    expect(results.sample).toBe(true);
     expect(results.issues).toEqual([]);
     expect(Object.keys(data.species)).toEqual(expect.arrayContaining(['sableye', 'weezing_galarian', 'kartana']));
   });
 
-  it('falls back to the sample for budget only', () => {
-    expect(resolveResultsFile('1999-01-01', 'budget')).toMatch(/sample\.json$/);
-    expect(resolveResultsFile('1999-01-01', 'max')).toBeNull();
+  it('indexes both the lineup and gamemaster names of a defender', () => {
+    const index = searchText(rocket('cliff'), data);
+    expect(index).toContain('galarian weezing');
+    expect(index).toContain('weezing (galarian)');
   });
 
   it('offers S, AA and Yours, or S, AA and A without a team of your own', () => {
@@ -59,19 +99,30 @@ describe('site data', () => {
 
   it("lines defenders up by the type that answers them, odd ones out to the right", () => {
     const normal = weaknessGrid(rocket('normal-type-male-grunt'), results.rockets['normal-type-male-grunt']!.yours, data);
-    expect(normal.map((row) => row.at(-1)!.speciesId)).toEqual(['hoothoot', 'starly', 'swellow']);
+    expect(normal.map((row) => row[2]?.speciesId)).toEqual(['hoothoot', 'starly', 'swellow']);
     expect(normal[0]![0]!.lit.map((w) => w.type)).toEqual(['fighting']);
 
     const ghost = weaknessGrid(rocket('ghost-type-male-grunt'), results.rockets['ghost-type-male-grunt']!.yours, data);
-    expect(ghost[1]!.map((c) => c.speciesId)).toEqual(['dusclops', 'cofagrigus', 'sableye']);
+    expect(ghost[1]!.map((c) => c?.speciesId)).toEqual(['dusclops', 'cofagrigus', 'sableye']);
     expect(ghost[1]![2]).toMatchObject({ trap: true, lit: [{ type: 'fairy', double: false }] });
+  });
+
+  it('aligns Cliff’s Grass answers in rounds 1 and 2 and packs round 3 within the same width', () => {
+    const aa = results.rockets.cliff!.ideal.find((team) => team.tier === 'AA')!;
+    const grid = weaknessGrid(rocket('cliff'), aa, data);
+    expect(grid[0]![0]).toBeNull();
+    expect(grid[0]![1]).toMatchObject({ speciesId: 'cubone', attackType: 'grass' });
+    expect(grid[1]![1]).toMatchObject({ speciesId: 'golurk', attackType: 'grass' });
+    expect(grid[2]!.map((cell) => cell?.speciesId)).toEqual(['tyranitar', 'camerupt', 'gallade']);
+    expect(Math.max(...grid.map((row) => row.length))).toBe(3);
   });
 
   it('puts unanswered defenders last and keeps lineup order without a team', () => {
     const cliff = weaknessGrid(rocket('cliff'), results.rockets.cliff!.yours, data);
-    expect(cliff[2]!.at(-1)).toMatchObject({ speciesId: 'gallade', noAnswer: true });
+    expect(cliff[2]!.map((c) => c?.speciesId)).toEqual(['tyranitar', 'camerupt', 'gallade']);
+    expect(cliff[2]![2]).toMatchObject({ noAnswer: true });
     const fire = weaknessGrid(rocket('fire-type-female-grunt'), null, data);
-    expect(fire[0]!.map((c) => c.speciesId)).toEqual(['litwick', 'ponyta', 'torchic']);
+    expect(fire[0]!.map((c) => c?.speciesId)).toEqual(['litwick', 'ponyta', 'torchic']);
     expect(fire[0]![0]!.lit).toEqual([]);
   });
 
@@ -102,5 +153,34 @@ describe('site data', () => {
     expect(machamp.teams).toBe(2);
     expect(rows.find((r) => r.owned.id === 'metagross-shadow-1')!.tags.map((t) => t.text)).toContain('Needs TM');
     expect(rows.find((r) => r.owned.id === 'garchomp-shadow-1')!.tags.map((t) => t.text)).toEqual(['Unused', 'No 2nd move']);
+  });
+
+  it('only uses assignments to visible Yours teams for team counts and TM advice', () => {
+    const sample = loadSample();
+    sample.rockets.find((r) => r.rocketId === 'giovanni')!.yours = null;
+    sample.rockets.find((r) => r.rocketId === 'cliff')!.yours!.matchups[0] = [];
+    sample.rockets.push({ rocketId: 'removed-rocket', yours: null, ideal: [] });
+    sample.inventory.find((a) => a.inventoryId === 'machamp-shadow-1')!.rocketIds.push('removed-rocket', 'cliff');
+    const file = join(tempResultsDir(), 'budget.json');
+    writeFileSync(file, JSON.stringify(sample));
+
+    const filtered = buildSiteData({ budget: file });
+    const profile = filtered.profiles[0]!;
+    expect(profile.issues).toEqual(
+      expect.arrayContaining([expect.stringContaining('cliff yours'), 'unknown rocket "removed-rocket"']),
+    );
+    expect(profile.rockets.cliff).toBeUndefined();
+    expect(profile.rockets.giovanni?.yours).toBeNull();
+    expect(profile.inventory.find((a) => a.inventoryId === 'machamp-shadow-1')?.rocketIds).toEqual(['normal-type-male-grunt']);
+    expect(profile.inventory.some((a) => a.inventoryId === 'metagross-shadow-1')).toBe(false);
+
+    const rows = ownedRows(filtered, profile);
+    const machamp = rows.find((r) => r.owned.id === 'machamp-shadow-1')!;
+    expect(machamp.teams).toBe(1);
+    expect(machamp.tags).toContainEqual({ tone: 'team', text: '1 team' });
+    const metagross = rows.find((r) => r.owned.id === 'metagross-shadow-1')!;
+    expect(metagross.tags.map((t) => t.text)).toEqual(expect.arrayContaining(['Unused']));
+    expect(metagross.tags.map((t) => t.text)).not.toContain('Needs TM');
+    expect(metagross.seasonMoves).toBeNull();
   });
 });

@@ -818,11 +818,11 @@ h2 {
   flex: 1;
   min-width: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
   gap: 6px;
 }
 .wgrid[data-wide] .wgrid__cells {
-  grid-template-columns: repeat(3, minmax(0, 190px));
+  grid-template-columns: repeat(var(--columns, 3), minmax(0, 190px));
 }
 .cell {
   min-width: 0;

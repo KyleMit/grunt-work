@@ -7,7 +7,6 @@ import { listMechanicsProfiles, loadMechanics } from '../data/mechanics.ts';
 import { paths, repoRoot } from '../data/paths.ts';
 import {
   crossCheckResults,
-  resultsPath,
   ResultsFileSchema,
   sha256File,
   type LevelProfile,
@@ -31,10 +30,10 @@ const repoRel = (file: string) => path.relative(repoRoot, file).split(path.sep).
  * The results file for a profile: this season's if the engine wrote one, else the newest earlier
  * season's (shown as stale), else the hand-made sample, which only stands in for budget.
  */
-export function resolveResultsFile(season: string, profile: LevelProfile): string | null {
+export function resolveResultsFile(season: string, profile: LevelProfile, resultsDir = paths.resultsDir): string | null {
   const seasons = [season, ...listSeasons().filter((s) => s < season).reverse()];
   for (const s of seasons) {
-    const file = resultsPath(s, profile);
+    const file = path.join(resultsDir, s, `${profile}.json`);
     if (existsSync(file)) return file;
   }
   return profile === 'budget' ? paths.sampleResults : null;
@@ -72,7 +71,8 @@ function alignedRockets(results: ResultsFile, lineups: LineupSnapshot) {
   return { rockets, issues };
 }
 
-export function buildSiteData(): SiteData {
+/** Builds the site from the current inputs, with optional results file overrides by profile. */
+export function buildSiteData(resultsFiles: Partial<Record<LevelProfile, string>> = {}): SiteData {
   const gm = loadGamemaster();
   const idx = indexGamemaster(gm);
   const meta = JSON.parse(readFileSync(paths.gamemasterMeta, 'utf8')) as GamemasterMeta;
@@ -84,13 +84,17 @@ export function buildSiteData(): SiteData {
   const current = { relevantHash: meta.relevantHash, season: lineups.season, inventorySha256, mechanicsProfile };
 
   const loaded = SITE_PROFILES.flatMap((profile) => {
-    const file = resolveResultsFile(lineups.season, profile);
+    const file = resultsFiles[profile] ?? resolveResultsFile(lineups.season, profile);
     if (!file) return [];
     return [{ profile, file, results: ResultsFileSchema.parse(JSON.parse(readFileSync(file, 'utf8'))) }];
   });
 
   const profiles: SiteResults[] = loaded.map(({ profile, file, results }) => {
     const { rockets, issues } = alignedRockets(results, lineups);
+    const inventory = results.inventory.flatMap((assignment) => {
+      const rocketIds = assignment.rocketIds.filter((id) => rockets[id]?.yours);
+      return rocketIds.length ? [{ ...assignment, rocketIds }] : [];
+    });
     return {
       profile,
       file: repoRel(file),
@@ -100,7 +104,7 @@ export function buildSiteData(): SiteData {
       stale: staleReasons(results, current),
       issues,
       rockets,
-      inventory: results.inventory,
+      inventory,
     };
   });
 
