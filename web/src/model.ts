@@ -77,28 +77,89 @@ export function teamAttackTypes(team: SiteTeam, data: Pick<SiteData, 'moves'>): 
   return out;
 }
 
-function alignAnswerColumns(
-  cells: GridCell[],
-  answerColumns: ReadonlyMap<string, number>,
-  width: number,
-): (GridCell | null)[] {
-  const aligned: (GridCell | null)[] = [];
-  for (const [i, cell] of cells.entries()) {
-    const type = cell.trap || cell.noAnswer ? null : cell.attackType;
-    // Anchor the first defender of each type. Further defenders of that type go beside it.
-    const preferred = type && type !== cells[i - 1]?.attackType ? answerColumns.get(type) : undefined;
-    const column = preferred ?? aligned.length;
-    if (column < aligned.length || column >= width) return cells;
-    while (aligned.length < column) aligned.push(null);
-    aligned.push(cell);
+type GridRow = (GridCell | null)[];
+const MAX_GRID_LAYOUTS = 1_000;
+
+/** Lists placements in lexicographic order of their column indices, starting with the packed row. */
+function* rowPlacements(cells: GridCell[], width: number): Generator<GridRow> {
+  yield cells;
+  const slack = width - cells.length;
+  if (slack === 0) return;
+
+  const columns = cells.map((_, i) => i);
+  while (true) {
+    // Advance the rightmost index that can move and pack the indices after it.
+    let i = columns.length - 1;
+    while (i >= 0 && columns[i] === slack + i) i--;
+    if (i < 0) return;
+    columns[i] = columns[i]! + 1;
+    for (let j = i + 1; j < columns.length; j++) columns[j] = columns[j - 1]! + 1;
+
+    const row = Array<GridCell | null>(columns.at(-1)! + 1).fill(null);
+    for (const [j, column] of columns.entries()) row[column] = cells[j]!;
+    yield row;
   }
-  return aligned;
+}
+
+function answerType(cell: GridCell | null | undefined): string | null {
+  return cell && !cell.trap && !cell.noAnswer ? cell.attackType : null;
+}
+
+function alignmentScore(rows: GridRow[]): number {
+  let score = 0;
+  for (const [i, row] of rows.entries()) {
+    for (const [column, cell] of row.entries()) {
+      const type = answerType(cell);
+      if (!type) continue;
+      for (let previous = 0; previous < i; previous++) {
+        if (answerType(rows[previous]![column]) === type) score++;
+      }
+    }
+  }
+  return score;
+}
+
+function alignAnswerColumns(rows: GridCell[][]): GridRow[] {
+  const width = Math.max(3, ...rows.map((row) => row.length));
+  const options: GridRow[][] = [];
+  let layoutCount = 1;
+  for (const row of rows) {
+    const placements: GridRow[] = [];
+    for (const placement of rowPlacements(row, width)) {
+      placements.push(placement);
+      if (layoutCount * placements.length > MAX_GRID_LAYOUTS) return rows;
+    }
+    layoutCount *= placements.length;
+    options.push(placements);
+  }
+  if (layoutCount === 1) return rows;
+
+  let best: GridRow[] = rows;
+  let bestScore = 0;
+  const candidate: GridRow[] = [];
+  function search(round: number) {
+    if (round === options.length) {
+      const score = alignmentScore(candidate);
+      // Moving left to right through the rounds visits the most packed layout in a tie first.
+      if (score > bestScore) {
+        best = [...candidate];
+        bestScore = score;
+      }
+      return;
+    }
+    for (const placement of options[round]!) {
+      candidate[round] = placement;
+      search(round + 1);
+    }
+  }
+  search(0);
+  return best;
 }
 
 /**
  * One row per lineup slot. With a team, defenders line up by the type that answers them: the type
  * answering the most defenders in the whole lineup comes first, odd ones out next to last and
- * defenders with no answer last. If the preferred columns cannot fit in order, pack the row.
+ * defenders with no answer last. Add blanks only when they align more answers across rounds.
  * Without a team the lineup order is kept and nothing is lit.
  */
 export function weaknessGrid(
@@ -108,21 +169,17 @@ export function weaknessGrid(
 ): (GridCell | null)[][] {
   const attackTypes = team ? teamAttackTypes(team, data) : new Set<string>();
   const typeCount = new Map<string, number>();
-  const answeredTypes = new Set<string>();
   if (team) {
     for (const slot of team.matchups) {
       for (const m of slot) {
         if (!m.attackType) continue;
         typeCount.set(m.attackType, (typeCount.get(m.attackType) ?? 0) + 1);
-        if (!m.trap && m.attacker !== null) answeredTypes.add(m.attackType);
       }
     }
   }
   const typeRank = [...typeCount.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t);
-  const answerColumns = new Map(typeRank.filter((type) => answeredTypes.has(type)).map((type, column) => [type, column]));
-  const width = Math.max(0, ...rocket.slots.map((slot) => slot.options.length));
 
-  return rocket.slots.map((slot, i) => {
+  const rows = rocket.slots.map((slot, i) => {
     const cells = slot.options.map((o, j): GridCell & { order: number[] } => {
       const sp = data.species[o.speciesId];
       const m = team?.matchups[i]?.[j];
@@ -146,9 +203,9 @@ export function weaknessGrid(
       for (let k = 0; k < a.order.length; k++) if (a.order[k] !== b.order[k]) return a.order[k]! - b.order[k]!;
       return 0;
     });
-    const row = cells.map(({ order: _, ...cell }) => cell);
-    return team ? alignAnswerColumns(row, answerColumns, width) : row;
+    return cells.map(({ order: _, ...cell }) => cell);
   });
+  return team ? alignAnswerColumns(rows) : rows;
 }
 
 // ---------------------------------------------------------------------------

@@ -5,11 +5,12 @@ import { describe, expect, it, onTestFinished } from 'vitest';
 import { loadInventory } from '../src/data/inventory.ts';
 import { loadLineups } from '../src/data/lineups.ts';
 import { loadMechanics } from '../src/data/mechanics.ts';
-import { paths } from '../src/data/paths.ts';
-import { ResultsFileSchema } from '../src/data/results.ts';
+import { paths, repoRoot } from '../src/data/paths.ts';
+import { ResultsFileSchema, sha256File } from '../src/data/results.ts';
 import { weaknesses } from '../src/data/type-chart.ts';
 import { expectedAssetFiles, listResultsFiles, missingAssetFiles, neededSpecies } from '../src/site/assets.ts';
 import { buildSiteData, resolveResultsFile } from '../src/site/site-data.ts';
+import type { SiteAttacker, SiteMatchup, SiteRocket, SiteTeam } from '../src/site/types.ts';
 import { memberMoves, ownedRows, searchText, teamOptions, weaknessGrid } from '../web/src/model.ts';
 
 const m = loadMechanics().damage;
@@ -72,12 +73,24 @@ describe('results selection', () => {
 });
 
 describe('site data', () => {
-  const data = buildSiteData({ budget: paths.sampleResults });
+  const { inputs } = loadSample();
+  const lineupSeason = inputs.lineupSeason;
+  const inventoryFile = join(repoRoot, 'test', 'fixtures', 'sample-inventory.json');
+  const data = buildSiteData({ lineupSeason, inventoryFile, resultsFiles: { budget: paths.sampleResults } });
   const results = data.profiles[0]!;
   const rocket = (id: string) => data.rockets.find((r) => r.id === id)!;
 
+  it('has an inventory fixture matching the sample input', () => {
+    expect(sha256File(inventoryFile), 'Refresh the inventory fixture when the sample is regenerated.').toBe(
+      inputs.inventorySha256,
+    );
+    expect(data.versions.inventory.sha256).toBe(inputs.inventorySha256);
+    expect(results.stale).not.toContain('Your Pokémon changed');
+  });
+
   it('ships every rocket in the lineup snapshot, and budget results first', () => {
-    expect(data.rockets).toHaveLength(loadLineups().rockets.length);
+    expect(data.season).toBe(lineupSeason);
+    expect(data.rockets).toHaveLength(loadLineups(lineupSeason).rockets.length);
     expect(results.profile).toBe('budget');
     expect(results.sample).toBe(true);
     expect(results.issues).toEqual([]);
@@ -164,7 +177,7 @@ describe('site data', () => {
     const file = join(tempResultsDir(), 'budget.json');
     writeFileSync(file, JSON.stringify(sample));
 
-    const filtered = buildSiteData({ budget: file });
+    const filtered = buildSiteData({ lineupSeason, inventoryFile, resultsFiles: { budget: file } });
     const profile = filtered.profiles[0]!;
     expect(profile.issues).toEqual(
       expect.arrayContaining([expect.stringContaining('cliff yours'), 'unknown rocket "removed-rocket"']),
@@ -182,5 +195,60 @@ describe('site data', () => {
     expect(metagross.tags.map((t) => t.text)).toEqual(expect.arrayContaining(['Unused']));
     expect(metagross.tags.map((t) => t.text)).not.toContain('Needs TM');
     expect(metagross.seasonMoves).toBeNull();
+  });
+});
+
+describe('weakness grid column placement', () => {
+  function gridForTypes(rounds: string[][]) {
+    const attacker = (fastMove: string, chargedMoves: string[]): SiteAttacker => ({
+      speciesId: `attacker-${fastMove}`,
+      variant: 'normal',
+      level: 50,
+      ivs: { atk: 15, def: 15, hp: 15 },
+      fastMove,
+      chargedMoves,
+    });
+    const matchups = rounds.map((types, round) =>
+      types.map((attackType, column): SiteMatchup => ({
+        speciesId: `defender-${round}-${column}`,
+        attackType,
+        attacker: attackType === 'water' ? 1 : 0,
+        via: attackType === 'fairy' || attackType === 'fighting' ? 'charged' : 'fast',
+        threat: false,
+        trap: false,
+      })),
+    );
+    const rocket: SiteRocket = {
+      id: 'test-grunt',
+      name: 'Test Grunt',
+      kind: 'grunt',
+      type: null,
+      gender: 'male',
+      quote: '',
+      portrait: 'grunt-male',
+      slots: matchups.map((round) => ({
+        catchable: false,
+        options: round.map(({ speciesId }) => ({ speciesId, name: speciesId })),
+      })),
+    };
+    const team: SiteTeam = {
+      attackers: [attacker('grass', ['fighting', 'fairy']), attacker('water', ['water-charge'])],
+      matchups,
+      typicalSeconds: 0,
+      worstSeconds: 0,
+      faintChance: 0,
+      buddyChance: 0,
+    };
+    return weaknessGrid(rocket, team, { species: {}, moves: {} }).map((row) => row.map((cell) => cell?.attackType));
+  }
+
+  it('keeps Grass and Fighting aligned when the full Fairy row must stay packed', () => {
+    const rounds = [['grass', 'fighting'], ['grass', 'fighting', 'fairy'], ['water', 'water', 'water']];
+    expect(gridForTypes(rounds)).toEqual(rounds);
+  });
+
+  it('keeps the rows packed when no attack type repeats across rounds', () => {
+    const rounds = [['grass', 'grass', 'grass'], ['fighting'], ['fairy']];
+    expect(gridForTypes(rounds)).toEqual(rounds);
   });
 });

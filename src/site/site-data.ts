@@ -23,7 +23,7 @@ import type { SiteData, SiteMove, SiteResults, SiteRocketResult, SiteSpecies } f
  */
 export const SITE_PROFILES: LevelProfile[] = ['budget'];
 
-const inventoryFile = path.join(paths.inventoryDir, 'mine.json');
+const defaultInventoryFile = path.join(paths.inventoryDir, 'mine.json');
 const repoRel = (file: string) => path.relative(repoRoot, file).split(path.sep).join('/');
 
 /**
@@ -71,12 +71,22 @@ function alignedRockets(results: ResultsFile, lineups: LineupSnapshot) {
   return { rockets, issues };
 }
 
-/** Builds the site from the current inputs, with optional results file overrides by profile. */
-export function buildSiteData(resultsFiles: Partial<Record<LevelProfile, string>> = {}): SiteData {
+interface SiteDataOptions {
+  resultsFiles?: Partial<Record<LevelProfile, string>>;
+  lineupSeason?: string;
+  inventoryFile?: string;
+}
+
+/** Builds the site from the current inputs unless a lineup, inventory or results file is specified. */
+export function buildSiteData({
+  resultsFiles = {},
+  lineupSeason,
+  inventoryFile = defaultInventoryFile,
+}: SiteDataOptions = {}): SiteData {
   const gm = loadGamemaster();
   const idx = indexGamemaster(gm);
   const meta = JSON.parse(readFileSync(paths.gamemasterMeta, 'utf8')) as GamemasterMeta;
-  const lineups = loadLineups();
+  const lineups = loadLineups(lineupSeason);
   const inventory = loadInventory(inventoryFile);
   const mechanicsProfile = listMechanicsProfiles().at(-1)!;
   const mechanics = loadMechanics(mechanicsProfile);
