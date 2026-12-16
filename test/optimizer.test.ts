@@ -327,6 +327,13 @@ describe('analyze', () => {
           { rocketId: water.id, pool: 'yours', locks: {}, excluded: [machamp.id] },
           { rocketId: ghost.id, pool: 'yours', locks: {}, excluded: [machamp.id] },
         ]);
+        // Each ideal search tries the rocket's first owned team, as ideal builds.
+        const seeds = Object.fromEntries(jobs.filter((job) => job.pool === 'ideal').map((job) => [job.rocketId, job.seeds]));
+        const seed = (fast: Moveset) => [[
+          { buildKey: 'machamp:normal', moveset: fast },
+          { buildKey: 'rampardos:normal', moveset: { fast: rampardos.fastMove, charged: rampardos.chargedMoves } },
+        ]];
+        expect(seeds).toEqual({ [water.id]: seed(counter), [ghost.id]: seed(bulletPunch) });
         expect(jobs.filter((job) => job.locks?.[machamp.id])).toEqual([
           { rocketId: water.id, pool: 'yours', locks: { [machamp.id]: bulletPunch } },
         ]);
@@ -347,15 +354,17 @@ describe('analyze', () => {
   );
 
   it('reports a failed ideal solve as the run failing, not as an unhandled rejection', async () => {
+    // Water's ideal search fails while Ghost's owned search is still running.
     const solver: Solver = {
       async solve(job) {
         if (job.pool === 'ideal') throw new Error('ideal failed');
-        await new Promise((r) => setTimeout(r, 100));
-        throw new Error('yours failed');
+        if (job.rocketId === ghost.id) await new Promise((r) => setTimeout(r, 100));
+        const rocket = findRocket(job.rocketId);
+        return { job, teams: [cannedTeam(rocket, 50, machamp, rampardos, true)], millis: 0, stats: { duels: 0, quick: 0, full: 0 } };
       },
       async close() {},
     };
-    await expect(analyze({ ...analyzeOptions, rocketIds: [water.id], solver })).rejects.toThrow(/failed/);
+    await expect(analyze({ ...analyzeOptions, rocketIds: [water.id, ghost.id], solver })).rejects.toThrow('ideal failed');
   });
 
   it('fails every queued job when its workers crash, instead of leaving them pending', async () => {

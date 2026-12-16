@@ -4,7 +4,7 @@ import { loadLineups, type Rocket } from '../data/lineups.ts';
 import { loadMechanics } from '../data/mechanics.ts';
 import type { LevelProfile, TeamResult } from '../data/results.ts';
 import { buildRocket, createContext, type EngineContext, type RocketSpec } from '../engine/team.ts';
-import { idealBuilds, lockBuild, ownedBuilds, type Build, type Moveset } from './candidates.ts';
+import { idealBuilds, lockBuild, ownedBuilds, type Build, type Candidate, type Moveset } from './candidates.ts';
 import { DEFAULT_RISK, scaleRisk } from './objective.ts';
 import { teamResult } from './report.ts';
 import { Optimizer, tiers, type SearchLimits, type TeamPick } from './search.ts';
@@ -28,6 +28,11 @@ export interface SolveJob {
   locks?: Readonly<Record<string, Moveset>>;
   /** Yours: inventory ids left out (to measure what losing them costs a team). */
   excluded?: readonly string[];
+  /**
+   * Ideal: teams to try for sure, as ideal build keys (`speciesId:variant`) and movesets, e.g. your
+   * best team. Members the ideal pool can't field that way are dropped with their team.
+   */
+  seeds?: readonly (readonly TeamMember[])[];
 }
 
 export interface TeamMember {
@@ -57,6 +62,7 @@ export class RocketSolver {
   readonly opt: Optimizer;
   private readonly rockets = new Map<string, { rocket: Rocket; spec: RocketSpec }>();
   private readonly ideal: Build[];
+  private readonly idealByKey: Map<string, Build>;
   private readonly owned: Build[];
 
   constructor(setup: SolveSetup) {
@@ -70,6 +76,7 @@ export class RocketSolver {
       this.rockets.set(rocket.id, { rocket, spec: buildRocket(this.ctx, rocket) });
     }
     this.ideal = idealBuilds(this.ctx, setup.levelProfile);
+    this.idealByKey = new Map(this.ideal.map((b) => [b.key, b]));
     this.owned = ownedBuilds(this.ctx, loadInventory(setup.inventoryFile));
   }
 
@@ -90,9 +97,22 @@ export class RocketSolver {
         .map((b) => (job.locks?.[b.key] ? lockBuild(b, job.locks[b.key]!) : b));
     }
 
+    const seeds = (job.seeds ?? []).flatMap((team) => {
+      const members = team.map((m) => {
+        const b = this.idealByKey.get(m.buildKey);
+        const ok =
+          b &&
+          b.fastMoves.includes(m.moveset.fast) &&
+          m.moveset.charged.length <= b.chargedCount &&
+          m.moveset.charged.every((c) => b.chargedMoves.includes(c));
+        return ok ? this.opt.candidate(b, m.moveset) : null;
+      });
+      return members.every((m) => m !== null) ? [members as Candidate[]] : [];
+    });
+
     let picks: TeamPick[] = [];
     if (builds.length >= size) {
-      const all = this.opt.best(spec, builds).picks;
+      const all = this.opt.best(spec, builds, seeds).picks;
       picks = job.pool === 'ideal' ? tiers(all, 3) : all.slice(0, 1);
     }
     const teams = picks.map((p) => ({

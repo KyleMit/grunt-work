@@ -15,7 +15,7 @@ import {
 import type { z } from 'zod';
 import { movesetKey, type Moveset } from './candidates.ts';
 import { InProcessSolver, WorkerPool, type Solver } from './pool.ts';
-import type { SolvedTeam, SolveJob, SolveResult, SolveSetup } from './solve.ts';
+import type { SolvedTeam, SolveJob, SolveResult, SolveSetup, TeamMember } from './solve.ts';
 
 /**
  * When the runner-up rockets for a contested Pokémon would together lose at least this many
@@ -57,6 +57,14 @@ export interface AnalyzeOutput {
 }
 
 type InventoryAssignment = z.infer<typeof InventoryAssignmentSchema>;
+
+/** An owned team as ideal builds: same species, variant (purified counts as normal) and moves. */
+function idealSeed(team: SolvedTeam): TeamMember[] {
+  return team.result.attackers.map((a, i) => ({
+    buildKey: `${a.speciesId}:${a.variant === 'shadow' ? 'shadow' : 'normal'}`,
+    moveset: team.members[i]!.moveset,
+  }));
+}
 
 /**
  * The whole pipeline: ideal tiers and your best team for every rocket, then one moveset per owned
@@ -103,17 +111,25 @@ export async function analyze(opts: AnalyzeOptions): Promise<AnalyzeOutput> {
   };
 
   try {
-    // Started now, awaited at the end; the catch keeps an early failure from being unhandled
-    // while the owned-Pokémon work runs (the await below still throws it).
-    const idealJobs = Promise.all(rockets.map((r) => run({ rocketId: r.id, pool: 'ideal' })));
-    idealJobs.catch(() => {});
     const yours = new Map<string, SolvedTeam | undefined>();
     const locks: Record<string, Moveset> = {};
-    await Promise.all(
-      rockets.map(async (r) => {
-        yours.set(r.id, (await run({ rocketId: r.id, pool: 'yours', locks })).teams[0]);
+    const firstYours = rockets.map(async (r) => {
+      const team = (await run({ rocketId: r.id, pool: 'yours', locks })).teams[0];
+      yours.set(r.id, team);
+      return team;
+    });
+    // Each rocket's ideal search starts once its first owned team is known and always tries that
+    // team as ideal builds, so an ideal tier can't come out behind the Pokémon you already have.
+    // Awaited at the end; the catch keeps an early failure from being unhandled meanwhile (the
+    // await below still throws it).
+    const idealJobs = Promise.all(
+      rockets.map(async (r, i) => {
+        const team = await firstYours[i]!;
+        return run({ rocketId: r.id, pool: 'ideal', ...(team ? { seeds: [idealSeed(team)] } : {}) });
       }),
     );
+    idealJobs.catch(() => {});
+    await Promise.all(firstYours);
 
     // Settle contested Pokémon one at a time; locks only accumulate, so this ends.
     for (;;) {

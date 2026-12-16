@@ -244,9 +244,11 @@ export class Optimizer {
   /**
    * Stage 2. Seeds from the 1v1 proxy and the best-ranked builds, improves the best of them by
    * swapping one member at a time (quick simulations), then runs the full risk-policy simulation on
-   * the finalists. Best first; ties go to the better quick score.
+   * the finalists. Best first; ties go to the better quick score. `seeds` are teams known to be
+   * good (e.g. the owned team, as ideal builds): simulated in full and refined on their own track
+   * after the search, so they can only add teams to it.
    */
-  searchTeams(rocket: RocketSpec, ranked: readonly Ranked[]): TeamPick[] {
+  searchTeams(rocket: RocketSpec, ranked: readonly Ranked[], seeds: readonly Candidate[][] = []): TeamPick[] {
     const kind = rocket.kind === 'grunt' ? 'grunt' : 'other';
     const size = rocket.kind === 'grunt' ? 2 : 3;
     const { limits } = this;
@@ -272,6 +274,7 @@ export class Optimizer {
       for (let i = start; i < leaders.length; i++) combos(i + 1, [...acc, leaders[i]!]);
     };
     combos(0, []);
+    const validSeeds = seeds.filter((s) => s.length === size && new Set(s.map((m) => m.build.group)).size === size);
 
     // Swap-one-member local search. Replacements: the best pool entry of every build, plus the
     // member's own other movesets.
@@ -294,43 +297,60 @@ export class Optimizer {
     }
 
     // Full simulations of the finalists, then the same local search on the best of them, with
-    // the full simulation deciding and the quick one choosing which replacements to try.
-    const full = new Map<string, { pick: TeamPick; quick: number }>();
-    const simulate = (members: Candidate[]) => {
+    // the full simulation deciding and the quick one choosing which replacements to try. Seeds
+    // get their own refine track after the search's, so they add teams without changing which
+    // teams the search itself goes on to try.
+    type Track = 'search' | 'seed';
+    const full = new Map<string, { pick: TeamPick; quick: number; tracks: Set<Track> }>();
+    const simulate = (members: Candidate[], track: Track) => {
       const { key } = this.teamKey(rocket, members);
-      if (!full.has(key)) full.set(key, { pick: this.evaluate(rocket, members), quick: this.quick(rocket, members) });
+      let entry = full.get(key);
+      if (!entry) {
+        entry = { pick: this.evaluate(rocket, members), quick: this.quick(rocket, members), tracks: new Set() };
+        full.set(key, entry);
+      }
+      entry.tracks.add(track);
+    };
+    const ranking = (track?: Track) =>
+      [...full.entries()]
+        .filter(([, t]) => !track || t.tracks.has(track))
+        .sort((a, b) => a[1].pick.score - b[1].pick.score || a[1].quick - b[1].quick);
+    const refine = (track: Track) => {
+      const refined = new Set<string>();
+      for (let round = 0; round < limits.refineRounds; round++) {
+        const todo = ranking(track)
+          .slice(0, limits.refineTeams)
+          .filter(([key]) => !refined.has(key));
+        if (!todo.length) break;
+        for (const [key, { pick }] of todo) {
+          refined.add(key);
+          pick.members.forEach((_, i) => {
+            neighbours(pick.members, i)
+              .filter((ms) => new Set(ms.map((m) => m.build.group)).size === ms.length)
+              .map((ms) => ({ ms, quick: this.quick(rocket, ms) }))
+              .sort((a, b) => a.quick - b.quick)
+              .slice(0, limits.refineReplacements)
+              .forEach(({ ms }) => simulate(ms, track));
+          });
+        }
+      }
     };
     [...tried.values()]
       .sort((a, b) => a.quick - b.quick)
       .slice(0, limits.finalists[kind])
-      .forEach((t) => simulate(t.members));
-    const ranking = () =>
-      [...full.entries()].sort((a, b) => a[1].pick.score - b[1].pick.score || a[1].quick - b[1].quick);
-    const refined = new Set<string>();
-    for (let round = 0; round < limits.refineRounds; round++) {
-      const todo = ranking()
-        .slice(0, limits.refineTeams)
-        .filter(([key]) => !refined.has(key));
-      if (!todo.length) break;
-      for (const [key, { pick }] of todo) {
-        refined.add(key);
-        pick.members.forEach((_, i) => {
-          neighbours(pick.members, i)
-            .filter((ms) => new Set(ms.map((m) => m.build.group)).size === ms.length)
-            .map((ms) => ({ ms, quick: this.quick(rocket, ms) }))
-            .sort((a, b) => a.quick - b.quick)
-            .slice(0, limits.refineReplacements)
-            .forEach(({ ms }) => simulate(ms));
-        });
-      }
+      .forEach((t) => simulate(t.members, 'search'));
+    refine('search');
+    if (validSeeds.length) {
+      validSeeds.forEach((s) => simulate(s, 'seed'));
+      refine('seed');
     }
     return ranking().map(([, t]) => t.pick);
   }
 
   /** Stages 0–2 for one rocket and pool of builds. */
-  best(rocket: RocketSpec, builds: readonly Build[]): { picks: TeamPick[]; ranked: Ranked[] } {
+  best(rocket: RocketSpec, builds: readonly Build[], seeds: readonly Candidate[][] = []): { picks: TeamPick[]; ranked: Ranked[] } {
     const ranked = this.rank(rocket, builds);
-    return { picks: this.searchTeams(rocket, ranked), ranked };
+    return { picks: this.searchTeams(rocket, ranked, seeds), ranked };
   }
 }
 
