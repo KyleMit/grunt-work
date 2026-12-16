@@ -4,7 +4,7 @@
   "sample": true,
   "season": "2026-10-02",
   "levelProfile": "budget",
-  "generatedAt": "2026-12-16T19:34:54.506Z",
+  "generatedAt": "2026-12-16T19:42:18.725Z",
   "inputs": {
     "gamemasterRelevantHash": "f6d9245cde576cc42858d7de2fa4a6cd2242a42479fde50110aa4db221e3e9e2",
     "lineupSeason": "2026-10-02",
@@ -47,7 +47,7 @@
               "attacker": 0,
               "attackType": "fighting",
               "via": "fast",
-              "threat": false,
+              "threat": true,
               "trap": false
             },
             {
@@ -63,7 +63,7 @@
               "attacker": 0,
               "attackType": "fighting",
               "via": "fast",
-              "threat": false,
+              "threat": true,
               "trap": false
             }
           ],
@@ -73,7 +73,7 @@
               "attacker": 0,
               "attackType": "fighting",
               "via": "fast",
-              "threat": false,
+              "threat": true,
               "trap": false
             },
             {
@@ -89,7 +89,7 @@
               "attacker": 1,
               "attackType": "rock",
               "via": "fast",
-              "threat": false,
+              "threat": true,
               "trap": true
             }
           ],
@@ -99,7 +99,7 @@
               "attacker": 0,
               "attackType": "fighting",
               "via": "fast",
-              "threat": false,
+              "threat": true,
               "trap": false
             },
             {
@@ -153,7 +153,7 @@
                 "attacker": 0,
                 "attackType": "fighting",
                 "via": "fast",
-                "threat": false,
+                "threat": true,
                 "trap": false
               },
               {
@@ -169,7 +169,7 @@
                 "attacker": 0,
                 "attackType": "fighting",
                 "via": "fast",
-                "threat": false,
+                "threat": true,
                 "trap": false
               }
             ],
@@ -179,7 +179,7 @@
                 "attacker": 0,
                 "attackType": "fighting",
                 "via": "fast",
-                "threat": false,
+                "threat": true,
                 "trap": false
               },
               {
@@ -195,7 +195,7 @@
                 "attacker": 1,
                 "attackType": "rock",
                 "via": "fast",
-                "threat": false,
+                "threat": true,
                 "trap": true
               }
             ],
@@ -205,7 +205,217 @@
                 "attacker": 0,
                 "attackType": "fighting",
                 "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "swellow",
+                "attacker": 1,
+                "attackType": "rock",
+                "via": "fast",
+                "threat": true,
+                "trap": true
+              },
+              {
+                "speciesId": "kangaskhan",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
                 "threat": false,
+                "trap": false
+              }
+            ]
+          ]
+        },
+        {
+          "tier": "AA",
+          "attackers": [
+            {
+              "speciesId": "terrakion",
+              "variant": "normal",
+              "level": 40,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "DOUBLE_KICK",
+              "chargedMoves": ["SACRED_SWORD", "ROCK_SLIDE"]
+            },
+            {
+              "speciesId": "lucario",
+              "variant": "normal",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "COUNTER",
+              "chargedMoves": ["AURA_SPHERE", "CLOSE_COMBAT"]
+            }
+          ],
+          "typicalSeconds": 31,
+          "worstSeconds": 37,
+          "faintChance": 0.05,
+          "buddyChance": 0,
+          "matchups": [
+            [
+              {
+                "speciesId": "teddiursa",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "hoothoot",
+                "attacker": 0,
+                "attackType": "rock",
+                "via": "charged",
+                "threat": true,
+                "trap": true
+              },
+              {
+                "speciesId": "porygon",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "loudred",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "stufful",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "starly",
+                "attacker": 0,
+                "attackType": "rock",
+                "via": "charged",
+                "threat": true,
+                "trap": true
+              }
+            ],
+            [
+              {
+                "speciesId": "ursaring",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "swellow",
+                "attacker": 0,
+                "attackType": "rock",
+                "via": "charged",
+                "threat": true,
+                "trap": true
+              },
+              {
+                "speciesId": "kangaskhan",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              }
+            ]
+          ]
+        },
+        {
+          "tier": "A",
+          "attackers": [
+            {
+              "speciesId": "conkeldurr",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "COUNTER",
+              "chargedMoves": ["DYNAMIC_PUNCH", "STONE_EDGE"]
+            },
+            {
+              "speciesId": "rhyperior",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "SMACK_DOWN",
+              "chargedMoves": ["ROCK_WRECKER", "BREAKING_SWIPE"]
+            }
+          ],
+          "typicalSeconds": 33,
+          "worstSeconds": 39,
+          "faintChance": 0.05,
+          "buddyChance": 0,
+          "matchups": [
+            [
+              {
+                "speciesId": "teddiursa",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "hoothoot",
+                "attacker": 1,
+                "attackType": "rock",
+                "via": "fast",
+                "threat": false,
+                "trap": true
+              },
+              {
+                "speciesId": "porygon",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "loudred",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "stufful",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "starly",
+                "attacker": 1,
+                "attackType": "rock",
+                "via": "fast",
+                "threat": true,
+                "trap": true
+              }
+            ],
+            [
+              {
+                "speciesId": "ursaring",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
                 "trap": false
               },
               {
@@ -228,6 +438,1158 @@
           ]
         }
       ]
+    },
+    {
+      "rocketId": "giovanni",
+      "yours": {
+        "attackers": [
+          {
+            "speciesId": "machamp",
+            "variant": "shadow",
+            "level": 50,
+            "ivs": { "atk": 15, "def": 15, "hp": 15 },
+            "fastMove": "COUNTER",
+            "chargedMoves": ["CROSS_CHOP", "ROCK_SLIDE"],
+            "inventoryId": "machamp-shadow-1"
+          },
+          {
+            "speciesId": "gardevoir",
+            "variant": "shadow",
+            "level": 50,
+            "ivs": { "atk": 14, "def": 15, "hp": 13 },
+            "fastMove": "CHARM",
+            "chargedMoves": ["DAZZLING_GLEAM", "SHADOW_BALL"],
+            "inventoryId": "gardevoir-shadow-1"
+          },
+          {
+            "speciesId": "excadrill",
+            "variant": "shadow",
+            "level": 50,
+            "ivs": { "atk": 15, "def": 15, "hp": 5 },
+            "fastMove": "MUD_SLAP",
+            "chargedMoves": ["DRILL_RUN", "ROCK_SLIDE"],
+            "inventoryId": "excadrill-shadow-1"
+          }
+        ],
+        "typicalSeconds": 94,
+        "worstSeconds": 112,
+        "faintChance": 0.18,
+        "buddyChance": 0.01,
+        "matchups": [
+          [
+            {
+              "speciesId": "persian",
+              "attacker": 0,
+              "attackType": "fighting",
+              "via": "fast",
+              "threat": true,
+              "trap": false
+            }
+          ],
+          [
+            {
+              "speciesId": "kangaskhan",
+              "attacker": 0,
+              "attackType": "fighting",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            },
+            {
+              "speciesId": "rhyperior",
+              "attacker": 0,
+              "attackType": "fighting",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            },
+            {
+              "speciesId": "machamp",
+              "attacker": 1,
+              "attackType": "fairy",
+              "via": "fast",
+              "threat": true,
+              "trap": true
+            }
+          ],
+          [
+            {
+              "speciesId": "zekrom",
+              "attacker": 2,
+              "attackType": "ground",
+              "via": "fast",
+              "threat": false,
+              "trap": true
+            }
+          ]
+        ]
+      },
+      "ideal": [
+        {
+          "tier": "S",
+          "attackers": [
+            {
+              "speciesId": "machamp",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "COUNTER",
+              "chargedMoves": ["CROSS_CHOP", "ROCK_SLIDE"]
+            },
+            {
+              "speciesId": "togekiss",
+              "variant": "normal",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "CHARM",
+              "chargedMoves": ["DAZZLING_GLEAM", "AERIAL_ACE"]
+            },
+            {
+              "speciesId": "excadrill",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "MUD_SHOT",
+              "chargedMoves": ["DRILL_RUN", "ROCK_SLIDE"]
+            }
+          ],
+          "typicalSeconds": 84,
+          "worstSeconds": 98,
+          "faintChance": 0.1,
+          "buddyChance": 0,
+          "matchups": [
+            [
+              {
+                "speciesId": "persian",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "kangaskhan",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "rhyperior",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "machamp",
+                "attacker": 1,
+                "attackType": "fairy",
+                "via": "fast",
+                "threat": true,
+                "trap": true
+              }
+            ],
+            [
+              {
+                "speciesId": "zekrom",
+                "attacker": 2,
+                "attackType": "ground",
+                "via": "fast",
+                "threat": false,
+                "trap": true
+              }
+            ]
+          ]
+        },
+        {
+          "tier": "AA",
+          "attackers": [
+            {
+              "speciesId": "lucario",
+              "variant": "normal",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "COUNTER",
+              "chargedMoves": ["AURA_SPHERE", "BLAZE_KICK"]
+            },
+            {
+              "speciesId": "gardevoir",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "CHARM",
+              "chargedMoves": ["DAZZLING_GLEAM", "SHADOW_BALL"]
+            },
+            {
+              "speciesId": "mamoswine",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "POWDER_SNOW",
+              "chargedMoves": ["AVALANCHE", "HIGH_HORSEPOWER"]
+            }
+          ],
+          "typicalSeconds": 88,
+          "worstSeconds": 103,
+          "faintChance": 0.12,
+          "buddyChance": 0,
+          "matchups": [
+            [
+              {
+                "speciesId": "persian",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "kangaskhan",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "rhyperior",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "machamp",
+                "attacker": 1,
+                "attackType": "fairy",
+                "via": "fast",
+                "threat": true,
+                "trap": true
+              }
+            ],
+            [
+              {
+                "speciesId": "zekrom",
+                "attacker": 1,
+                "attackType": "fairy",
+                "via": "fast",
+                "threat": true,
+                "trap": true
+              }
+            ]
+          ]
+        },
+        {
+          "tier": "A",
+          "attackers": [
+            {
+              "speciesId": "terrakion",
+              "variant": "normal",
+              "level": 40,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "DOUBLE_KICK",
+              "chargedMoves": ["SACRED_SWORD", "ROCK_SLIDE"]
+            },
+            {
+              "speciesId": "togekiss",
+              "variant": "normal",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "CHARM",
+              "chargedMoves": ["DAZZLING_GLEAM", "AERIAL_ACE"]
+            },
+            {
+              "speciesId": "swampert",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "MUD_SHOT",
+              "chargedMoves": ["HYDRO_CANNON", "EARTHQUAKE"]
+            }
+          ],
+          "typicalSeconds": 91,
+          "worstSeconds": 108,
+          "faintChance": 0.14,
+          "buddyChance": 0.01,
+          "matchups": [
+            [
+              {
+                "speciesId": "persian",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "kangaskhan",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "rhyperior",
+                "attacker": 2,
+                "attackType": "ground",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "machamp",
+                "attacker": 1,
+                "attackType": "fairy",
+                "via": "fast",
+                "threat": true,
+                "trap": true
+              }
+            ],
+            [
+              {
+                "speciesId": "zekrom",
+                "attacker": 2,
+                "attackType": "ground",
+                "via": "fast",
+                "threat": false,
+                "trap": true
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rocketId": "cliff",
+      "yours": {
+        "attackers": [
+          {
+            "speciesId": "kartana",
+            "variant": "normal",
+            "level": 46.5,
+            "ivs": { "atk": 13, "def": 12, "hp": 15 },
+            "fastMove": "RAZOR_LEAF",
+            "chargedMoves": ["LEAF_BLADE", "SACRED_SWORD"],
+            "inventoryId": "kartana-1"
+          },
+          {
+            "speciesId": "kyogre",
+            "variant": "shadow",
+            "level": 49,
+            "ivs": { "atk": 14, "def": 9, "hp": 8 },
+            "fastMove": "WATERFALL",
+            "chargedMoves": ["ORIGIN_PULSE", "AVALANCHE"],
+            "inventoryId": "kyogre-shadow-1"
+          },
+          {
+            "speciesId": "metagross",
+            "variant": "shadow",
+            "level": 49,
+            "ivs": { "atk": 15, "def": 7, "hp": 14 },
+            "fastMove": "BULLET_PUNCH",
+            "chargedMoves": ["METEOR_MASH", "EARTHQUAKE"],
+            "inventoryId": "metagross-shadow-1"
+          }
+        ],
+        "typicalSeconds": 78,
+        "worstSeconds": 95,
+        "faintChance": 0.15,
+        "buddyChance": 0,
+        "matchups": [
+          [
+            {
+              "speciesId": "cubone",
+              "attacker": 1,
+              "attackType": "water",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            }
+          ],
+          [
+            {
+              "speciesId": "snorlax",
+              "attacker": 0,
+              "attackType": "fighting",
+              "via": "charged",
+              "threat": true,
+              "trap": false
+            },
+            {
+              "speciesId": "golurk",
+              "attacker": 1,
+              "attackType": "water",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            },
+            {
+              "speciesId": "weezing_galarian",
+              "attacker": 2,
+              "attackType": "steel",
+              "via": "fast",
+              "threat": true,
+              "trap": false
+            }
+          ],
+          [
+            {
+              "speciesId": "tyranitar",
+              "attacker": 1,
+              "attackType": "water",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            },
+            {
+              "speciesId": "camerupt",
+              "attacker": 1,
+              "attackType": "water",
+              "via": "fast",
+              "threat": true,
+              "trap": false
+            },
+            {
+              "speciesId": "gallade",
+              "attacker": null,
+              "attackType": null,
+              "via": null,
+              "threat": false,
+              "trap": false
+            }
+          ]
+        ]
+      },
+      "ideal": [
+        {
+          "tier": "S",
+          "attackers": [
+            {
+              "speciesId": "kartana",
+              "variant": "normal",
+              "level": 40,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "RAZOR_LEAF",
+              "chargedMoves": ["LEAF_BLADE", "SACRED_SWORD"]
+            },
+            {
+              "speciesId": "kyogre",
+              "variant": "shadow",
+              "level": 40,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "WATERFALL",
+              "chargedMoves": ["ORIGIN_PULSE", "AVALANCHE"]
+            },
+            {
+              "speciesId": "metagross",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "BULLET_PUNCH",
+              "chargedMoves": ["METEOR_MASH", "EARTHQUAKE"]
+            }
+          ],
+          "typicalSeconds": 70,
+          "worstSeconds": 84,
+          "faintChance": 0.09,
+          "buddyChance": 0,
+          "matchups": [
+            [
+              {
+                "speciesId": "cubone",
+                "attacker": 1,
+                "attackType": "water",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "snorlax",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "charged",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "golurk",
+                "attacker": 1,
+                "attackType": "water",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "weezing_galarian",
+                "attacker": 2,
+                "attackType": "steel",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "tyranitar",
+                "attacker": 1,
+                "attackType": "water",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "camerupt",
+                "attacker": 1,
+                "attackType": "water",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "gallade",
+                "attacker": null,
+                "attackType": null,
+                "via": null,
+                "threat": false,
+                "trap": false
+              }
+            ]
+          ]
+        },
+        {
+          "tier": "AA",
+          "attackers": [
+            {
+              "speciesId": "swampert",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "MUD_SHOT",
+              "chargedMoves": ["HYDRO_CANNON", "EARTHQUAKE"]
+            },
+            {
+              "speciesId": "kartana",
+              "variant": "normal",
+              "level": 40,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "RAZOR_LEAF",
+              "chargedMoves": ["LEAF_BLADE", "SACRED_SWORD"]
+            },
+            {
+              "speciesId": "togekiss",
+              "variant": "normal",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "CHARM",
+              "chargedMoves": ["DAZZLING_GLEAM", "AERIAL_ACE"]
+            }
+          ],
+          "typicalSeconds": 74,
+          "worstSeconds": 88,
+          "faintChance": 0.11,
+          "buddyChance": 0,
+          "matchups": [
+            [
+              {
+                "speciesId": "cubone",
+                "attacker": 1,
+                "attackType": "grass",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "snorlax",
+                "attacker": 1,
+                "attackType": "fighting",
+                "via": "charged",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "golurk",
+                "attacker": 1,
+                "attackType": "grass",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "weezing_galarian",
+                "attacker": 0,
+                "attackType": "ground",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "tyranitar",
+                "attacker": 0,
+                "attackType": "ground",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "camerupt",
+                "attacker": 0,
+                "attackType": "ground",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "gallade",
+                "attacker": 2,
+                "attackType": "fairy",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              }
+            ]
+          ]
+        },
+        {
+          "tier": "A",
+          "attackers": [
+            {
+              "speciesId": "swampert",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "MUD_SHOT",
+              "chargedMoves": ["HYDRO_CANNON", "EARTHQUAKE"]
+            },
+            {
+              "speciesId": "lucario",
+              "variant": "normal",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "COUNTER",
+              "chargedMoves": ["AURA_SPHERE", "FLASH_CANNON"]
+            },
+            {
+              "speciesId": "gardevoir",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "CHARM",
+              "chargedMoves": ["DAZZLING_GLEAM", "SHADOW_BALL"]
+            }
+          ],
+          "typicalSeconds": 77,
+          "worstSeconds": 92,
+          "faintChance": 0.13,
+          "buddyChance": 0,
+          "matchups": [
+            [
+              {
+                "speciesId": "cubone",
+                "attacker": 0,
+                "attackType": "water",
+                "via": "charged",
+                "threat": false,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "snorlax",
+                "attacker": 1,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "golurk",
+                "attacker": 0,
+                "attackType": "water",
+                "via": "charged",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "weezing_galarian",
+                "attacker": 0,
+                "attackType": "ground",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "tyranitar",
+                "attacker": 1,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "camerupt",
+                "attacker": 0,
+                "attackType": "ground",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "gallade",
+                "attacker": 2,
+                "attackType": "fairy",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rocketId": "ghost-type-male-grunt",
+      "yours": {
+        "attackers": [
+          {
+            "speciesId": "darkrai",
+            "variant": "shadow",
+            "level": 39.5,
+            "ivs": { "atk": 11, "def": 15, "hp": 14 },
+            "fastMove": "SNARL",
+            "chargedMoves": ["FOUL_PLAY", "SHADOW_BALL"],
+            "inventoryId": "darkrai-shadow-1"
+          },
+          {
+            "speciesId": "gardevoir",
+            "variant": "shadow",
+            "level": 50,
+            "ivs": { "atk": 14, "def": 15, "hp": 13 },
+            "fastMove": "CHARM",
+            "chargedMoves": ["DAZZLING_GLEAM", "SHADOW_BALL"],
+            "inventoryId": "gardevoir-shadow-1"
+          }
+        ],
+        "typicalSeconds": 36,
+        "worstSeconds": 45,
+        "faintChance": 0.06,
+        "buddyChance": 0,
+        "matchups": [
+          [
+            {
+              "speciesId": "duskull",
+              "attacker": 0,
+              "attackType": "dark",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            },
+            {
+              "speciesId": "sandygast",
+              "attacker": 0,
+              "attackType": "dark",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            },
+            {
+              "speciesId": "yamask",
+              "attacker": 0,
+              "attackType": "dark",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            }
+          ],
+          [
+            {
+              "speciesId": "dusclops",
+              "attacker": 0,
+              "attackType": "dark",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            },
+            {
+              "speciesId": "sableye",
+              "attacker": 1,
+              "attackType": "fairy",
+              "via": "fast",
+              "threat": true,
+              "trap": true
+            },
+            {
+              "speciesId": "cofagrigus",
+              "attacker": 0,
+              "attackType": "dark",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            }
+          ],
+          [
+            {
+              "speciesId": "gengar",
+              "attacker": 0,
+              "attackType": "dark",
+              "via": "fast",
+              "threat": true,
+              "trap": false
+            },
+            {
+              "speciesId": "froslass",
+              "attacker": 0,
+              "attackType": "dark",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            },
+            {
+              "speciesId": "cofagrigus",
+              "attacker": 0,
+              "attackType": "dark",
+              "via": "fast",
+              "threat": false,
+              "trap": false
+            }
+          ]
+        ]
+      },
+      "ideal": [
+        {
+          "tier": "S",
+          "attackers": [
+            {
+              "speciesId": "darkrai",
+              "variant": "shadow",
+              "level": 40,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "SNARL",
+              "chargedMoves": ["SHADOW_BALL", "DARK_PULSE"]
+            },
+            {
+              "speciesId": "grimmsnarl",
+              "variant": "normal",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "BITE",
+              "chargedMoves": ["PLAY_ROUGH", "FOUL_PLAY"]
+            }
+          ],
+          "typicalSeconds": 31,
+          "worstSeconds": 38,
+          "faintChance": 0.03,
+          "buddyChance": 0,
+          "matchups": [
+            [
+              {
+                "speciesId": "duskull",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "sandygast",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "yamask",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "dusclops",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "sableye",
+                "attacker": 1,
+                "attackType": "fairy",
+                "via": "charged",
+                "threat": true,
+                "trap": true
+              },
+              {
+                "speciesId": "cofagrigus",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "gengar",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "froslass",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "cofagrigus",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              }
+            ]
+          ]
+        },
+        {
+          "tier": "AA",
+          "attackers": [
+            {
+              "speciesId": "hydreigon",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "BITE",
+              "chargedMoves": ["BRUTAL_SWING", "DARK_PULSE"]
+            },
+            {
+              "speciesId": "gardevoir",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "CHARM",
+              "chargedMoves": ["DAZZLING_GLEAM", "SHADOW_BALL"]
+            }
+          ],
+          "typicalSeconds": 33,
+          "worstSeconds": 41,
+          "faintChance": 0.05,
+          "buddyChance": 0,
+          "matchups": [
+            [
+              {
+                "speciesId": "duskull",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "sandygast",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "yamask",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "dusclops",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "sableye",
+                "attacker": 1,
+                "attackType": "fairy",
+                "via": "fast",
+                "threat": true,
+                "trap": true
+              },
+              {
+                "speciesId": "cofagrigus",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "gengar",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "froslass",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "cofagrigus",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              }
+            ]
+          ]
+        },
+        {
+          "tier": "A",
+          "attackers": [
+            {
+              "speciesId": "tyranitar",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "BITE",
+              "chargedMoves": ["BRUTAL_SWING", "STONE_EDGE"]
+            },
+            {
+              "speciesId": "togekiss",
+              "variant": "normal",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "CHARM",
+              "chargedMoves": ["DAZZLING_GLEAM", "AERIAL_ACE"]
+            }
+          ],
+          "typicalSeconds": 35,
+          "worstSeconds": 43,
+          "faintChance": 0.05,
+          "buddyChance": 0,
+          "matchups": [
+            [
+              {
+                "speciesId": "duskull",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "sandygast",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "yamask",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "dusclops",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "sableye",
+                "attacker": 1,
+                "attackType": "fairy",
+                "via": "fast",
+                "threat": true,
+                "trap": true
+              },
+              {
+                "speciesId": "cofagrigus",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "gengar",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "froslass",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "cofagrigus",
+                "attacker": 0,
+                "attackType": "dark",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              }
+            ]
+          ]
+        }
+      ]
     }
   ],
   "inventory": [
@@ -235,13 +1597,49 @@
       "inventoryId": "machamp-shadow-1",
       "fastMove": "COUNTER",
       "chargedMoves": ["CROSS_CHOP", "ROCK_SLIDE"],
-      "rocketIds": ["normal-type-male-grunt"]
+      "rocketIds": ["normal-type-male-grunt", "giovanni"]
     },
     {
       "inventoryId": "rampardos-shadow-1",
       "fastMove": "SMACK_DOWN",
       "chargedMoves": ["ROCK_SLIDE", "FLAMETHROWER"],
       "rocketIds": ["normal-type-male-grunt"]
+    },
+    {
+      "inventoryId": "gardevoir-shadow-1",
+      "fastMove": "CHARM",
+      "chargedMoves": ["DAZZLING_GLEAM", "SHADOW_BALL"],
+      "rocketIds": ["giovanni", "ghost-type-male-grunt"]
+    },
+    {
+      "inventoryId": "excadrill-shadow-1",
+      "fastMove": "MUD_SLAP",
+      "chargedMoves": ["DRILL_RUN", "ROCK_SLIDE"],
+      "rocketIds": ["giovanni"]
+    },
+    {
+      "inventoryId": "kartana-1",
+      "fastMove": "RAZOR_LEAF",
+      "chargedMoves": ["LEAF_BLADE", "SACRED_SWORD"],
+      "rocketIds": ["cliff"]
+    },
+    {
+      "inventoryId": "kyogre-shadow-1",
+      "fastMove": "WATERFALL",
+      "chargedMoves": ["ORIGIN_PULSE", "AVALANCHE"],
+      "rocketIds": ["cliff"]
+    },
+    {
+      "inventoryId": "metagross-shadow-1",
+      "fastMove": "BULLET_PUNCH",
+      "chargedMoves": ["METEOR_MASH", "EARTHQUAKE"],
+      "rocketIds": ["cliff"]
+    },
+    {
+      "inventoryId": "darkrai-shadow-1",
+      "fastMove": "SNARL",
+      "chargedMoves": ["FOUL_PLAY", "SHADOW_BALL"],
+      "rocketIds": ["ghost-type-male-grunt"]
     }
   ]
 }

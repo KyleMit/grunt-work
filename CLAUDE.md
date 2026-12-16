@@ -7,6 +7,8 @@ Pokémon GO Rocket counter optimizer. Read `docs/decisions.md` first: it holds t
 - `pnpm test`: vitest. `pnpm typecheck`: tsc.
 - `pnpm sync:gamemaster`, `pnpm sync:lineups [--check]`: refresh upstream data (see README).
 - `pnpm validate:inventory`: run after editing anything in `data/inventory/`.
+- `pnpm sync:assets`: art for the site; run when lineups, inventory or results name a new species.
+- `pnpm web:dev`, `pnpm web:build`: the static site in `web/` (Vite + React). It reads `data/` at build time through `src/site/site-data.ts`.
 
 ## Conventions
 
