@@ -155,6 +155,11 @@
         "playerChargedMoveSeconds": { "type": "number", "minimum": 0 },
         "npcChargedMoveSeconds": { "type": "number", "minimum": 0 },
         "faintSwitchSeconds": { "type": "number", "minimum": 0 },
+        "playerSwapSeconds": {
+          "description": "Your manual swap: opening the swap menu and picking a Pokémon. Battle turns are counted separately.",
+          "type": "number",
+          "minimum": 0
+        },
         "perBattleOverheadSeconds": { "type": "number", "minimum": 0, "description": "Intro/outro; nobody models it, so 0 by default." }
       },
       "required": ["playerChargedMoveSeconds", "npcChargedMoveSeconds", "faintSwitchSeconds", "perBattleOverheadSeconds"]

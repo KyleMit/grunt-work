@@ -82,6 +82,9 @@ export const MechanicsProfileSchema = z
       playerChargedMoveSeconds: seconds,
       npcChargedMoveSeconds: seconds,
       faintSwitchSeconds: seconds,
+      playerSwapSeconds: seconds
+        .optional()
+        .describe('Your manual swap: opening the swap menu and picking a Pokémon. Battle turns are counted separately.'),
       perBattleOverheadSeconds: seconds.describe('Intro/outro; nobody models it, so 0 by default.'),
     }),
 
