@@ -245,6 +245,34 @@ describe('site data', () => {
     expect(metagross.tags.map((t) => t.text)).not.toContain('Needs TM');
     expect(metagross.seasonMoves).toBeNull();
   });
+
+  it('supplies alternate build moves and suppresses suggestions after inventory changes', () => {
+    const sample = loadSample();
+    const meta = JSON.parse(readFileSync(paths.gamemasterMeta, 'utf8'));
+    const build = {
+      inventoryId: 'machamp-shadow-1',
+      fastMove: 'BULLET_PUNCH',
+      chargedMoves: ['HEAVY_SLAM'],
+      rocketIds: ['cliff'],
+      estimatedGainSeconds: 12.5,
+    };
+    const file = join(tempResultsDir(), 'budget.json');
+    const current = {
+      ...sample,
+      sample: false,
+      inputs: { ...sample.inputs, gamemasterRelevantHash: meta.relevantHash },
+      rockets: [{ rocketId: 'cliff', yours: null, ideal: [] }],
+      alternateBuilds: [build],
+    };
+    const options = { lineupSeason, inventoryFile, resultsFiles: { budget: file } };
+    writeFileSync(file, JSON.stringify(current));
+    const withBuild = buildSiteData(options);
+    expect(withBuild.profiles[0]?.alternateBuilds).toEqual([{ ...build, speciesId: 'machamp', variant: 'shadow' }]);
+    expect(withBuild.moves.HEAVY_SLAM?.name).toBe('Heavy Slam');
+
+    writeFileSync(file, JSON.stringify({ ...current, inputs: { ...current.inputs, inventorySha256: 'different' } }));
+    expect(buildSiteData(options).profiles[0]?.alternateBuilds).toBeUndefined();
+  });
 });
 
 describe('weakness grid column placement', () => {

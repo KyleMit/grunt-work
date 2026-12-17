@@ -41,6 +41,7 @@ Rulings that shape the engine and data. Update this file when a new one is made.
 - **Keep learned Elite TM and legacy moves.** An owned Pokémon can change its other moves with regular TMs. My Pokémon ranks missing forms by the number of distinct Rockets whose ideal teams use them.
 - **No per-grunt priority setting.** Every grunt counts equally; contested Pokémon are settled by the highest-utility rule below, not by a user-set weight.
 - **Highest-utility assignment.** When two teams want the same Pokémon with different movesets, remove it from each team and measure the loss. It goes where losing it hurts most: 115s → 120s for one grunt vs 105s → 140s for another means the second grunt keeps it. When a moveset serves several rockets, their losses are **summed**: the Pokémon goes to the moveset whose rockets lose the most seconds in total, not the single rocket that loses most (every grunt counts equally). If both losses are large, suggest building a second copy.
+- **Additional builds.** My Pokémon lists an alternate moveset and its Rockets when settling on the first moveset costs those Rockets at least 10 combined risk-adjusted seconds after re-solving with the available substitutes. A second copy is suggested when the movesets require different Fast Attacks or more than two Charged Attacks between them.
 - **Frustration** is assumed already removed from any shadow the owner has built.
 - **Manual overrides** win when data is missing.
 

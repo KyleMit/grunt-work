@@ -8,6 +8,7 @@ import {
   crossCheckResults,
   ResultsFileSchema,
   sha256File,
+  type AlternateBuild,
   type InventoryAssignmentSchema,
   type ResultsFile,
   type RocketResult,
@@ -18,8 +19,8 @@ import { InProcessSolver, WorkerPool, type Solver } from './pool.ts';
 import type { SolvedTeam, SolveJob, SolveResult, SolveSetup, TeamMember } from './solve.ts';
 
 /**
- * When the runner-up rockets for a contested Pokémon would together lose at least this many
- * risk-adjusted seconds without it, suggest building a second copy (docs/decisions.md).
+ * If locking a contested Pokémon costs another moveset this many risk-adjusted seconds
+ * across its Rockets, suggest building a copy with that moveset (docs/decisions.md).
  */
 export const SECOND_COPY_SECONDS = 10;
 /** Cost of a rocket that can't field a team at all without a Pokémon. */
@@ -91,6 +92,7 @@ export async function analyze(opts: AnalyzeOptions): Promise<AnalyzeOutput> {
   const timings: AnalyzeOutput['timings'] = [];
   const notes: string[] = [];
   const assignments: Assignment[] = [];
+  const alternateBuilds: AlternateBuild[] = [];
 
   const wanted = opts.rocketIds ? new Set(opts.rocketIds) : null;
   // Leaders and Giovanni first: they take longest, so they shouldn't be the tail.
@@ -191,16 +193,37 @@ export async function analyze(opts: AnalyzeOptions): Promise<AnalyzeOutput> {
         `${id}: ${movesetKey(winner.moveset)} for ${winner.rockets.join(', ')} (they'd lose ${winner.loss.toFixed(1)} s without it); ` +
           `${movedOff.join(', ')} re-solved (runner-up loss ${runnerUp.loss.toFixed(1)} s).`,
       );
-      if (runnerUp.loss >= SECOND_COPY_SECONDS) {
-        notes.push(
-          `Consider a second ${id.replace(/-\d+$/, '')} with ${movesetKey(runnerUp.moveset)} for ${runnerUp.rockets.join(', ')} (worth ${runnerUp.loss.toFixed(1)} s).`,
-        );
-      }
+      const beforeLock = new Map(movedOff.map((rocketId) => [rocketId, yours.get(rocketId)!]));
       await Promise.all(
         movedOff.map(async (rocketId) => {
           yours.set(rocketId, (await run({ rocketId, pool: 'yours', locks: { ...locks } })).teams[0]);
         }),
       );
+      for (const { moveset, rockets } of losses.slice(1)) {
+        const combinedCharges = new Set([...winner.moveset.charged, ...moveset.charged]);
+        if (moveset.fast === winner.moveset.fast && combinedCharges.size <= 2) continue;
+        const rocketIds: string[] = [];
+        let estimatedGainSeconds = 0;
+        for (const rocketId of rockets) {
+          const before = beforeLock.get(rocketId)!;
+          if (!before.members.some((member) => member.inventoryId === id)) continue;
+          const gain = (yours.get(rocketId)?.score ?? NO_TEAM_SECONDS) - before.score;
+          if (gain <= 0) continue;
+          rocketIds.push(rocketId);
+          estimatedGainSeconds += gain;
+        }
+        if (estimatedGainSeconds < SECOND_COPY_SECONDS) continue;
+        alternateBuilds.push({
+          inventoryId: id,
+          fastMove: moveset.fast,
+          chargedMoves: [...moveset.charged],
+          rocketIds,
+          estimatedGainSeconds,
+        });
+        notes.push(
+          `Consider a second ${id.replace(/-\d+$/, '')} with ${movesetKey(moveset)} for ${rocketIds.join(', ')} (worth ${estimatedGainSeconds.toFixed(1)} s).`,
+        );
+      }
     }
 
     const ideal = new Map((await idealJobs).map((r) => [r.job.rocketId, r.teams]));
@@ -246,6 +269,7 @@ export async function analyze(opts: AnalyzeOptions): Promise<AnalyzeOutput> {
       },
       rockets: rocketResults,
       inventory: inventoryResults,
+      alternateBuilds: alternateBuilds.sort((a, b) => b.estimatedGainSeconds - a.estimatedGainSeconds),
     } satisfies ResultsFile);
     const issues = crossCheckResults(results, lineups);
     if (issues.length) throw new Error(`Results fail the cross-check:\n${issues.join('\n')}`);

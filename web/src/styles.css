@@ -909,18 +909,18 @@ h2 {
   flex-direction: column;
   gap: 8px;
 }
-.missing-pokemon {
+.inventory-recommendations {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 10px 12px;
 }
-.missing-pokemon summary {
+.inventory-recommendations summary {
   cursor: pointer;
   font-size: 15px;
   font-weight: 600;
 }
-.missing-pokemon p {
+.inventory-recommendations p {
   margin: 8px 0;
   font-size: 13px;
   color: var(--muted);
@@ -943,6 +943,22 @@ h2 {
   margin-left: auto;
   color: var(--muted);
   white-space: nowrap;
+}
+.alternate-builds {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 8px 0 0;
+  list-style: none;
+}
+.alternate-builds li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+}
+.alternate-builds__detail {
+  color: var(--muted);
 }
 .owned {
   display: flex;

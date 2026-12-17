@@ -360,6 +360,36 @@
         "additionalProperties": false
       },
       "description": "The one moveset each owned Pokémon uses this season, across all teams."
+    },
+    "alternateBuilds": {
+      "description": "Additional copies of owned Pokémon whose separate movesets would improve the season teams.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "inventoryId": { "type": "string" },
+          "fastMove": { "type": "string" },
+          "chargedMoves": {
+            "minItems": 1,
+            "maxItems": 2,
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "rocketIds": {
+            "minItems": 1,
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Rockets that benefit from having this alternate moveset available."
+          },
+          "estimatedGainSeconds": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Total improvement in the risk-adjusted battle score across those Rockets."
+          }
+        },
+        "required": ["inventoryId", "fastMove", "chargedMoves", "rocketIds", "estimatedGainSeconds"],
+        "additionalProperties": false
+      }
     }
   },
   "required": ["version", "season", "levelProfile", "generatedAt", "inputs", "rockets", "inventory"],

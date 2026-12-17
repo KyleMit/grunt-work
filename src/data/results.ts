@@ -102,6 +102,11 @@ export const InventoryAssignmentSchema = z
   })
   .strict();
 
+const AlternateBuildSchema = InventoryAssignmentSchema.extend({
+  rocketIds: z.array(z.string()).min(1).describe('Rockets that benefit from having this alternate moveset available.'),
+  estimatedGainSeconds: seconds.describe('Total improvement in the risk-adjusted battle score across those Rockets.'),
+});
+
 export const ResultsFileSchema = z
   .object({
     $schema: z.string().optional(),
@@ -126,6 +131,8 @@ export const ResultsFileSchema = z
     inventory: z
       .array(InventoryAssignmentSchema)
       .describe('The one moveset each owned Pokémon uses this season, across all teams.'),
+    alternateBuilds: z.array(AlternateBuildSchema).optional()
+      .describe('Additional copies of owned Pokémon whose separate movesets would improve the season teams.'),
   })
   .strict();
 
@@ -133,6 +140,7 @@ export type Attacker = z.infer<typeof AttackerSchema>;
 export type Matchup = z.infer<typeof MatchupSchema>;
 export type TeamResult = z.infer<typeof TeamResultSchema>;
 export type RocketResult = z.infer<typeof RocketResultSchema>;
+export type AlternateBuild = z.infer<typeof AlternateBuildSchema>;
 export type ResultsFile = z.infer<typeof ResultsFileSchema>;
 
 /**

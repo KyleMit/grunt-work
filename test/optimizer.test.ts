@@ -359,9 +359,16 @@ function cannedTeam(rocket: Rocket, score: number, first: OwnedPokemon, second: 
 }
 
 describe('analyze', () => {
-  it.each([SECOND_COPY_SECONDS - 1, SECOND_COPY_SECONDS])(
-    'settles the contested moveset with a runner-up loss of %i seconds',
-    async (runnerUpLoss) => {
+  it.each([
+    [SECOND_COPY_SECONDS - 1, SECOND_COPY_SECONDS - 1, false],
+    [SECOND_COPY_SECONDS, SECOND_COPY_SECONDS, false],
+    [SECOND_COPY_SECONDS + 2, 0, false],
+    [SECOND_COPY_SECONDS, SECOND_COPY_SECONDS, true],
+  ])(
+    'checks exclusion loss %i, lock loss %i, and whether both movesets fit one copy (%s)',
+    async (runnerUpLoss, lockedLoss, fitsOneCopy) => {
+      const kept = fitsOneCopy ? { fast: bulletPunch.fast, charged: ['CROSS_CHOP'] } : bulletPunch;
+      const alternate = fitsOneCopy ? { fast: bulletPunch.fast, charged: ['ROCK_SLIDE'] } : counter;
       const jobs: SolveJob[] = [];
       const dir = mkdtempSync(join(tmpdir(), 'grunt-work-optimizer-'));
       try {
@@ -375,12 +382,16 @@ describe('analyze', () => {
             const rocket = findRocket(job.rocketId);
             const winner = rocket.id === ghost.id;
             const base = winner ? 70 : 100;
-            const desired = winner ? bulletPunch : counter;
+            const desired = winner ? kept : alternate;
             const without = job.excluded?.includes(machamp.id);
             const lock = job.locks?.[machamp.id];
             const blocked = lock && movesetKey(lock) !== movesetKey(desired);
-            const score = without || blocked ? base + (winner ? 25 : runnerUpLoss) : base;
-            const first = without || blocked ? darkrai : { ...machamp, fastMove: desired.fast };
+            const score = base + (without ? (winner ? 25 : runnerUpLoss) : blocked ? lockedLoss : 0);
+            const first = without || blocked ? darkrai : {
+              ...machamp,
+              fastMove: desired.fast,
+              chargedMoves: [...desired.charged] as OwnedPokemon['chargedMoves'],
+            };
             const owned = job.pool === 'yours';
             const team = cannedTeam(rocket, score, owned ? first : darkrai, rampardos, owned);
             return { job, teams: [team], millis: 0, stats: { duels: 0, quick: 0, full: 0 } };
@@ -393,7 +404,7 @@ describe('analyze', () => {
 
         expect(crossCheckResults(ResultsFileSchema.parse(results), snapshot)).toEqual([]);
         expect(assignments).toEqual([{
-          inventoryId: machamp.id, moveset: bulletPunch, loss: 25, runnerUpLoss,
+          inventoryId: machamp.id, moveset: kept, loss: 25, runnerUpLoss,
           keptFor: [ghost.id], movedOff: [water.id],
         }]);
         expect(jobs.filter((job) => job.excluded?.length)).toEqual([
@@ -406,20 +417,31 @@ describe('analyze', () => {
           { buildKey: 'machamp:normal', moveset: fast },
           { buildKey: 'rampardos:normal', moveset: { fast: rampardos.fastMove, charged: rampardos.chargedMoves } },
         ]];
-        expect(seeds).toEqual({ [water.id]: seed(counter), [ghost.id]: seed(bulletPunch) });
+        expect(seeds).toEqual({ [water.id]: seed(alternate), [ghost.id]: seed(kept) });
         expect(jobs.filter((job) => job.locks?.[machamp.id])).toEqual([
-          { rocketId: water.id, pool: 'yours', locks: { [machamp.id]: bulletPunch } },
+          { rocketId: water.id, pool: 'yours', locks: { [machamp.id]: kept } },
         ]);
         expect(results.inventory.find(({ inventoryId }) => inventoryId === machamp.id)).toEqual({
-          inventoryId: machamp.id, fastMove: bulletPunch.fast, chargedMoves: bulletPunch.charged, rocketIds: [ghost.id],
+          inventoryId: machamp.id, fastMove: kept.fast, chargedMoves: kept.charged, rocketIds: [ghost.id],
         });
         const yours = results.rockets.find(({ rocketId }) => rocketId === water.id)!.yours;
         expect(yours?.attackers.map(({ inventoryId }) => inventoryId)).toEqual([darkrai.id, rampardos.id]);
-        expect(notes[0]).toContain(`${movesetKey(bulletPunch)} for ${ghost.id}`);
+        expect(notes[0]).toContain(`${movesetKey(kept)} for ${ghost.id}`);
         expect(notes[0]).toContain(`${water.id} re-solved`);
         const secondCopy = notes.filter((note) => note.startsWith('Consider a second'));
-        if (runnerUpLoss < SECOND_COPY_SECONDS) expect(secondCopy).toEqual([]);
-        else expect(secondCopy).toEqual([expect.stringContaining(`${movesetKey(counter)} for ${water.id}`)]);
+        if (fitsOneCopy || lockedLoss < SECOND_COPY_SECONDS) {
+          expect(secondCopy).toEqual([]);
+          expect(results.alternateBuilds).toEqual([]);
+        } else {
+          expect(secondCopy).toEqual([expect.stringContaining(`${movesetKey(alternate)} for ${water.id}`)]);
+          expect(results.alternateBuilds).toEqual([{
+            inventoryId: machamp.id,
+            fastMove: alternate.fast,
+            chargedMoves: alternate.charged,
+            rocketIds: [water.id],
+            estimatedGainSeconds: lockedLoss,
+          }]);
+        }
       } finally {
         rmSync(dir, { recursive: true });
       }

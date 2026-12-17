@@ -126,6 +126,11 @@ export function buildSiteData({
       return rocketIds.length ? [{ ...assignment, rocketIds }] : [];
     });
     if (blocked) stale.push('Saved teams that would replace protected moves need a fresh analysis');
+    const alternateBuilds = results.sample || stale.length ? [] : (results.alternateBuilds ?? []).flatMap((build) => {
+      const pokemon = owned.get(build.inventoryId)?.pokemon;
+      if (!pokemon || !build.rocketIds.every((id) => Object.hasOwn(rockets, id))) return [];
+      return [{ ...build, speciesId: pokemon.speciesId, variant: pokemon.variant }];
+    });
     return {
       profile,
       file: repoRel(file),
@@ -136,6 +141,7 @@ export function buildSiteData({
       issues,
       rockets,
       inventory: assignments,
+      ...(alternateBuilds.length ? { alternateBuilds } : {}),
     };
   });
 
@@ -163,6 +169,9 @@ export function buildSiteData({
       }
     }
     for (const a of results.inventory) [a.fastMove, ...a.chargedMoves].forEach((m) => moveIds.add(m));
+  }
+  for (const profile of profiles) {
+    for (const a of profile.alternateBuilds ?? []) [a.fastMove, ...a.chargedMoves].forEach((m) => moveIds.add(m));
   }
   const moves: Record<string, SiteMove> = {};
   for (const id of [...moveIds].sort()) {

@@ -124,6 +124,15 @@ export interface SiteResults {
   issues: string[];
   rockets: Record<string, SiteRocketResult>;
   inventory: Array<{ inventoryId: string; fastMove: string; chargedMoves: string[]; rocketIds: string[] }>;
+  alternateBuilds?: Array<{
+    inventoryId: string;
+    speciesId: string;
+    variant: Variant;
+    fastMove: string;
+    chargedMoves: string[];
+    rocketIds: string[];
+    estimatedGainSeconds: number;
+  }>;
 }
 
 export interface SiteVersions {

@@ -388,6 +388,266 @@
       "cp": 4724,
       "fastMove": "CONFUSION",
       "chargedMoves": ["PSYSTRIKE"]
+    },
+    {
+      "id": "groudon-shadow-1",
+      "speciesId": "groudon",
+      "variant": "shadow",
+      "level": 47,
+      "ivs": { "atk": 14, "def": 15, "hp": 15 },
+      "cp": 4472,
+      "fastMove": "MUD_SHOT",
+      "chargedMoves": ["PRECIPICE_BLADES"],
+      "notes": "Best Buddy."
+    },
+    {
+      "id": "gallade-shadow-1",
+      "speciesId": "gallade",
+      "variant": "shadow",
+      "level": 13,
+      "ivs": { "atk": 15, "def": 13, "hp": 11 },
+      "cp": 1131,
+      "fastMove": "CHARM",
+      "chargedMoves": ["SACRED_SWORD"]
+    },
+    {
+      "id": "palkia-shadow-1",
+      "speciesId": "palkia",
+      "variant": "shadow",
+      "level": 17.5,
+      "ivs": { "atk": 14, "def": 14, "hp": 8 },
+      "cp": 1950,
+      "fastMove": "DRAGON_TAIL",
+      "chargedMoves": ["DRACO_METEOR"]
+    },
+    {
+      "id": "conkeldurr-shadow-1",
+      "speciesId": "conkeldurr",
+      "variant": "shadow",
+      "level": 43.5,
+      "ivs": { "atk": 13, "def": 15, "hp": 13 },
+      "cp": 3446,
+      "fastMove": "FORCE_PALM",
+      "chargedMoves": ["FOCUS_BLAST"]
+    },
+    {
+      "id": "darumaka-galarian-1",
+      "speciesId": "darumaka_galarian",
+      "variant": "normal",
+      "level": 27,
+      "ivs": { "atk": 12, "def": 13, "hp": 15 },
+      "cp": 1081,
+      "fastMove": "TACKLE",
+      "chargedMoves": ["ICE_PUNCH"],
+      "notes": "Lucky."
+    },
+    {
+      "id": "darmanitan-galarian-standard-1",
+      "speciesId": "darmanitan_galarian_standard",
+      "variant": "normal",
+      "level": 26,
+      "ivs": { "atk": 8, "def": 13, "hp": 3 },
+      "cp": 2176,
+      "fastMove": "ICE_FANG",
+      "chargedMoves": ["AVALANCHE"]
+    },
+    {
+      "id": "chandelure-1",
+      "speciesId": "chandelure",
+      "variant": "normal",
+      "level": 48.5,
+      "ivs": { "atk": 15, "def": 12, "hp": 14 },
+      "cp": 3591,
+      "fastMove": "HEX",
+      "chargedMoves": ["SHADOW_BALL"],
+      "notes": "Lucky."
+    },
+    {
+      "id": "volcarona-1",
+      "speciesId": "volcarona",
+      "variant": "normal",
+      "level": 33.5,
+      "ivs": { "atk": 15, "def": 14, "hp": 14 },
+      "cp": 3279,
+      "fastMove": "BUG_BITE",
+      "chargedMoves": ["BUG_BUZZ"],
+      "notes": "Lucky."
+    },
+    {
+      "id": "zekrom-shadow-1",
+      "speciesId": "zekrom",
+      "variant": "shadow",
+      "level": 41.5,
+      "ivs": { "atk": 8, "def": 9, "hp": 15 },
+      "cp": 3962,
+      "fastMove": "CHARGE_BEAM",
+      "chargedMoves": ["WILD_CHARGE", "FLASH_CANNON"]
+    },
+    {
+      "id": "zekrom-1",
+      "speciesId": "zekrom",
+      "variant": "normal",
+      "level": 35,
+      "ivs": { "atk": 14, "def": 12, "hp": 14 },
+      "cp": 3704,
+      "fastMove": "CHARGE_BEAM",
+      "chargedMoves": ["FUSION_BOLT"]
+    },
+    {
+      "id": "zekrom-2",
+      "speciesId": "zekrom",
+      "variant": "normal",
+      "level": 20,
+      "ivs": { "atk": 13, "def": 14, "hp": 13 },
+      "cp": 2276,
+      "fastMove": "CHARGE_BEAM",
+      "chargedMoves": ["FUSION_BOLT"],
+      "notes": "Lucky."
+    },
+    {
+      "id": "tyrunt-shadow-1",
+      "speciesId": "tyrunt",
+      "variant": "shadow",
+      "level": 8,
+      "ivs": { "atk": 15, "def": 10, "hp": 15 },
+      "cp": 361,
+      "fastMove": "DRAGON_TAIL",
+      "chargedMoves": ["ANCIENT_POWER"]
+    },
+    {
+      "id": "pheromosa-1",
+      "speciesId": "pheromosa",
+      "variant": "normal",
+      "level": 25,
+      "ivs": { "atk": 14, "def": 15, "hp": 13 },
+      "cp": 2013,
+      "fastMove": "BUG_BITE",
+      "chargedMoves": ["BUG_BUZZ"],
+      "notes": "Lucky."
+    },
+    {
+      "id": "baxcalibur-1",
+      "speciesId": "baxcalibur",
+      "variant": "normal",
+      "level": 46.5,
+      "ivs": { "atk": 15, "def": 15, "hp": 15 },
+      "cp": 3848,
+      "fastMove": "ICE_FANG",
+      "chargedMoves": ["AVALANCHE"]
+    },
+    {
+      "id": "baxcalibur-2",
+      "speciesId": "baxcalibur",
+      "variant": "normal",
+      "level": 15,
+      "ivs": { "atk": 14, "def": 12, "hp": 13 },
+      "cp": 1497,
+      "fastMove": "ICE_FANG",
+      "chargedMoves": ["GLAIVE_RUSH"],
+      "notes": "Lucky."
+    },
+    {
+      "id": "chandelure-shadow-2",
+      "speciesId": "chandelure",
+      "variant": "shadow",
+      "level": 8,
+      "ivs": { "atk": 12, "def": 13, "hp": 8 },
+      "cp": 710,
+      "fastMove": "INCINERATE",
+      "chargedMoves": ["FLAME_CHARGE"],
+      "notes": "Fire build."
+    },
+    {
+      "id": "zorua-1",
+      "speciesId": "zorua",
+      "variant": "normal",
+      "level": 7,
+      "ivs": { "atk": 14, "def": 13, "hp": 12 },
+      "cp": 223,
+      "fastMove": "FEINT_ATTACK",
+      "chargedMoves": ["NIGHT_SHADE"],
+      "notes": "Lucky. Shiny."
+    },
+    {
+      "id": "zoroark-1",
+      "speciesId": "zoroark",
+      "variant": "normal",
+      "level": 20,
+      "ivs": { "atk": 15, "def": 15, "hp": 13 },
+      "cp": 1460,
+      "fastMove": "SUCKER_PUNCH",
+      "chargedMoves": ["NIGHT_SHADE"]
+    },
+    {
+      "id": "scizor-shadow-1",
+      "speciesId": "scizor",
+      "variant": "shadow",
+      "level": 35,
+      "ivs": { "atk": 14, "def": 15, "hp": 14 },
+      "cp": 2768,
+      "fastMove": "FURY_CUTTER",
+      "chargedMoves": ["X_SCISSOR"]
+    },
+    {
+      "id": "makuhita-shadow-1",
+      "speciesId": "makuhita",
+      "variant": "shadow",
+      "level": 8,
+      "ivs": { "atk": 14, "def": 15, "hp": 12 },
+      "cp": 181,
+      "fastMove": "ROCK_SMASH",
+      "chargedMoves": ["CROSS_CHOP"]
+    },
+    {
+      "id": "popplio-1",
+      "speciesId": "popplio",
+      "variant": "normal",
+      "level": 20,
+      "ivs": { "atk": 15, "def": 15, "hp": 14 },
+      "cp": 643,
+      "fastMove": "WATER_GUN",
+      "chargedMoves": ["AQUA_JET"],
+      "notes": "Lucky."
+    },
+    {
+      "id": "flamigo-1",
+      "speciesId": "flamigo",
+      "variant": "normal",
+      "level": 15,
+      "ivs": { "atk": 15, "def": 15, "hp": 15 },
+      "cp": 1181,
+      "fastMove": "DOUBLE_KICK",
+      "chargedMoves": ["AERIAL_ACE"]
+    },
+    {
+      "id": "karrablast-shadow-1",
+      "speciesId": "karrablast",
+      "variant": "shadow",
+      "level": 8,
+      "ivs": { "atk": 10, "def": 14, "hp": 15 },
+      "cp": 256,
+      "fastMove": "FURY_CUTTER",
+      "chargedMoves": ["AERIAL_ACE"]
+    },
+    {
+      "id": "delphox-shadow-1",
+      "speciesId": "delphox",
+      "variant": "shadow",
+      "level": 8,
+      "ivs": { "atk": 11, "def": 14, "hp": 15 },
+      "cp": 676,
+      "fastMove": "FIRE_SPIN",
+      "chargedMoves": ["BLAST_BURN"]
+    },
+    {
+      "id": "pancham-shadow-1",
+      "speciesId": "pancham",
+      "variant": "shadow",
+      "level": 13,
+      "ivs": { "atk": 14, "def": 12, "hp": 13 },
+      "cp": 539,
+      "fastMove": "LOW_KICK",
+      "chargedMoves": ["FRUSTRATION"]
     }
   ]
 }

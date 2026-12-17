@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import type { SiteResults } from '../../../src/site/types.ts';
 import { MonIcon, monName } from '../components/art.tsx';
 import { MoveList } from '../components/RocketCard.tsx';
 import { SearchButton, SearchPanel } from '../components/chrome.tsx';
@@ -47,8 +48,9 @@ export function MyPokemon() {
         )}
       </header>
       <main className="owned-list">
+        {results?.alternateBuilds?.length ? <AlternateBuilds builds={results.alternateBuilds} /> : null}
         {missing.length > 0 && (
-          <details className="missing-pokemon">
+          <details className="inventory-recommendations">
             <summary>Top {missing.length} missing from inventory</summary>
             <p>Each Rocket counts once across its ideal team tiers.</p>
             <ol className="missing-pokemon__list">
@@ -72,6 +74,33 @@ export function MyPokemon() {
         </p>
       </main>
     </div>
+  );
+}
+
+function AlternateBuilds({ builds }: { builds: NonNullable<SiteResults['alternateBuilds']> }) {
+  return (
+    <details className="inventory-recommendations">
+      <summary>Recommended second builds</summary>
+      <ul className="alternate-builds">
+        {builds.map((build) => {
+          const { inventoryId, speciesId, variant, rocketIds, fastMove, chargedMoves } = build;
+          const targets = rocketIds.map((id) => rocketById.get(id)?.name ?? id).join(', ');
+          const moves = memberMoves(build, undefined, data);
+          const elite = moves.filter(({ moveId }) => data.species[speciesId]?.eliteMoves.includes(moveId)).map(({ name }) => name);
+          return (
+            <li key={[inventoryId, fastMove, ...chargedMoves].join(':')}>
+              <MonIcon speciesId={speciesId} variant={variant} size={32} decorative />
+              <div className="owned__text">
+                <strong>{monName(speciesId, variant)}</strong>
+                <MoveList moves={moves} />
+                <span className="alternate-builds__detail">{targets}</span>
+                {elite.length > 0 && <span className="alternate-builds__detail">Elite TM · {elite.join(', ')}</span>}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
   );
 }
 

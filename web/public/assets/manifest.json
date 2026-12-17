@@ -146,6 +146,10 @@
       "from": "Images/Pokemon - 256x256/Addressable Assets/pm555.fSTANDARD.icon.png",
       "sha": "bca787c3e5b6ab0c57da5ef1a7de5fa37dc322e2"
     },
+    "pokemon/darumaka_galarian.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm554.fGALARIAN.icon.png",
+      "sha": "9013f08914541a28f759bc48736ee5a639892915"
+    },
     "pokemon/deino.png": {
       "from": "Images/Pokemon - 256x256/Addressable Assets/pm633.icon.png",
       "sha": "1e316071d6d3492ed6a655bd059393a48f4fd58f"
@@ -374,6 +378,10 @@
       "from": "Images/Pokemon - 256x256/Addressable Assets/pm115.icon.png",
       "sha": "b79810ff08faad0bd960f4709c8851ccc9ef2fa2"
     },
+    "pokemon/karrablast.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm588.icon.png",
+      "sha": "218c4dc344420372513a6d0e7271374f4dca00bb"
+    },
     "pokemon/kartana.png": {
       "from": "Images/Pokemon - 256x256/Addressable Assets/pm798.icon.png",
       "sha": "010a40bb8a0f8ae8e4c63f5325a62d20cda70e1e"
@@ -581,6 +589,10 @@
     "pokemon/poochyena.png": {
       "from": "Images/Pokemon - 256x256/Addressable Assets/pm261.icon.png",
       "sha": "26c8eaf101279b16fe1fb79bd84003a738f0e0f1"
+    },
+    "pokemon/popplio.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm728.icon.png",
+      "sha": "8337a6c248898ebe21c47111be7d0525db995a5c"
     },
     "pokemon/porygon.png": {
       "from": "Images/Pokemon - 256x256/Addressable Assets/pm137.icon.png",
@@ -830,6 +842,10 @@
       "from": "Images/Pokemon - 256x256/Addressable Assets/pm697.icon.png",
       "sha": "941e4d6d8625af4b975ef2fd68893a86e3497da0"
     },
+    "pokemon/tyrunt.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm696.icon.png",
+      "sha": "b1e14f97a08dfb5ee6051553674aed96c5466780"
+    },
     "pokemon/ursaluna.png": {
       "from": "Images/Pokemon - 256x256/Addressable Assets/pm901.icon.png",
       "sha": "0c776591832471df277bc7a7c7f2216e28e26179"
@@ -913,6 +929,10 @@
     "pokemon/zoroark.png": {
       "from": "Images/Pokemon - 256x256/Addressable Assets/pm571.icon.png",
       "sha": "7991d8710799bc328b4a067f38e0ed2043efd13d"
+    },
+    "pokemon/zorua.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm570.icon.png",
+      "sha": "1f2a0120ed2173cb6c57f9c52571b86ce7ac398c"
     },
     "pokemon/zubat.png": {
       "from": "Images/Pokemon - 256x256/Addressable Assets/pm41.icon.png",
