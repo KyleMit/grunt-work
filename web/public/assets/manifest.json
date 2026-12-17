@@ -1,0 +1,902 @@
+{
+  "source": "https://github.com/PokeMiners/pogo_assets/tree/db10df75d6f6f92018d9786af0aecc238fecc4ef",
+  "upstreamCommit": "db10df75d6f6f92018d9786af0aecc238fecc4ef",
+  "upstreamCommitDate": "2026-10-28T16:06:08Z",
+  "fetchedAt": "2026-12-16T19:46:21.035Z",
+  "files": {
+    "badges/purified.png": { "from": "Images/Rocket/ic_purified.png", "sha": "0c7a337fa14066d22f05d7a9f7469799ee914344" },
+    "badges/shadow.png": { "from": "Images/Rocket/ic_shadow.png", "sha": "cb12a540162f1f5da31f828337bd9e1bb5ec02fc" },
+    "pokemon/absol.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm359.icon.png",
+      "sha": "e6aece0b8738af883d739fb26fc18ca8e4d443bc"
+    },
+    "pokemon/aggron.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm306.icon.png",
+      "sha": "2ae22601dc01e8ffbdeccafb330ced0117aa43ab"
+    },
+    "pokemon/alakazam.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm65.icon.png",
+      "sha": "a8980f74e0451ec7c37e1d0edb6450818d7c4a66"
+    },
+    "pokemon/amoonguss.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm591.icon.png",
+      "sha": "7940a2aa3c46d45c510105288d499c395b407a1b"
+    },
+    "pokemon/ampharos.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm181.icon.png",
+      "sha": "f5ec9d5104d1d83e67b9cd96c1b93e371337766a"
+    },
+    "pokemon/annihilape.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm979.icon.png",
+      "sha": "81a8e07dcbd8bd03f66771828b80c7a4c4aada12"
+    },
+    "pokemon/anorith.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm347.icon.png",
+      "sha": "dd72923eed7b86693a46211cfa0f176c455e3f4a"
+    },
+    "pokemon/aron.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm304.icon.png",
+      "sha": "43a0eea45c4a587b21edf66bec6125a167cfbed0"
+    },
+    "pokemon/aurorus.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm699.icon.png",
+      "sha": "ec7b6431dca90834c08d545dffd50b137291b239"
+    },
+    "pokemon/axew.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm610.icon.png",
+      "sha": "8ee80cebc7eddc26b0f993745ceba78c0ae60058"
+    },
+    "pokemon/beldum.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm374.icon.png",
+      "sha": "94465db44a29f0925e4101f7f1e5779a56c98642"
+    },
+    "pokemon/bellsprout.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm69.icon.png",
+      "sha": "b8b2a34472d6d973c21a0add47ac425fe135caf4"
+    },
+    "pokemon/blacephalon.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm806.icon.png",
+      "sha": "0fa56583440d00e47e8dcba619c1a26ad0c203d9"
+    },
+    "pokemon/blastoise.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm9.icon.png",
+      "sha": "a22c756dfbea4b2f73ec5e20352202c25c80307d"
+    },
+    "pokemon/blaziken.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm257.icon.png",
+      "sha": "0a7c87956234ffed668cc38ec7af2ada395a8280"
+    },
+    "pokemon/bulbasaur.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm1.icon.png",
+      "sha": "332ba2f8e7f15655d3e7f3edc53ab6e15ada9dc3"
+    },
+    "pokemon/camerupt.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm323.icon.png",
+      "sha": "cfc54877b175ea5f7dc2b87f2da14509f78d155d"
+    },
+    "pokemon/carvanha.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm318.icon.png",
+      "sha": "4642575a0a405fb8abc73274cd79ae0e7fbbbc9f"
+    },
+    "pokemon/chandelure.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm609.icon.png",
+      "sha": "f01640db21e5ef9892342971f479fb7316bc1aed"
+    },
+    "pokemon/charizard.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm6.icon.png",
+      "sha": "75022f9d97170f8f78ec289c2c99d022d2e3439f"
+    },
+    "pokemon/charmander.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm4.icon.png",
+      "sha": "756cef60e741326a327d0d91450ea623c5ff5c97"
+    },
+    "pokemon/charmeleon.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm5.icon.png",
+      "sha": "f63fb5ee4e842d40b03500c04d3a8c005d03bc0a"
+    },
+    "pokemon/chesnaught.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm652.icon.png",
+      "sha": "264adf03ae5aa8ca6a3f7aba16265ec14b77adfc"
+    },
+    "pokemon/claydol.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm344.icon.png",
+      "sha": "1fe5524a307d50d92fcdc695b1cc3c80ff921b3e"
+    },
+    "pokemon/cofagrigus.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm563.icon.png",
+      "sha": "7c05ba555dc417156c970d354564d143df9b2798"
+    },
+    "pokemon/conkeldurr.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm534.icon.png",
+      "sha": "660044bf238facba296708f1c0727a33b058640a"
+    },
+    "pokemon/cradily.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm346.icon.png",
+      "sha": "aaa930f62945ec01f6fed961a469ed12c5accc99"
+    },
+    "pokemon/cranidos.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm408.icon.png",
+      "sha": "d5b54cc951eb8e466eaa263629f4872d40a1362a"
+    },
+    "pokemon/cubone.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm104.icon.png",
+      "sha": "08d28fcc4368232cf32f85d037e16eebdbde84a8"
+    },
+    "pokemon/darkrai.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm491.icon.png",
+      "sha": "fdaa90a6ef002e7174b044dd2ed74811f671dd20"
+    },
+    "pokemon/darmanitan_standard.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm555.fSTANDARD.icon.png",
+      "sha": "bca787c3e5b6ab0c57da5ef1a7de5fa37dc322e2"
+    },
+    "pokemon/deino.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm633.icon.png",
+      "sha": "1e316071d6d3492ed6a655bd059393a48f4fd58f"
+    },
+    "pokemon/delibird.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm225.icon.png",
+      "sha": "8052e0a8c6e147bfd2b530f9b918833f62f70463"
+    },
+    "pokemon/delphox.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm655.icon.png",
+      "sha": "9ae96847b72daaed965f98051ad574c366dae3fd"
+    },
+    "pokemon/dewpider.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm751.icon.png",
+      "sha": "a826d741ab6f7db874cccc8e1f6010ff22e61e61"
+    },
+    "pokemon/dialga.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm483.icon.png",
+      "sha": "e03282a852f0d72287f7caf63fc4bc3be8eb61d2"
+    },
+    "pokemon/dragapult.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm887.icon.png",
+      "sha": "91962685ccda3a0ca4d7183523600d03b4c06361"
+    },
+    "pokemon/dragonair.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm148.icon.png",
+      "sha": "6ccc20df3256bf72589d18a7eb62c5163fb0b5ce"
+    },
+    "pokemon/dragonite.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm149.icon.png",
+      "sha": "51eb7e98eec760d6d5d418e4719a07c0910e9d7e"
+    },
+    "pokemon/drowzee.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm96.icon.png",
+      "sha": "59831b8702d882aaf93183a3e768eba49dd1c425"
+    },
+    "pokemon/duosion.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm578.icon.png",
+      "sha": "66fcfc631e0f1e9974febe8699b0883e20648371"
+    },
+    "pokemon/dusclops.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm356.icon.png",
+      "sha": "7eb82f66bdc36ba5a61560f7194e8a31a998e2e1"
+    },
+    "pokemon/duskull.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm355.icon.png",
+      "sha": "5d4a44e1960c4895d273cb6e2e62cdb4fd6d47ec"
+    },
+    "pokemon/electabuzz.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm125.icon.png",
+      "sha": "2b1430f402297d0e8950ce46829f8443aa4cc2e5"
+    },
+    "pokemon/excadrill.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm530.icon.png",
+      "sha": "f4ef7984c13e14bc2469debb61adbd772627c4e0"
+    },
+    "pokemon/exeggutor_alolan.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm103.fALOLA.icon.png",
+      "sha": "5b06120a4efbabb9b80ac5a166dfc66de76e4f15"
+    },
+    "pokemon/feebas.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm349.icon.png",
+      "sha": "a6606f96686ce069f94a98d288d3ada085a85b3c"
+    },
+    "pokemon/ferrothorn.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm598.icon.png",
+      "sha": "e73d982b37c9e5182e91870e3da958444b47e2e0"
+    },
+    "pokemon/flygon.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm330.icon.png",
+      "sha": "77e5ac4879036dc7e401fb32ab348e419362d01d"
+    },
+    "pokemon/fomantis.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm753.icon.png",
+      "sha": "d94a1bacecee59ccd90883522ac695736b902323"
+    },
+    "pokemon/froslass.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm478.icon.png",
+      "sha": "b8a7339f88b9d2d029b1dea7a6972362bda6fc99"
+    },
+    "pokemon/gabite.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm444.icon.png",
+      "sha": "1e96d423f56654e54f10bdd62dae1805822504f9"
+    },
+    "pokemon/gallade.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm475.icon.png",
+      "sha": "b8da46d203a0e3498c5989eec8148d330f24b818"
+    },
+    "pokemon/galvantula.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm596.icon.png",
+      "sha": "5bfdd6177522d20f6c2e1ba00dd1e74f574a3065"
+    },
+    "pokemon/garchomp.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm445.icon.png",
+      "sha": "6fa2c8daff08519a7f685509faa7fad238b8a795"
+    },
+    "pokemon/gardevoir.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm282.icon.png",
+      "sha": "b35957c2516f77a52ca4ad0b14e1ba4794d76d4d"
+    },
+    "pokemon/gengar.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm94.icon.png",
+      "sha": "0866bb6940a01588c7cf175029878defdbd9381b"
+    },
+    "pokemon/geodude_alolan.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm74.fALOLA.icon.png",
+      "sha": "b9622e6bbb15e20628df03d751c550d3a9307821"
+    },
+    "pokemon/glalie.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm362.icon.png",
+      "sha": "7df1ced35191e40ea39633e37acb4993f2ae4877"
+    },
+    "pokemon/gligar.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm207.icon.png",
+      "sha": "4e372ec98af32c46063228f9928f486ed1fcc43e"
+    },
+    "pokemon/golem.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm76.icon.png",
+      "sha": "1a01038b0777067a7b831266a6ffccc269eb9c62"
+    },
+    "pokemon/golurk.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm623.icon.png",
+      "sha": "3fce753516d3ad3146363619ce2cc2265399d5f3"
+    },
+    "pokemon/granbull.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm210.icon.png",
+      "sha": "f8391a5c4a82cd19cc7d706eda4ba17c3958e40d"
+    },
+    "pokemon/graveler.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm75.icon.png",
+      "sha": "df752acdd21449918cfe16441d74f60ded6cc5c7"
+    },
+    "pokemon/greninja.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm658.icon.png",
+      "sha": "02a174449eb6dbba8b70cd1c9de12cdeb7864303"
+    },
+    "pokemon/grimer_alolan.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm88.fALOLA.icon.png",
+      "sha": "622855c30dbfeb5900993de0ec9cc2db9bd1828f"
+    },
+    "pokemon/grimmsnarl.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm861.icon.png",
+      "sha": "c64c620acfd7864635fda32ffd7e668ea82b2526"
+    },
+    "pokemon/gyarados.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm130.icon.png",
+      "sha": "9c129ece6053c455a0d8b9b95a9547e3ed16265e"
+    },
+    "pokemon/heatran.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm485.icon.png",
+      "sha": "b4a672b825d2b43eae13782b29ca4a9166720236"
+    },
+    "pokemon/helioptile.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm694.icon.png",
+      "sha": "73cc31623ed50ff5720b3c2d9300c4b2143501a0"
+    },
+    "pokemon/hippowdon.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm450.icon.png",
+      "sha": "95b449549d1defe1a83abfceb93155cf21114b9f"
+    },
+    "pokemon/hitmonchan.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm107.icon.png",
+      "sha": "664fd8486c0b8e19d7011dd1cc0f2abd08bec1fb"
+    },
+    "pokemon/hitmonlee.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm106.icon.png",
+      "sha": "951ff3d8f37e58d178ef2a5456b6b76bc2389048"
+    },
+    "pokemon/hitmontop.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm237.icon.png",
+      "sha": "4b7270375e7844304af8856a703b6281adc2e64b"
+    },
+    "pokemon/hoopa_unbound.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm720.fUNBOUND.icon.png",
+      "sha": "8fbe57be0b6afc2224f5817773be0c90681fd367"
+    },
+    "pokemon/hoothoot.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm163.icon.png",
+      "sha": "56ce6eed8ab3489c61644ca909713c527edde22c"
+    },
+    "pokemon/houndoom.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm229.icon.png",
+      "sha": "8839c45607eb78e2d2c9402f83e7fb13a344474b"
+    },
+    "pokemon/houndour.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm228.icon.png",
+      "sha": "72d54d7010f3ab396c279aa562475a37eb0646ac"
+    },
+    "pokemon/hydreigon.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm635.icon.png",
+      "sha": "3331d8bc674a7dd6b24ae0064fb462d544f0c82e"
+    },
+    "pokemon/infernape.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm392.icon.png",
+      "sha": "5c24d279843ef86e0533d77530dd60cced36d525"
+    },
+    "pokemon/ivysaur.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm2.icon.png",
+      "sha": "27a47fe50f1b9ac734ee977c636ef1f79e0d1c26"
+    },
+    "pokemon/kabuto.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm140.icon.png",
+      "sha": "ec679bc3cf8920a8a3720a5362e98f28f73a740a"
+    },
+    "pokemon/kangaskhan.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm115.icon.png",
+      "sha": "b79810ff08faad0bd960f4709c8851ccc9ef2fa2"
+    },
+    "pokemon/kartana.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm798.icon.png",
+      "sha": "010a40bb8a0f8ae8e4c63f5325a62d20cda70e1e"
+    },
+    "pokemon/kirlia.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm281.icon.png",
+      "sha": "bf9a73d809ba3ba4e9d6ce233563d8659ad9ac20"
+    },
+    "pokemon/krabby.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm98.icon.png",
+      "sha": "9a91872e405eb3fd68a8a86489a31baeea4ea662"
+    },
+    "pokemon/kyogre.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm382.icon.png",
+      "sha": "a114bad80757f409450850217c85b75633462b3c"
+    },
+    "pokemon/kyurem_white.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm646.fWHITE.icon.png",
+      "sha": "887e4458e5b9efa150c651cab6a561ba87280059"
+    },
+    "pokemon/lairon.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm305.icon.png",
+      "sha": "efbfee50a7a78378ea3ffe65876a745c946a1f08"
+    },
+    "pokemon/lapras.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm131.icon.png",
+      "sha": "f138d6619973b3e9b26215195b24368b3037ced0"
+    },
+    "pokemon/liepard.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm510.icon.png",
+      "sha": "e8cf569c659b9b4272f9ed56bb25b468c85abf49"
+    },
+    "pokemon/lileep.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm345.icon.png",
+      "sha": "9aecc45a7fb84799fc1edf684052799b06ba4f5b"
+    },
+    "pokemon/litwick.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm607.icon.png",
+      "sha": "a45292d736984b4c6d93c3792b0105fde3cb65f4"
+    },
+    "pokemon/loudred.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm294.icon.png",
+      "sha": "deffc22193c5246ccc3def884f5c78215808e0ec"
+    },
+    "pokemon/lucario.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm448.icon.png",
+      "sha": "2ddfeaa930232c9d1987deb88965124924655763"
+    },
+    "pokemon/luxray.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm405.icon.png",
+      "sha": "67e8f5f2f69a4a12596fd25f7e72efd08ea9986d"
+    },
+    "pokemon/machamp.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm68.icon.png",
+      "sha": "12e9b5961eb10529956cb0e1f76e0a06f3ad1a61"
+    },
+    "pokemon/magikarp.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm129.icon.png",
+      "sha": "d81a9dc40d4b49ccf9e036087ec6956cfc938362"
+    },
+    "pokemon/magmar.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm126.icon.png",
+      "sha": "7af9885ee7786ab0ba34d6f23e4e3ca0adc272d6"
+    },
+    "pokemon/magmortar.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm467.icon.png",
+      "sha": "dde09ff3ec416d8fdd1f19547d82dc422024b169"
+    },
+    "pokemon/magnemite.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm81.icon.png",
+      "sha": "ef25e367dd1a0efb76ee74848ec61f3bda12dbf8"
+    },
+    "pokemon/magnezone.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm462.icon.png",
+      "sha": "a1204a4634e3892e4171ee85f6eedf03ef823045"
+    },
+    "pokemon/makuhita.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm296.icon.png",
+      "sha": "d8adf574440a5b28fcaf4d6dec86c2619459f2b8"
+    },
+    "pokemon/malamar.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm687.icon.png",
+      "sha": "e24561b2f4ad41695ec92b3c6bf0e7d744bdf8c6"
+    },
+    "pokemon/mamoswine.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm473.icon.png",
+      "sha": "61f5c37c2e60ccdcbab64b662db12a31d4c4123a"
+    },
+    "pokemon/mankey.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm56.icon.png",
+      "sha": "742a9e1e3cee9e0ddd22d24f575ecb62eb7ba249"
+    },
+    "pokemon/metagross.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm376.icon.png",
+      "sha": "baf7416aed107ca49ae516deb092edff0595c72e"
+    },
+    "pokemon/metang.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm375.icon.png",
+      "sha": "fc06a637e01629b87df58385c3a313030e15c381"
+    },
+    "pokemon/mewtwo.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm150.icon.png",
+      "sha": "b30475eef68e9abc88ed151a81ec0abbf7bf6dec"
+    },
+    "pokemon/milotic.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm350.icon.png",
+      "sha": "f2870d823f62f4a74a9324b6f7117ca093cdb124"
+    },
+    "pokemon/morelull.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm755.icon.png",
+      "sha": "ee784ab032a6537401e3e73138acc3b4e018e25a"
+    },
+    "pokemon/mudkip.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm258.icon.png",
+      "sha": "a945fc478c74ea2a5445fa170f0513c1b6f89089"
+    },
+    "pokemon/naganadel.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm804.icon.png",
+      "sha": "c6448e1100d515170fd2db3abba5dfd0b667ecb8"
+    },
+    "pokemon/nidorina.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm30.icon.png",
+      "sha": "7a639ef447614784107c87f44f8f9ab08d70755c"
+    },
+    "pokemon/nidorino.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm33.icon.png",
+      "sha": "75137276e39452ffe991a1613cad5d7c3ba03a81"
+    },
+    "pokemon/nihilego.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm793.icon.png",
+      "sha": "7d170e10fa643f561162a607fe21456781e15142"
+    },
+    "pokemon/ninetales_alolan.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm38.fALOLA.icon.png",
+      "sha": "656481bffe80f840b0d989a1d1e4a82ada966df7"
+    },
+    "pokemon/noibat.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm714.icon.png",
+      "sha": "dcaceacca2b7521f9242a63e30b4e910249703dc"
+    },
+    "pokemon/oddish.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm43.icon.png",
+      "sha": "8349a02b3ada5dc8ded6e835c4440c1b09214c1f"
+    },
+    "pokemon/onix.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm95.icon.png",
+      "sha": "4665fe6ab7c4bcdc4544d4757b270baa579071b7"
+    },
+    "pokemon/pancham.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm674.icon.png",
+      "sha": "0c6bb7ac705804a8b1eae5809e33ece0f8642af6"
+    },
+    "pokemon/persian.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm53.icon.png",
+      "sha": "3abaa8d706a9f64a9693fb5bd3f6ebb40379afe4"
+    },
+    "pokemon/phantump.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm708.icon.png",
+      "sha": "a81cbbaa8e266f13cef430320a9fc31af08e9020"
+    },
+    "pokemon/pinsir.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm127.icon.png",
+      "sha": "93751f07dbccc2840982d7b324e0f977b5e513d1"
+    },
+    "pokemon/poliwrath.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm62.icon.png",
+      "sha": "9bb1681fbdac997eb69e46347c72ed373b5abf98"
+    },
+    "pokemon/ponyta.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm77.icon.png",
+      "sha": "f574db0ec9c7376cd0573439c5a18005e0412182"
+    },
+    "pokemon/poochyena.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm261.icon.png",
+      "sha": "26c8eaf101279b16fe1fb79bd84003a738f0e0f1"
+    },
+    "pokemon/porygon.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm137.icon.png",
+      "sha": "3dca232c5efb41be7816c09b68c396e5c5531629"
+    },
+    "pokemon/probopass.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm476.icon.png",
+      "sha": "2d3b15ffbcc014434ce247a92b8b168e3d537c8d"
+    },
+    "pokemon/qwilfish.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm211.icon.png",
+      "sha": "445114340594da94949cabf47519f6dba4e8b4bf"
+    },
+    "pokemon/raikou.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm243.icon.png",
+      "sha": "405d1c4005ff2634b9e34595e06f5546f7d21cbf"
+    },
+    "pokemon/ralts.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm280.icon.png",
+      "sha": "46a37e058d01f8a247ae4a559196a0ddf968624a"
+    },
+    "pokemon/rampardos.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm409.icon.png",
+      "sha": "1a965bf0a6cc8be9c513b8ea8df717c1b68f7338"
+    },
+    "pokemon/raticate.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm20.icon.png",
+      "sha": "575950388ea99b60e0a8da5904b3578d736651bb"
+    },
+    "pokemon/rattata_alolan.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm19.fALOLA.icon.png",
+      "sha": "f72abd66779e444c6df9e7818b5a39915bb0efff"
+    },
+    "pokemon/reshiram.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm643.icon.png",
+      "sha": "86887af91f0398b44ebcb19336ded877c0ed33df"
+    },
+    "pokemon/reuniclus.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm579.icon.png",
+      "sha": "46046d8b942b59f08b9ab0397082abde5397cc28"
+    },
+    "pokemon/rhyhorn.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm111.icon.png",
+      "sha": "0081c15f47ff7c72afdfead121539bf3d0cdb489"
+    },
+    "pokemon/rhyperior.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm464.icon.png",
+      "sha": "fff10023cb6ca38a8d7aebbe7b3d8275d7bd1a4a"
+    },
+    "pokemon/rookidee.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm821.icon.png",
+      "sha": "6be754b2c794a3d0713fbcee4a75f9ddf107a98d"
+    },
+    "pokemon/sableye.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm302.icon.png",
+      "sha": "3c432712e8be5c6234ff13baa5a16d7b2f3b7c57"
+    },
+    "pokemon/salamence.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm373.icon.png",
+      "sha": "6554f47efd18b004e8961682ea92d25d4620916b"
+    },
+    "pokemon/sandshrew_alolan.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm27.fALOLA.icon.png",
+      "sha": "342463d114dc8df89791015425ec38c497b95c55"
+    },
+    "pokemon/sandslash_alolan.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm28.fALOLA.icon.png",
+      "sha": "71c89c722a34b245c9a19fef555ae4524cbfba7b"
+    },
+    "pokemon/sandygast.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm769.icon.png",
+      "sha": "b788343f1d577897cf7068894c5d7c3873dcbf4d"
+    },
+    "pokemon/sceptile.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm254.icon.png",
+      "sha": "8af3b4c6c01f8a6d38c11e071bb98ff9a8bc4dc4"
+    },
+    "pokemon/scizor.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm212.icon.png",
+      "sha": "fd9a99ce70f419fe8cf98d5034cb9f60f3451d8e"
+    },
+    "pokemon/scolipede.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm545.icon.png",
+      "sha": "f04e43a317ffb9c3fcdda99028979d5d4546639e"
+    },
+    "pokemon/scyther.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm123.icon.png",
+      "sha": "c07bc996217be57a1f540e473ae4b7b49a584bde"
+    },
+    "pokemon/sealeo.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm364.icon.png",
+      "sha": "15bbb2e7a7f7b6ce571417c1d272955b22b84842"
+    },
+    "pokemon/seel.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm86.icon.png",
+      "sha": "6ad18e9ea55c1fbf78bf5f924ec6fa60770ed6df"
+    },
+    "pokemon/sharpedo.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm319.icon.png",
+      "sha": "8bfdf7f657277841aeb0386911f6ccd986e7ca19"
+    },
+    "pokemon/shieldon.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm410.icon.png",
+      "sha": "02858ddd715f1a5c4ec7557c941fb4613475a2bd"
+    },
+    "pokemon/shinx.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm403.icon.png",
+      "sha": "5b6c43e66b53f6952b289a6acb967474b484e38e"
+    },
+    "pokemon/skarmory.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm227.icon.png",
+      "sha": "f101d1a6638172dcb91a99f0b6b0254cb6f9e701"
+    },
+    "pokemon/slowbro.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm80.icon.png",
+      "sha": "ea2aad30ae90144efedf2bd988c3c645e0fb3f2e"
+    },
+    "pokemon/sneasel.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm215.icon.png",
+      "sha": "c2e0d0fc8a0e0eef862f8a5a9ccd0239de742217"
+    },
+    "pokemon/sneasler.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm903.icon.png",
+      "sha": "ab20bd63e3647e71562aedcbf9c4344d560e015c"
+    },
+    "pokemon/snorlax.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm143.icon.png",
+      "sha": "588fc75f15b75aa2da72fbd185a0e4eeb7bcead8"
+    },
+    "pokemon/snubbull.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm209.icon.png",
+      "sha": "94db5bcc3a66015b553da8795c53714288f6220c"
+    },
+    "pokemon/spheal.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm363.icon.png",
+      "sha": "3cef85e5df8e53a7a1c52925c4c4c02b36584b09"
+    },
+    "pokemon/squirtle.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm7.icon.png",
+      "sha": "5ad3f0b8634b1e16eea0933c14cf9ac08068ce06"
+    },
+    "pokemon/staraptor.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm398.icon.png",
+      "sha": "ad939b4d4401de791c82cfb78bd1bdf0d51adfc1"
+    },
+    "pokemon/starly.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm396.icon.png",
+      "sha": "064814eb06cf75f3f66f6df3d5e6ff30756a36a4"
+    },
+    "pokemon/steelix.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm208.icon.png",
+      "sha": "45d0dd4511f982b9efcce9f5470040bcf4feba5b"
+    },
+    "pokemon/stufful.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm759.icon.png",
+      "sha": "7957d805f0170dd10feed9067950da5b56b9bfe3"
+    },
+    "pokemon/swablu.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm333.icon.png",
+      "sha": "d45af3e5e31dfbf2f3cbe70c9e686f8c526200f2"
+    },
+    "pokemon/swampert.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm260.icon.png",
+      "sha": "82d576efded7b0ef7102db46e712bdad9f876670"
+    },
+    "pokemon/swanna.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm581.icon.png",
+      "sha": "97e9db07a79512c4715071f44a3aed52e199f3db"
+    },
+    "pokemon/swellow.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm277.icon.png",
+      "sha": "92293bafd540cfa3bd42fa3288434200313a7703"
+    },
+    "pokemon/taillow.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm276.icon.png",
+      "sha": "209a536414fe31a4ac9f3a7b2eccf0fe9cf8bff5"
+    },
+    "pokemon/tangela.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm114.icon.png",
+      "sha": "b2ea54bf8daf9fca47ce5e1491c4b55545368b22"
+    },
+    "pokemon/teddiursa.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm216.icon.png",
+      "sha": "d4b2dcf6462031b3a9368bf81b3415d9d08c874e"
+    },
+    "pokemon/tentacool.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm72.icon.png",
+      "sha": "4d0e0f786ed8dba265c63734580bae271d626c83"
+    },
+    "pokemon/tentacruel.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm73.icon.png",
+      "sha": "29f18db701da3614f26f8258725170ff9504653b"
+    },
+    "pokemon/terrakion.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm639.icon.png",
+      "sha": "a96bbefec8724dd1a78ac3a23a3fea8eef29bd39"
+    },
+    "pokemon/thundurus_therian.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm642.fTHERIAN.icon.png",
+      "sha": "5b161e8d023ad5ea59fa63936535459cb8f25004"
+    },
+    "pokemon/timburr.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm532.icon.png",
+      "sha": "22155da3348264cefa9d79f9083f8d164e319fae"
+    },
+    "pokemon/togekiss.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm468.icon.png",
+      "sha": "6fc6c5586d83be1fc9d9299c60fd180fba74652a"
+    },
+    "pokemon/torchic.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm255.icon.png",
+      "sha": "4a1ccdee8532403634c6d07055d078938b526e5a"
+    },
+    "pokemon/toucannon.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm733.icon.png",
+      "sha": "fbf77f5373f04366ed55f6827c589e9e6467c3cd"
+    },
+    "pokemon/toxicroak.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm454.icon.png",
+      "sha": "ceb11da1232929e3aa9a8f57827933a63cb596fb"
+    },
+    "pokemon/trapinch.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm328.icon.png",
+      "sha": "e2ebdb4167565d2d77d4daaca5b1550919b45c39"
+    },
+    "pokemon/trevenant.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm709.icon.png",
+      "sha": "928c4df873d6aed255c1716035952a0fe57c2d0c"
+    },
+    "pokemon/tyranitar.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm248.icon.png",
+      "sha": "39e43976294f8ba2bd21cd8a4e3a119c91d5df9c"
+    },
+    "pokemon/tyrantrum.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm697.icon.png",
+      "sha": "941e4d6d8625af4b975ef2fd68893a86e3497da0"
+    },
+    "pokemon/ursaring.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm217.icon.png",
+      "sha": "9ea22521781361d407b088b620ad6db2f3a6e66e"
+    },
+    "pokemon/venonat.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm48.icon.png",
+      "sha": "499b37e8ec88a79c55500e447bc68a07b2fca30a"
+    },
+    "pokemon/venusaur.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm3.icon.png",
+      "sha": "70010a7e39c8a6c1f03d5c009149361f44d22889"
+    },
+    "pokemon/vibrava.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm329.icon.png",
+      "sha": "0016cac162bdca70c8953781931cc020b5c6a2c3"
+    },
+    "pokemon/vikavolt.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm738.icon.png",
+      "sha": "a19163d52787a55410841e6b2f8c0900e898bde1"
+    },
+    "pokemon/voltorb.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm100.icon.png",
+      "sha": "df5c5529206f116edfb9e2d076181ee8f2ad8fed"
+    },
+    "pokemon/vulpix_alolan.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm37.fALOLA.icon.png",
+      "sha": "5c5e4d673bc6d1efe2662d80c8c49c0b46e6c2aa"
+    },
+    "pokemon/walrein.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm365.icon.png",
+      "sha": "8420a82a5803ae9e1114eab830c9f47cb4ce9251"
+    },
+    "pokemon/wartortle.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm8.icon.png",
+      "sha": "677168b185813823151f169ea49eba1212f2fe2c"
+    },
+    "pokemon/weedle.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm13.icon.png",
+      "sha": "b1cc8954fbf38ad482c6dce70b7d1a255538a45c"
+    },
+    "pokemon/weepinbell.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm70.icon.png",
+      "sha": "66c641d7ba4cf80ff1181e582682a1a183cd9009"
+    },
+    "pokemon/weezing_galarian.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm110.fGALARIAN.icon.png",
+      "sha": "27de6aeb30f555960ac5b2442355591325eb2d13"
+    },
+    "pokemon/weezing.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm110.icon.png",
+      "sha": "9c7d5af62cd89836931dd3bdc0dedb69937fc50a"
+    },
+    "pokemon/wimpod.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm767.icon.png",
+      "sha": "6c6a4b9d69383cb27585c228facd76a0476459a5"
+    },
+    "pokemon/wobbuffet.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm202.icon.png",
+      "sha": "fd51d94acf94b857c5610dc83a23561fc6e7a44c"
+    },
+    "pokemon/xurkitree.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm796.icon.png",
+      "sha": "893ebb88393186774d4d30c28894c81fe6cb640b"
+    },
+    "pokemon/yamask.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm562.icon.png",
+      "sha": "38a2cc1d8c13120dc637a9d50c3cfaa32a2f9a85"
+    },
+    "pokemon/zekrom.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm644.icon.png",
+      "sha": "d3af33a7b4d5ac730dce6bbcafebfa5b103bef6b"
+    },
+    "pokemon/zubat.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm41.icon.png",
+      "sha": "271b29b68c9dcccb9921e1c96ae9f4151b8b5bcc"
+    },
+    "portraits/arlo.png": {
+      "from": "Images/NPCs/arlo_billboard.png",
+      "sha": "2e3b738124c89aefc74284adbb7c378a00ede09a",
+      "crop": "72,-35,400,280@128"
+    },
+    "portraits/cliff.png": {
+      "from": "Images/NPCs/cliff_billboard.png",
+      "sha": "07f10024eee104522aae6acac1f96bdeae99b7c8",
+      "crop": "226,-40,429,300@128"
+    },
+    "portraits/giovanni.png": {
+      "from": "Images/NPCs/Giovanni_icon.png",
+      "sha": "26385ae071306871d04f793c97637c6bd5bfae14",
+      "crop": "6,-3,34,34@128"
+    },
+    "portraits/grunt-female.png": {
+      "from": "Images/NPCs/FemaleGrunt_icon.png",
+      "sha": "24a77fa5f9e5b1e16e0f4c04a280ac68d2c218bc",
+      "crop": "7,-3,34,34@128"
+    },
+    "portraits/grunt-male.png": {
+      "from": "Images/NPCs/MaleGrunt_icon.png",
+      "sha": "87b66a133b83832570d2383bb0892d35ac205c87",
+      "crop": "8,-3,34,34@128"
+    },
+    "portraits/sierra.png": {
+      "from": "Images/NPCs/sierra_billboard.png",
+      "sha": "ec64e7c7ba03707de12526a468ed25841e3a765f",
+      "crop": "91,-35,429,300@128"
+    },
+    "types/bug.png": { "from": "Images/Types/POKEMON_TYPE_BUG.png", "sha": "d59db23a74f892d8bf263cfd6484b13f101b598a" },
+    "types/dark.png": { "from": "Images/Types/POKEMON_TYPE_DARK.png", "sha": "1750ec46219e22c7e3da354d3b98d3ef6488c4cf" },
+    "types/dragon.png": {
+      "from": "Images/Types/POKEMON_TYPE_DRAGON.png",
+      "sha": "9c6c210268069436e784a35e6f5695b11432833b"
+    },
+    "types/electric.png": {
+      "from": "Images/Types/POKEMON_TYPE_ELECTRIC.png",
+      "sha": "820d53e3e3d839b94e234d8c4b21f618e7ba0926"
+    },
+    "types/fairy.png": { "from": "Images/Types/POKEMON_TYPE_FAIRY.png", "sha": "2c2b3af5b8e15f53c9a0af088cc0d16d9bcd01ce" },
+    "types/fighting.png": {
+      "from": "Images/Types/POKEMON_TYPE_FIGHTING.png",
+      "sha": "0ad2ad535478be59a98575af901935136f191884"
+    },
+    "types/fire.png": { "from": "Images/Types/POKEMON_TYPE_FIRE.png", "sha": "cf3a80c55c4f559f8938ff89addee29ef9b16876" },
+    "types/flying.png": {
+      "from": "Images/Types/POKEMON_TYPE_FLYING.png",
+      "sha": "efb9e0dd586ea1b6f5fc671cb55dd9212a693c57"
+    },
+    "types/ghost.png": { "from": "Images/Types/POKEMON_TYPE_GHOST.png", "sha": "d40e8e6318a8d61d1d4934b6a4ebe4f324b15e64" },
+    "types/grass.png": { "from": "Images/Types/POKEMON_TYPE_GRASS.png", "sha": "9287fd3aca1d56b6843fcd078375637269156b37" },
+    "types/ground.png": {
+      "from": "Images/Types/POKEMON_TYPE_GROUND.png",
+      "sha": "9e195b072fa4b936bbfde4ef00694a3952d2e0de"
+    },
+    "types/ice.png": { "from": "Images/Types/POKEMON_TYPE_ICE.png", "sha": "4160b84584fd25b219699e4c0f685fa6c5179c4d" },
+    "types/normal.png": {
+      "from": "Images/Types/POKEMON_TYPE_NORMAL.png",
+      "sha": "0598ede4345ba9d579f004a989508584e689339c"
+    },
+    "types/poison.png": {
+      "from": "Images/Types/POKEMON_TYPE_POISON.png",
+      "sha": "e83865016eeeba9ac03529dfdce78f2d8b575efb"
+    },
+    "types/psychic.png": {
+      "from": "Images/Types/POKEMON_TYPE_PSYCHIC.png",
+      "sha": "199ed79dc5702c9f0f54e187acc301a99f1b0111"
+    },
+    "types/rock.png": { "from": "Images/Types/POKEMON_TYPE_ROCK.png", "sha": "c1945e42ed379dbb7a550957cc8e8a425f84b6c3" },
+    "types/steel.png": { "from": "Images/Types/POKEMON_TYPE_STEEL.png", "sha": "fa646c5d86a126fb264853f77e80656bce2bf87d" },
+    "types/water.png": { "from": "Images/Types/POKEMON_TYPE_WATER.png", "sha": "8507727492f601fb456d73e41575350297b1923e" }
+  }
+}

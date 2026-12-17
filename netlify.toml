@@ -1,0 +1,26 @@
+# The site is static: Vite reads data/ (lineups, inventory, results) at build time.
+# Connect the repo in Netlify; these settings need nothing else.
+
+[build]
+  command = "pnpm web:build"
+  publish = "web/dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+  PNPM_VERSION = "11.25.0"
+
+# Client-side routes (/pokemon, /settings) fall back to the app.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/_app/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

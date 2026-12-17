@@ -6,6 +6,7 @@ import { InventorySchema } from '../src/data/inventory.ts';
 import { formatJson } from '../src/data/json-format.ts';
 import { MechanicsProfileSchema } from '../src/data/mechanics.ts';
 import { paths } from '../src/data/paths.ts';
+import { ResultsFileSchema } from '../src/data/results.ts';
 
 const targets = [
   { schema: InventorySchema, file: paths.inventorySchema, title: 'grunt-work inventory (version 1)' },
@@ -14,6 +15,7 @@ const targets = [
     file: path.join(paths.mechanicsDir, 'mechanics.schema.json'),
     title: 'grunt-work Rocket mechanics profile',
   },
+  { schema: ResultsFileSchema, file: paths.resultsSchema, title: 'grunt-work engine results (version 1)' },
 ];
 
 for (const { schema, file, title } of targets) {

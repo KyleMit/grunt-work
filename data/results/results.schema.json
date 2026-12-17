@@ -1,0 +1,332 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "number", "const": 1 },
+    "sample": { "description": "True for hand-made placeholder data.", "type": "boolean" },
+    "season": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+      "description": "Lineup snapshot date (data/lineups/<season>.json)."
+    },
+    "levelProfile": {
+      "type": "string",
+      "enum": ["budget", "max"],
+      "description": "budget: legendary/mythical L40, others L50. max: everything L50. Applies to ideal teams."
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "gamemasterRelevantHash": { "type": "string", "description": "data/upstream/pvpoke/meta.json relevantHash" },
+        "lineupSeason": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        "inventorySha256": { "type": "string", "description": "sha256 of data/inventory/mine.json bytes" },
+        "mechanicsProfile": { "type": "string", "description": "data/mechanics/<id>.json" },
+        "trainerLevel": { "type": "integer", "minimum": 8, "maximum": 80 }
+      },
+      "required": ["gamemasterRelevantHash", "lineupSeason", "inventorySha256", "mechanicsProfile", "trainerLevel"],
+      "additionalProperties": false,
+      "description": "What the results were computed from; the site flags results as stale when these change."
+    },
+    "rockets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rocketId": {
+            "type": "string",
+            "description": "Rocket id from the lineup snapshot, e.g. \"normal-type-male-grunt\"."
+          },
+          "yours": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "attackers": {
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "speciesId": { "type": "string", "description": "pvpoke speciesId of the non-shadow form." },
+                        "variant": {
+                          "type": "string",
+                          "enum": ["normal", "shadow", "purified"]
+                        },
+                        "level": { "type": "number", "minimum": 1, "maximum": 51, "multipleOf": 0.5 },
+                        "ivs": {
+                          "type": "object",
+                          "properties": {
+                            "atk": { "type": "integer", "minimum": 0, "maximum": 15 },
+                            "def": { "type": "integer", "minimum": 0, "maximum": 15 },
+                            "hp": { "type": "integer", "minimum": 0, "maximum": 15 }
+                          },
+                          "required": ["atk", "def", "hp"]
+                        },
+                        "fastMove": { "type": "string" },
+                        "chargedMoves": {
+                          "minItems": 1,
+                          "maxItems": 2,
+                          "type": "array",
+                          "items": { "type": "string" }
+                        },
+                        "inventoryId": {
+                          "description": "Set when this is one of the owner's Pokémon (data/inventory/mine.json). Its current moves may differ from fastMove/chargedMoves; the difference is the TMs to use.",
+                          "type": "string"
+                        }
+                      },
+                      "required": ["speciesId", "variant", "level", "ivs", "fastMove", "chargedMoves"],
+                      "additionalProperties": false
+                    },
+                    "description": "2 for grunts, 3 for leaders and Giovanni."
+                  },
+                  "typicalSeconds": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Mean wall-clock time to win over every lineup and defender moveset."
+                  },
+                  "worstSeconds": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Slowest lineup, averaged over defender movesets."
+                  },
+                  "faintChance": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Share of simulated battles where at least one attacker faints."
+                  },
+                  "buddyChance": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Share where every attacker faints (grunts: the buddy has to fight; leaders/Giovanni: a loss)."
+                  },
+                  "matchups": {
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "speciesId": {
+                            "type": "string",
+                            "description": "Defender, matching the lineup snapshot option at the same position."
+                          },
+                          "attacker": {
+                            "anyOf": [
+                              { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                              { "type": "null" }
+                            ],
+                            "description": "Index into the team of the attacker that should face this defender; null if none has a good answer."
+                          },
+                          "attackType": {
+                            "description": "The move type that answers it, for highlighting in the weakness grid.",
+                            "type": ["string", "null"]
+                          },
+                          "via": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": ["fast", "charged"]
+                              },
+                              { "type": "null" }
+                            ],
+                            "description": "Whether that type comes from the fast move or a charged move."
+                          },
+                          "threat": {
+                            "type": "boolean",
+                            "description": "The defender can use a move that is super effective against that attacker."
+                          },
+                          "trap": {
+                            "type": "boolean",
+                            "description": "Shares the lineup's main type but isn't weak to the team's main attack types (e.g. Sableye)."
+                          }
+                        },
+                        "required": ["speciesId", "attacker", "attackType", "via", "threat", "trap"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "description": "Per lineup slot, per defender option, in the same order as the lineup snapshot."
+                  }
+                },
+                "required": ["attackers", "typicalSeconds", "worstSeconds", "faintChance", "buddyChance", "matchups"],
+                "additionalProperties": false
+              },
+              { "type": "null" }
+            ],
+            "description": "Best team from the owner's inventory; null if it can't field one."
+          },
+          "ideal": {
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "attackers": {
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "speciesId": { "type": "string", "description": "pvpoke speciesId of the non-shadow form." },
+                      "variant": {
+                        "type": "string",
+                        "enum": ["normal", "shadow", "purified"]
+                      },
+                      "level": { "type": "number", "minimum": 1, "maximum": 51, "multipleOf": 0.5 },
+                      "ivs": {
+                        "type": "object",
+                        "properties": {
+                          "atk": { "type": "integer", "minimum": 0, "maximum": 15 },
+                          "def": { "type": "integer", "minimum": 0, "maximum": 15 },
+                          "hp": { "type": "integer", "minimum": 0, "maximum": 15 }
+                        },
+                        "required": ["atk", "def", "hp"]
+                      },
+                      "fastMove": { "type": "string" },
+                      "chargedMoves": {
+                        "minItems": 1,
+                        "maxItems": 2,
+                        "type": "array",
+                        "items": { "type": "string" }
+                      },
+                      "inventoryId": {
+                        "description": "Set when this is one of the owner's Pokémon (data/inventory/mine.json). Its current moves may differ from fastMove/chargedMoves; the difference is the TMs to use.",
+                        "type": "string"
+                      }
+                    },
+                    "required": ["speciesId", "variant", "level", "ivs", "fastMove", "chargedMoves"],
+                    "additionalProperties": false
+                  },
+                  "description": "2 for grunts, 3 for leaders and Giovanni."
+                },
+                "typicalSeconds": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Mean wall-clock time to win over every lineup and defender moveset."
+                },
+                "worstSeconds": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Slowest lineup, averaged over defender movesets."
+                },
+                "faintChance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Share of simulated battles where at least one attacker faints."
+                },
+                "buddyChance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Share where every attacker faints (grunts: the buddy has to fight; leaders/Giovanni: a loss)."
+                },
+                "matchups": {
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "speciesId": {
+                          "type": "string",
+                          "description": "Defender, matching the lineup snapshot option at the same position."
+                        },
+                        "attacker": {
+                          "anyOf": [
+                            { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                            { "type": "null" }
+                          ],
+                          "description": "Index into the team of the attacker that should face this defender; null if none has a good answer."
+                        },
+                        "attackType": {
+                          "description": "The move type that answers it, for highlighting in the weakness grid.",
+                          "type": ["string", "null"]
+                        },
+                        "via": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": ["fast", "charged"]
+                            },
+                            { "type": "null" }
+                          ],
+                          "description": "Whether that type comes from the fast move or a charged move."
+                        },
+                        "threat": {
+                          "type": "boolean",
+                          "description": "The defender can use a move that is super effective against that attacker."
+                        },
+                        "trap": {
+                          "type": "boolean",
+                          "description": "Shares the lineup's main type but isn't weak to the team's main attack types (e.g. Sableye)."
+                        }
+                      },
+                      "required": ["speciesId", "attacker", "attackType", "via", "threat", "trap"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "description": "Per lineup slot, per defender option, in the same order as the lineup snapshot."
+                },
+                "tier": {
+                  "type": "string",
+                  "enum": ["S", "AA", "A"]
+                }
+              },
+              "required": ["attackers", "typicalSeconds", "worstSeconds", "faintChance", "buddyChance", "matchups", "tier"],
+              "additionalProperties": false
+            },
+            "description": "Best teams from every released species at the level profile, each tier a different set of Pokémon."
+          }
+        },
+        "required": ["rocketId", "yours", "ideal"],
+        "additionalProperties": false
+      }
+    },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "inventoryId": { "type": "string" },
+          "fastMove": { "type": "string" },
+          "chargedMoves": {
+            "minItems": 1,
+            "maxItems": 2,
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "rocketIds": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Rockets whose \"yours\" team uses this Pokémon with this moveset."
+          }
+        },
+        "required": ["inventoryId", "fastMove", "chargedMoves", "rocketIds"],
+        "additionalProperties": false
+      },
+      "description": "The one moveset each owned Pokémon uses this season, across all teams."
+    }
+  },
+  "required": ["version", "season", "levelProfile", "generatedAt", "inputs", "rockets", "inventory"],
+  "additionalProperties": false,
+  "title": "grunt-work engine results (version 1)"
+}

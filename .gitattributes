@@ -1,0 +1,2 @@
+# The sample's inventorySha256 is checked against these exact bytes.
+test/fixtures/sample-inventory.json text eol=lf
