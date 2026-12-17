@@ -2,16 +2,20 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, onTestFinished } from 'vitest';
+import { loadGamemaster } from '../src/data/gamemaster.ts';
 import { loadInventory } from '../src/data/inventory.ts';
 import { loadLineups } from '../src/data/lineups.ts';
 import { loadMechanics } from '../src/data/mechanics.ts';
 import { paths, repoRoot } from '../src/data/paths.ts';
 import { ResultsFileSchema, sha256File } from '../src/data/results.ts';
 import { weaknesses } from '../src/data/type-chart.ts';
+import { createContext } from '../src/engine/team.ts';
 import { expectedAssetFiles, listResultsFiles, missingAssetFiles, neededSpecies } from '../src/site/assets.ts';
+import { eliteBuildMoves } from '../src/site/elite-builds.ts';
+import { missingPokemon } from '../src/site/missing-pokemon.ts';
 import { buildSiteData, resolveResultsFile } from '../src/site/site-data.ts';
 import type { SiteAttacker, SiteMatchup, SiteRocket, SiteTeam } from '../src/site/types.ts';
-import { memberMoves, missingPokemon, orderedAttackers, ownedRows, searchText, teamOptions, weaknessGrid } from '../web/src/model.ts';
+import { memberMoves, orderedAttackers, ownedRows, searchText, teamOptions, weaknessGrid } from '../web/src/model.ts';
 
 const m = loadMechanics().damage;
 const loadSample = () => ResultsFileSchema.parse(JSON.parse(readFileSync(paths.sampleResults, 'utf8')));
@@ -196,6 +200,31 @@ describe('site data', () => {
       ['mewtwo', 'shadow', 2, 1],
       ['kartana', 'normal', 1, 1],
     ]);
+  });
+
+  it('marks Elite moves only when regular attacks cannot match the team result', () => {
+    const team = results.rockets.giovanni!.ideal[0]!;
+    const ivs = { atk: 15, def: 15, hp: 15 };
+    const attackers: SiteAttacker[] = [
+      { speciesId: 'annihilape', variant: 'normal', level: 50, ivs, fastMove: 'LOW_KICK', chargedMoves: ['RAGE_FIST', 'CLOSE_COMBAT'] },
+      { speciesId: 'gallade', variant: 'shadow', level: 50, ivs, fastMove: 'PSYCHO_CUT', chargedMoves: ['CLOSE_COMBAT', 'SYNCHRONOISE'] },
+      { speciesId: 'groudon', variant: 'shadow', level: 40, ivs, fastMove: 'DRAGON_TAIL', chargedMoves: ['EARTHQUAKE', 'PRECIPICE_BLADES'] },
+    ];
+    const profile = {
+      ...results,
+      sample: false,
+      rockets: {
+        giovanni: {
+          rocketId: 'giovanni',
+          yours: null,
+          ideal: [{ ...team, attackers }],
+        },
+      },
+    };
+    const ctx = createContext({ gamemaster: loadGamemaster(), profile: loadMechanics(), trainerLevel: 80 });
+    const marked = eliteBuildMoves(ctx, loadLineups(lineupSeason), { ...data, inventory: [] }, profile);
+    expect(marked).toMatchObject({ 'groudon:shadow': ['PRECIPICE_BLADES'] });
+    expect(marked['gallade:shadow']).toBeUndefined();
   });
 
   it('hides saved advice that would replace a protected move and keeps the ideal teams', () => {

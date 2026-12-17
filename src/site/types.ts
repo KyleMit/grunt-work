@@ -123,6 +123,8 @@ export interface SiteResults {
   /** Rockets dropped because they don't line up with the lineup snapshot. */
   issues: string[];
   rockets: Record<string, SiteRocketResult>;
+  /** Elite moves in ideal builds that score better than a regular-TM substitute on the same team. */
+  eliteBuildMoves?: Record<string, string[]>;
   inventory: Array<{ inventoryId: string; fastMove: string; chargedMoves: string[]; rocketIds: string[] }>;
   alternateBuilds?: Array<{
     inventoryId: string;

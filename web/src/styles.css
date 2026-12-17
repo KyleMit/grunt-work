@@ -944,6 +944,10 @@ h2 {
   color: var(--muted);
   white-space: nowrap;
 }
+.missing-pokemon__elite {
+  margin-inline-start: 4px;
+  color: var(--warn-text);
+}
 .alternate-builds {
   display: grid;
   gap: 8px;

@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
+import { missingPokemon } from '../../../src/site/missing-pokemon.ts';
 import type { SiteResults } from '../../../src/site/types.ts';
 import { MonIcon, monName } from '../components/art.tsx';
 import { MoveList } from '../components/RocketCard.tsx';
 import { SearchButton, SearchPanel } from '../components/chrome.tsx';
 import { data, rocketById } from '../data.ts';
-import { memberMoves, missingPokemon, ownedRows, type OwnedRow } from '../model.ts';
+import { memberMoves, ownedRows, type OwnedRow } from '../model.ts';
 import { useProfile } from '../profile.tsx';
 
 const FILTERS: Record<string, (r: OwnedRow) => boolean> = {
@@ -53,16 +54,28 @@ export function MyPokemon() {
           <details className="inventory-recommendations">
             <summary>Top {missing.length} missing from inventory</summary>
             <p>Each Rocket counts once across its ideal team tiers.</p>
+            {missing.some((row) => row.eliteMoves.length > 0) && <p>✦ An Elite move improved at least one ideal team.</p>}
             <ol className="missing-pokemon__list">
-              {missing.map(({ speciesId, variant, rockets }) => (
-                <li key={`${speciesId}:${variant}`}>
-                  <div className="missing-pokemon__row">
-                    <MonIcon speciesId={speciesId} variant={variant} size={32} decorative />
-                    <span>{monName(speciesId, variant)}</span>
-                    <span className="missing-pokemon__count">{rockets} {rockets === 1 ? 'Rocket' : 'Rockets'}</span>
-                  </div>
-                </li>
-              ))}
+              {missing.map(({ speciesId, variant, rockets, eliteMoves }) => {
+                const label = eliteMoves.map((move) => data.moves[move]?.name ?? move).join(', ');
+                return (
+                  <li key={`${speciesId}:${variant}`}>
+                    <div className="missing-pokemon__row">
+                      <MonIcon speciesId={speciesId} variant={variant} size={32} decorative />
+                      <span>
+                        {monName(speciesId, variant)}
+                        {label && (
+                          <span className="missing-pokemon__elite" title={`Elite TM · ${label}`}>
+                            <span aria-hidden="true">✦</span>
+                            <span className="visually-hidden"> Elite TM moves {label}</span>
+                          </span>
+                        )}
+                      </span>
+                      <span className="missing-pokemon__count">{rockets} {rockets === 1 ? 'Rocket' : 'Rockets'}</span>
+                    </div>
+                  </li>
+                );
+              })}
             </ol>
           </details>
         )}

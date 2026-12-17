@@ -13,7 +13,9 @@ import {
   type ResultsFile,
 } from '../data/results.ts';
 import { weaknesses } from '../data/type-chart.ts';
+import { createContext } from '../engine/team.ts';
 import { loadAssetsManifest, localAsset, neededSpecies, portraitFor } from './assets.ts';
+import { eliteBuildMoves } from './elite-builds.ts';
 import type { SiteData, SiteMove, SiteResults, SiteRocketResult, SiteSpecies } from './types.ts';
 
 /**
@@ -181,7 +183,7 @@ export function buildSiteData({
   }
 
   const assets = loadAssetsManifest();
-  return {
+  const site: SiteData = {
     builtAt: new Date().toISOString(),
     season: lineups.season,
     rockets: lineups.rockets.map((r) => ({
@@ -219,6 +221,13 @@ export function buildSiteData({
         : null,
     },
   };
+  for (const profile of profiles) {
+    if (profile.sample || profile.inputs.gamemasterRelevantHash !== current.relevantHash ||
+      profile.inputs.mechanicsProfile !== mechanicsProfile) continue;
+    const ctx = createContext({ gamemaster: gm, profile: mechanics, trainerLevel: profile.inputs.trainerLevel });
+    profile.eliteBuildMoves = eliteBuildMoves(ctx, lineups, site, profile);
+  }
+  return site;
 }
 
 /** Problems worth printing during a site build. */
