@@ -40,7 +40,9 @@ const ICON_DIR = 'Images/Pokemon - 256x256/Addressable Assets';
 const FORM_NAMES: Record<string, string> = { ALOLAN: 'ALOLA', PALDEAN: 'PALDEA' };
 
 /** speciesId → upstream icon file name, for ids the naming rules below get wrong. */
-const ICON_OVERRIDES: Record<string, string> = {};
+const ICON_OVERRIDES: Record<string, string> = {
+  darmanitan_galarian_standard: 'pm555.fGALARIAN_STANDARD.icon.png',
+};
 
 interface Crop {
   /** Source box in pixels; may extend past the image (padded with transparency). */

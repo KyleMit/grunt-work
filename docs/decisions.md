@@ -38,7 +38,7 @@ Rulings that shape the engine and data. Update this file when a new one is made.
 - **Budget defaults** when ranking Pokémon the owner doesn't have: legendary/mythical at L40, everything else at L50.
 - **One moveset per Pokémon per season.** A physical Pokémon can be on several teams only with the same moveset.
 - **No per-grunt priority setting.** Every grunt counts equally; contested Pokémon are settled by the highest-utility rule below, not by a user-set weight.
-- **Highest-utility assignment.** When two teams want the same Pokémon with different movesets, remove it from each team and measure the loss. It goes where losing it hurts most: 115s → 120s for one grunt vs 105s → 140s for another means the second grunt keeps it. If both losses are large, suggest building a second copy.
+- **Highest-utility assignment.** When two teams want the same Pokémon with different movesets, remove it from each team and measure the loss. It goes where losing it hurts most: 115s → 120s for one grunt vs 105s → 140s for another means the second grunt keeps it. When a moveset serves several rockets, their losses are **summed**: the Pokémon goes to the moveset whose rockets lose the most seconds in total, not the single rocket that loses most (every grunt counts equally). If both losses are large, suggest building a second copy.
 - **Frustration** is assumed already removed from any shadow the owner has built.
 - **Manual overrides** win when data is missing.
 
