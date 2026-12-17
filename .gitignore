@@ -3,3 +3,8 @@ coverage/
 .DS_Store
 *.log
 .claude/worktrees/
+/.claude/launch.json
+/.codex-attachments/
+
+# Local Netlify folder
+.netlify
