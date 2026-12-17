@@ -116,7 +116,7 @@ export class RocketSolver {
       picks = job.pool === 'ideal' ? tiers(all, 3) : all.slice(0, 1);
     }
     const teams = picks.map((p) => ({
-      result: teamResult(this.opt, rocket, spec, p.members, p.outcome),
+      result: teamResult(this.opt, rocket, spec, p.members, p.outcome, p.shieldBait),
       members: p.members.map((m) => ({
         buildKey: m.build.key,
         ...(m.build.inventoryId ? { inventoryId: m.build.inventoryId } : {}),

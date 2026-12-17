@@ -8,10 +8,12 @@ import {
   type RocketSpec,
   type TeamOutcome,
 } from '../engine/team.ts';
+import { battlePolicy, shieldBaitIndex } from '../engine/policy.ts';
+import type { PlayerPolicy } from '../engine/battle.ts';
 import { makeCandidate, type Build, type Candidate } from './candidates.ts';
 import { duelCost, teamScore, type RiskParams } from './objective.ts';
 import { lineups, segmentTable, teamProxy } from './proxy.ts';
-import { rocketDefenders, screenBuild, type RocketDefender } from './screen.ts';
+import { rocketDefenders, screenBuild, screenShieldLeads, type RocketDefender } from './screen.ts';
 
 /** How many builds and teams each stage keeps. Search-effort settings, not model weights. */
 export interface SearchLimits {
@@ -67,6 +69,7 @@ export interface Ranked {
   perDefender: number[];
   /** The 1v1 results behind it. */
   duels: DuelOutcome[];
+  openingScore?: number;
 }
 
 export interface TeamPick {
@@ -74,6 +77,7 @@ export interface TeamPick {
   members: Candidate[];
   outcome: TeamOutcome;
   score: number;
+  shieldBait?: number;
 }
 
 /** Holds the caches that make re-running a rocket's search (with moveset locks) cheap. */
@@ -82,7 +86,8 @@ export class Optimizer {
   readonly risk: RiskParams;
   readonly limits: SearchLimits;
   private readonly duels = new Map<string, DuelOutcome>();
-  private readonly teams = new Map<string, { outcome: TeamOutcome; lead: number }>();
+  private readonly teams = new Map<string, { outcome: TeamOutcome; lead: number; shieldBait?: number }>();
+  private readonly openingScores = new Map<string, number>();
   private readonly candidates = new Map<string, Candidate>();
   private readonly quickScores = new Map<string, number>();
   teamEvaluations = 0;
@@ -114,6 +119,25 @@ export class Optimizer {
     return r;
   }
 
+  private openingScore(rocket: RocketSpec, candidate: Candidate): number {
+    const key = `${rocket.id}#${candidate.key}`;
+    const cached = this.openingScores.get(key);
+    if (cached !== undefined) return cached;
+    const attacker = candidate.combatant;
+    const policy = battlePolicy(this.ctx.quickPolicy, false, { index: 0, bait: shieldBaitIndex(attacker.charged) });
+    const simulation = new TeamEvaluator(this.ctx, [attacker], policy);
+    const state = simulation.initialState(0, rocket.kind);
+    let score = 0;
+    for (const { def, weight } of rocket.slots[0]!) {
+      for (const { result, weight: movesetWeight } of simulation.outcomes(state, def, rocket.slots.length - 1, true)) {
+        const hp = result.state.hp[0]! / attacker.hp;
+        score += weight * movesetWeight * (result.seconds + 20 * result.state.npcShields + 25 * (1 - hp) + 30 * result.faints);
+      }
+    }
+    this.openingScores.set(key, score);
+    return score;
+  }
+
   /**
    * Stages 0 and 1: the screen's best movesets of each promising build, ranked by 1v1
    * simulations. A build can appear more than once (one entry per moveset).
@@ -134,6 +158,24 @@ export class Optimizer {
       for (const { build, moveset } of s.slice(0, limits.movesetsPerBuild)) {
         ranked.push(this.rankCandidate(this.candidate(build, moveset), defs));
       }
+    }
+    if (this.ctx.profile.npc.shields[rocket.kind] > 0) {
+      const existing = new Map(ranked.map((r) => [r.cand.key, r]));
+      const leads = screenShieldLeads(this.ctx, rocket, screened)
+        .slice(0, limits.screenKeep)
+        .map(({ build, moveset }) => this.candidate(build, moveset))
+        .map((cand) => ({ cand, openingScore: this.openingScore(rocket, cand) }))
+        .sort((a, b) => a.openingScore - b.openingScore);
+      const kept = new Map<string, number>();
+      for (const { cand, openingScore } of leads) {
+        const movesets = kept.get(cand.build.key) ?? 0;
+        if (movesets >= 2) continue;
+        kept.set(cand.build.key, movesets + 1);
+        const r = existing.get(cand.key) ?? this.rankCandidate(cand, defs);
+        r.openingScore = openingScore;
+        existing.set(cand.key, r);
+      }
+      return [...existing.values()].sort((a, b) => a.score - b.score);
     }
     return ranked.sort((a, b) => a.score - b.score);
   }
@@ -163,7 +205,14 @@ export class Optimizer {
         .slice(0, this.limits.poolPerDefender)
         .forEach((r) => pool.add(r));
     });
+    this.shieldLeads(ranked).forEach((r) => pool.add(r));
     return [...pool];
+  }
+
+  private shieldLeads(ranked: readonly Ranked[]): Ranked[] {
+    return ranked.filter((r) => r.openingScore !== undefined)
+      .sort((a, b) => a.openingScore! - b.openingScore!)
+      .slice(0, this.limits.seedTop.other);
   }
 
   /**
@@ -201,41 +250,57 @@ export class Optimizer {
     return { key: `${rocket.id}#${sorted.map((m) => m.key).join('&')}`, sorted };
   }
 
+  private bestBattle(rocket: RocketSpec, members: Candidate[], base: PlayerPolicy, quick: boolean) {
+    const party = members.map((m) => m.combatant);
+    const grunt = rocket.kind === 'grunt';
+    const evaluator = new TeamEvaluator(this.ctx, party, battlePolicy(base, grunt));
+    let best: { outcome: TeamOutcome; lead: number; score: number; shieldBait?: number } | undefined;
+    const consider = (ev: TeamEvaluator, lead: number, shieldBait?: number) => {
+      if (quick) this.quickEvaluations++;
+      else this.teamEvaluations++;
+      const outcome = evaluateTeam(ev, rocket, lead);
+      const score = teamScore(outcome, this.risk, rocket.kind);
+      if (!best || score < best.score) best = { outcome, lead, score, ...(shieldBait === undefined ? {} : { shieldBait }) };
+    };
+    const leads = party.map((_, i) => i);
+    for (const lead of leads) consider(evaluator, lead);
+
+    if (this.ctx.profile.npc.shields[rocket.kind] > 0) {
+      const shieldLeads = quick
+        ? leads.sort((a, b) => this.openingScore(rocket, members[a]!) - this.openingScore(rocket, members[b]!)).slice(0, 1)
+        : leads;
+      for (const lead of shieldLeads) {
+        const bait = shieldBaitIndex(party[lead]!.charged);
+        const policy = battlePolicy(base, false, { index: lead, bait });
+        consider(new TeamEvaluator(this.ctx, party, policy), lead, bait);
+      }
+    }
+    return best!;
+  }
+
   /** The team's outcome with its best lead under the risk policy (cached per rocket and team). */
   evaluate(rocket: RocketSpec, members: readonly Candidate[]): TeamPick {
     const { key, sorted } = this.teamKey(rocket, members);
     let hit = this.teams.get(key);
     if (!hit) {
-      const ev = new TeamEvaluator(
-        this.ctx,
-        sorted.map((m) => m.combatant),
-      );
-      for (let lead = 0; lead < sorted.length; lead++) {
-        this.teamEvaluations++;
-        const outcome = evaluateTeam(ev, rocket, lead);
-        if (!hit || teamScore(outcome, this.risk) < teamScore(hit.outcome, this.risk)) hit = { outcome, lead };
-      }
-      this.teams.set(key, hit!);
+      hit = this.bestBattle(rocket, sorted, this.ctx.policy, false);
+      this.teams.set(key, hit);
     }
-    const ordered = [sorted[hit!.lead]!, ...sorted.filter((_, i) => i !== hit!.lead)];
-    return { members: ordered, outcome: hit!.outcome, score: teamScore(hit!.outcome, this.risk) };
+    const ordered = [sorted[hit.lead]!, ...sorted.filter((_, i) => i !== hit.lead)];
+    return {
+      members: ordered,
+      outcome: hit.outcome,
+      score: teamScore(hit.outcome, this.risk, rocket.kind),
+      ...(hit.shieldBait === undefined ? {} : { shieldBait: hit.shieldBait }),
+    };
   }
 
-  /** Best-lead score under the quick policy (no playouts or manual swaps), for pre-screening. */
+  /** Best-lead score under the quick policy, for pre-screening without turn-by-turn playouts. */
   quick(rocket: RocketSpec, members: readonly Candidate[]): number {
     const { key, sorted } = this.teamKey(rocket, members);
     let score = this.quickScores.get(key);
     if (score === undefined) {
-      const ev = new TeamEvaluator(
-        this.ctx,
-        sorted.map((m) => m.combatant),
-        this.ctx.quickPolicy,
-      );
-      score = Number.POSITIVE_INFINITY;
-      for (let lead = 0; lead < sorted.length; lead++) {
-        this.quickEvaluations++;
-        score = Math.min(score, teamScore(evaluateTeam(ev, rocket, lead), this.risk));
-      }
+      score = this.bestBattle(rocket, sorted, this.ctx.quickPolicy, true).score;
       this.quickScores.set(key, score);
     }
     return score;
@@ -261,6 +326,21 @@ export class Optimizer {
     };
 
     for (const t of this.proxyTeams(rocket, pool).slice(0, limits.proxySeeds[kind])) consider(t.members.map((m) => m.cand));
+    const shieldLeads = this.shieldLeads(ranked);
+    if (shieldLeads.length) {
+      const defs = rocketDefenders(rocket);
+      const indices = new Map(defs.map(({ def }, i) => [def.key, i]));
+      const later = rocket.slots.slice(1).flat().map(({ def, weight }) => ({ index: indices.get(def.key)!, weight }));
+      const supports = [...new Map(pool.slice().reverse().map((r) => [r.cand.build.group, r])).values()];
+      const pairs = supports.flatMap((a, i) => supports.slice(i + 1).map((b) => ({
+        members: [a.cand, b.cand],
+        score: later.reduce((sum, { index, weight }) => sum + weight * Math.min(a.perDefender[index]!, b.perDefender[index]!), 0),
+      }))).sort((a, b) => a.score - b.score);
+      for (const { cand } of shieldLeads) {
+        const usable = pairs.filter(({ members }) => members.every((m) => m.build.group !== cand.build.group));
+        for (const { members } of usable.slice(0, limits.seedTop.other)) consider([cand, ...members]);
+      }
+    }
     const leaders: Candidate[] = [];
     const seenBuilds = new Set<string>();
     for (const r of ranked) {

@@ -3,6 +3,7 @@ import { loadGamemaster } from '../src/data/gamemaster.ts';
 import { loadLineups } from '../src/data/lineups.ts';
 import { loadMechanics } from '../src/data/mechanics.ts';
 import { Battle, FAST, NEVER_CHARGED, SWAP, type PlayerPolicy } from '../src/engine/battle.ts';
+import { battlePolicy, shieldBaitIndex } from '../src/engine/policy.ts';
 import {
   buildAttacker,
   buildDefender,
@@ -187,6 +188,40 @@ describe('carrying over between defenders', () => {
     expect(b.done).toBe(true);
     expect(b.playerFaints).toBe(0);
     expect(b.playerCharged).toBe(1);
+  });
+});
+
+describe('opening and finishing policies', () => {
+  it('uses a finishing charge in a close grunt race and accounts for its animation', () => {
+    const b = setup({ energy: [35], charged: null });
+    const fast = scripted(() => FAST);
+    const policy = battlePolicy(fast, true);
+    b.nHp = 2 * b.playerDamage(0);
+    expect(policy.decide(b)).toBe(FAST);
+    b.hp[0] = b.npcDamage(0);
+    b.step(policy);
+    expect(b.done).toBe(true);
+    expect(b.seconds).toBe(profile.wallClock.playerChargedMoveSeconds);
+  });
+
+  it('keeps the shield-breaking lead in against Pancham and uses its guaranteed Attack boost', () => {
+    const annihilape: AttackerSpec = {
+      speciesId: 'annihilape',
+      variant: 'normal',
+      level: 50,
+      ivs: { atk: 14, def: 14, hp: 12 },
+      fastMove: 'COUNTER',
+      chargedMoves: ['NIGHT_SLASH', 'RAGE_FIST'],
+    };
+    const b = setup({ team: [annihilape, machamp], kind: 'leader', defender: 'pancham', fast: 'LOW_KICK' });
+    const base = scripted((battle) => battle.npcShields > 0 ? SWAP + 1 : FAST, true);
+    const bait = shieldBaitIndex(b.team[0]!.charged);
+    b.run(battlePolicy(base, false, { index: 0, bait }));
+    expect(b.team[0]!.charged[bait]!.id).toBe('RAGE_FIST');
+    expect(b.npcShields).toBe(0);
+    expect(b.active).toBe(0);
+    expect(b.playerFaints).toBe(0);
+    expect(b.canSwap()).toBe(true);
   });
 });
 

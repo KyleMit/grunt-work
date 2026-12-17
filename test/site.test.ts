@@ -11,7 +11,7 @@ import { weaknesses } from '../src/data/type-chart.ts';
 import { expectedAssetFiles, listResultsFiles, missingAssetFiles, neededSpecies } from '../src/site/assets.ts';
 import { buildSiteData, resolveResultsFile } from '../src/site/site-data.ts';
 import type { SiteAttacker, SiteMatchup, SiteRocket, SiteTeam } from '../src/site/types.ts';
-import { memberMoves, ownedRows, searchText, teamOptions, weaknessGrid } from '../web/src/model.ts';
+import { memberMoves, orderedAttackers, ownedRows, searchText, teamOptions, weaknessGrid } from '../web/src/model.ts';
 
 const m = loadMechanics().damage;
 const loadSample = () => ResultsFileSchema.parse(JSON.parse(readFileSync(paths.sampleResults, 'utf8')));
@@ -110,6 +110,12 @@ describe('site data', () => {
     expect(teamOptions(undefined)).toEqual([]);
   });
 
+  it('uses first-attack order when available and keeps old team order otherwise', () => {
+    const team = results.rockets['normal-type-male-grunt']!.yours!;
+    expect(orderedAttackers(team)).toEqual(team.attackers);
+    expect(orderedAttackers({ ...team, attackOrder: [1, 0] })).toEqual([team.attackers[1], team.attackers[0]]);
+  });
+
   it("lines defenders up by the type that answers them, odd ones out to the right", () => {
     const normal = weaknessGrid(rocket('normal-type-male-grunt'), results.rockets['normal-type-male-grunt']!.yours, data);
     expect(normal.map((row) => row[2]?.speciesId)).toEqual(['hoothoot', 'starly', 'swellow']);
@@ -130,10 +136,10 @@ describe('site data', () => {
     expect(Math.max(...grid.map((row) => row.length))).toBe(3);
   });
 
-  it('puts unanswered defenders last and keeps lineup order without a team', () => {
+  it('puts risky solo matchups last and keeps lineup order without a team', () => {
     const cliff = weaknessGrid(rocket('cliff'), results.rockets.cliff!.yours, data);
     expect(cliff[2]!.map((c) => c?.speciesId)).toEqual(['tyranitar', 'camerupt', 'gallade']);
-    expect(cliff[2]![2]).toMatchObject({ noAnswer: true });
+    expect(cliff[2]![2]).toMatchObject({ risky: true });
     const fire = weaknessGrid(rocket('fire-type-female-grunt'), null, data);
     expect(fire[0]!.map((c) => c?.speciesId)).toEqual(['litwick', 'ponyta', 'torchic']);
     expect(fire[0]![0]!.lit).toEqual([]);

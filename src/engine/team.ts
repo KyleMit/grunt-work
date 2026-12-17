@@ -6,6 +6,7 @@ import {
   battleRules,
   NEVER_CHARGED,
   stateKey,
+  SWAP,
   type BattleRules,
   type PlayerPolicy,
   type TeamState,
@@ -212,6 +213,7 @@ export interface SegmentResult {
   maxNpcEnergy: number;
   playerCharged: number;
   npcCharged: number;
+  attackOrder?: number[];
 }
 
 export interface Outcome {
@@ -227,12 +229,19 @@ export class TeamEvaluator {
   readonly ctx: EngineContext;
   readonly team: readonly Combatant[];
   readonly policy: PlayerPolicy;
+  readonly trackAttackOrder: boolean;
 
   /** `policy` defaults to the context's risk policy. */
-  constructor(ctx: EngineContext, team: readonly Combatant[], policy: PlayerPolicy = ctx.policy) {
+  constructor(
+    ctx: EngineContext,
+    team: readonly Combatant[],
+    policy: PlayerPolicy = ctx.policy,
+    trackAttackOrder = false,
+  ) {
     this.ctx = ctx;
     this.team = team;
     this.policy = policy;
+    this.trackAttackOrder = trackAttackOrder;
   }
 
   initialState(lead: number, kind: RocketKind): TeamState {
@@ -267,8 +276,20 @@ export class TeamEvaluator {
       slotsAfter,
       npcPausedTurns: first ? 0 : ctx.rules.pauseAfterReplacement,
     });
-    if (b.hp[b.active]! <= 0) b.bringIn(this.policy.replacement(b), false);
-    b.run(this.policy);
+    const attackOrder: number[] | undefined = this.trackAttackOrder ? [] : undefined;
+    const policy: PlayerPolicy = attackOrder
+      ? {
+          decide: (battle) => {
+            const action = this.policy.decide(battle);
+            if (action < SWAP && !attackOrder.includes(battle.active)) attackOrder.push(battle.active);
+            return action;
+          },
+          replacement: (battle) => this.policy.replacement(battle),
+          shield: (battle, damage) => this.policy.shield(battle, damage),
+        }
+      : this.policy;
+    if (b.hp[b.active]! <= 0) b.bringIn(policy.replacement(b), false);
+    b.run(policy);
     r = {
       state: b.teamState(),
       seconds: b.seconds,
@@ -278,6 +299,7 @@ export class TeamEvaluator {
       maxNpcEnergy: b.maxNpcEnergyAtInput,
       playerCharged: b.playerCharged,
       npcCharged: b.npcChargedCount,
+      ...(attackOrder ? { attackOrder } : {}),
     };
     this.memo.set(key, r);
     return r;
@@ -313,6 +335,7 @@ export interface LineupResult {
   weight: number;
   meanSeconds: number;
   faintChance: number;
+  expectedFaints: number;
   buddyChance: number;
 }
 
@@ -320,45 +343,64 @@ export interface TeamOutcome {
   typicalSeconds: number;
   worstSeconds: number;
   faintChance: number;
+  expectedFaints: number;
   buddyChance: number;
   lineups: LineupResult[];
+  attackOrder?: number[];
 }
 
 interface Entry {
   state: TeamState;
-  fainted: boolean;
   /** Probability. */
   p: number;
   /** Probability-weighted seconds. */
   s: number;
+  /** First-use order so far, encoded as single-digit party indices. */
+  attackOrder?: string;
 }
 
 interface Terminal {
   p: number;
   s: number;
   faint: number;
+  faints: number;
   lost: number;
 }
+
+const countFainted = (state: TeamState) => state.hp.reduce((count, hp) => count + Number(hp <= 0), 0);
 
 /** Your team against every lineup and defender moveset of a rocket, fixed lead. */
 export function evaluateTeam(ev: TeamEvaluator, rocket: RocketSpec, lead: number): TeamOutcome {
   const { outcome } = ev.ctx;
   const lineups: LineupResult[] = [];
+  const orderWeights = ev.trackAttackOrder ? new Map<string, number>() : undefined;
+  const recordOrder = (order: string | undefined, weight: number) => {
+    if (!orderWeights || !order) return;
+    for (let length = 1; length <= order.length; length++) {
+      const prefix = order.slice(0, length);
+      orderWeights.set(prefix, (orderWeights.get(prefix) ?? 0) + weight);
+    }
+  };
   const walk = (slot: number, entries: Entry[], term: Terminal, weight: number, ids: string[]) => {
     if (slot === rocket.slots.length) {
       let p = term.p;
       let s = term.s;
       let faint = term.faint;
+      let faints = term.faints;
       for (const e of entries) {
         p += e.p;
         s += e.s;
-        if (e.fainted) faint += e.p;
+        const count = countFainted(e.state);
+        if (count) faint += e.p;
+        faints += e.p * count;
+        recordOrder(e.attackOrder, e.p * weight);
       }
       lineups.push({
         speciesIds: ids as [string, string, string],
         weight,
         meanSeconds: s / p,
         faintChance: faint / p,
+        expectedFaints: faints / p,
         buddyChance: term.lost / p,
       });
       return;
@@ -371,40 +413,68 @@ export function evaluateTeam(ev: TeamEvaluator, rocket: RocketSpec, lead: number
         for (const { weight: w, result: r } of ev.outcomes(e.state, opt.def, slotsAfter, slot === 0)) {
           const p = e.p * w;
           const s = e.s * w + p * r.seconds;
-          const fainted = e.fainted || r.faints > 0;
+          let attackOrder = e.attackOrder;
+          if (r.attackOrder) {
+            attackOrder ??= '';
+            for (const index of r.attackOrder) if (!attackOrder.includes(String(index))) attackOrder += index;
+          }
           if (r.lost) {
             const extra =
               rocket.kind === 'grunt' ? outcome.buddySecondsPerDefender * (r.npcHpLeft + slotsAfter) : outcome.lossSeconds;
             t.p += p;
             t.s += s + p * extra;
-            t.faint += p;
+            const count = countFainted(r.state);
+            if (count) t.faint += p;
+            t.faints += p * count;
             t.lost += p;
+            recordOrder(attackOrder, p * weight * opt.weight);
             continue;
           }
-          const key = `${stateKey(r.state)}${fainted ? 'F' : ''}`;
+          const key = `${stateKey(r.state)}${attackOrder === undefined ? '' : `:${attackOrder}`}`;
           const prev = next.get(key);
           if (prev) {
             prev.p += p;
             prev.s += s;
-          } else next.set(key, { state: r.state, fainted, p, s });
+          } else next.set(key, { state: r.state, p, s, ...(attackOrder === undefined ? {} : { attackOrder }) });
         }
       }
       walk(slot + 1, [...next.values()], t, weight * opt.weight, [...ids, opt.def.speciesId]);
     }
   };
-  walk(0, [{ state: ev.initialState(lead, rocket.kind), fainted: false, p: 1, s: 0 }], { p: 0, s: 0, faint: 0, lost: 0 }, 1, []);
+  walk(0, [{ state: ev.initialState(lead, rocket.kind), p: 1, s: 0 }], { p: 0, s: 0, faint: 0, faints: 0, lost: 0 }, 1, []);
 
   let typical = 0;
   let faint = 0;
+  let faints = 0;
   let buddy = 0;
   let worst = 0;
   for (const l of lineups) {
     typical += l.weight * l.meanSeconds;
     faint += l.weight * l.faintChance;
+    faints += l.weight * l.expectedFaints;
     buddy += l.weight * l.buddyChance;
     worst = Math.max(worst, l.meanSeconds);
   }
-  return { typicalSeconds: typical, worstSeconds: worst, faintChance: faint, buddyChance: buddy, lineups };
+  let attackOrder: number[] | undefined;
+  if (orderWeights) {
+    // Choose the most common next attacker given the prefix already chosen.
+    attackOrder = [];
+    const remaining = ev.team.map((_, index) => index);
+    while (remaining.length) {
+      const prefix = attackOrder.join('');
+      remaining.sort((a, b) => (orderWeights.get(prefix + b) ?? 0) - (orderWeights.get(prefix + a) ?? 0) || a - b);
+      attackOrder.push(remaining.shift()!);
+    }
+  }
+  return {
+    typicalSeconds: typical,
+    worstSeconds: worst,
+    faintChance: faint,
+    expectedFaints: faints,
+    buddyChance: buddy,
+    lineups,
+    ...(attackOrder ? { attackOrder } : {}),
+  };
 }
 
 export interface DuelOutcome {

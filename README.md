@@ -3,7 +3,8 @@
 Picks Pokémon GO Team GO Rocket counters: the fastest *safe* team for every grunt, leader and Giovanni, given the current shadow season's lineups and the Pokémon you actually have.
 
 - Grunts: 2 attackers plus your buddy in slot 3 (for the battle buddy heart).
-- Leaders and Giovanni: 3 attackers, with shield-bait moves first.
+- Leaders and Giovanni: 3 attackers, with shield-breaking openings considered.
+- Rankings favor speed in grunt fights (90% speed, 10% survivability) and keeping attackers alive against leaders and Giovanni (20% speed, 80% survivability).
 - One saved team per grunt that holds up across every possible lineup, including a swap plan for dual-type traps.
 
 See [docs/decisions.md](docs/decisions.md) for the rules the engine follows, and [docs/mechanics-prior-art.md](docs/mechanics-prior-art.md) for where every battle constant comes from (five open-source Rocket/PvP engines, compared with commit-pinned links).

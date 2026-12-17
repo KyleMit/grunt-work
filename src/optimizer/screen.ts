@@ -1,6 +1,7 @@
 import type { EngineContext, DefenderSpec, RocketSpec } from '../engine/team.ts';
 import { playerStats, typesOf, type Combatant } from '../engine/stats.ts';
 import type { BattleMove } from '../engine/moves.ts';
+import { shieldBaitIndex } from '../engine/policy.ts';
 import type { Build, Moveset } from './candidates.ts';
 
 /**
@@ -146,4 +147,28 @@ export function screenBuild(ctx: EngineContext, build: Build, defenders: readonl
     if (best) out.push(best);
   });
   return out.sort((x, y) => x.score - y.score);
+}
+
+/** A second route into the shortlist for leads that can soak hits while building two charges. */
+export function screenShieldLeads(ctx: EngineContext, rocket: RocketSpec, screened: Screened[][]): Screened[] {
+  const openers = rocket.slots[0]!.map(({ def, weight }) => ({ npc: npcCombatant(ctx, def), def, weight }));
+  return screened.flatMap((options) => {
+    const build = options[0]!.build;
+    const attacker = statsCombatant(ctx, build);
+    const charges = build.chargedMoves.map((m) => ctx.moves.get(m));
+    const bait = charges[shieldBaitIndex(charges)]!;
+    return options.map((option) => {
+      const fast = ctx.moves.get(option.moveset.fast);
+      const turns = Math.ceil((2 * bait.energy) / fast.gain) * fast.turns;
+      const exposed = Math.max(0, turns - ctx.rules.pauseAfterCharged);
+      const hpLoss = openers.reduce((sum, { npc, def, weight }) => {
+        const rate = def.fast.reduce((total, move) => total + ctx.dmg.damage(move, npc, attacker) / move.turns, 0);
+        return sum + weight * exposed * rate / (def.fast.length * attacker.hp);
+      }, 0);
+      const charged = option.moveset.charged.includes(bait.id)
+        ? option.moveset.charged
+        : [bait.id, ...option.moveset.charged].slice(0, build.chargedCount);
+      return { ...option, moveset: { fast: fast.id, charged }, score: turns * ctx.rules.turnSeconds + 25 * hpLoss };
+    });
+  }).sort((a, b) => a.score - b.score);
 }

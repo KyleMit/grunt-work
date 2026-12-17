@@ -13,7 +13,7 @@ import { idealBuilds, lockBuild, movesetKey, ownedBuilds, type Moveset } from '.
 import { DEFAULT_RISK, teamScore } from '../src/optimizer/objective.ts';
 import { WorkerPool, type Solver } from '../src/optimizer/pool.ts';
 import { lineups, segmentTable, teamProxy } from '../src/optimizer/proxy.ts';
-import { matchups } from '../src/optimizer/report.ts';
+import { matchups, teamResult } from '../src/optimizer/report.ts';
 import { rocketDefenders, screenBuild } from '../src/optimizer/screen.ts';
 import { DEFAULT_LIMITS, Optimizer, tiers } from '../src/optimizer/search.ts';
 import type { SolveJob, SolvedTeam } from '../src/optimizer/solve.ts';
@@ -177,13 +177,58 @@ function ghostMatchups(opt: Optimizer) {
 }
 
 describe('team search and reporting', () => {
+  it('prefers speed for grunts and fewer expected faints for shielded battles', () => {
+    const fast = { typicalSeconds: 30, worstSeconds: 30, expectedFaints: 1 };
+    const safe = { typicalSeconds: 50, worstSeconds: 50, expectedFaints: 0 };
+    expect(teamScore(fast, DEFAULT_RISK, 'grunt')).toBeLessThan(teamScore(safe, DEFAULT_RISK, 'grunt'));
+    expect(teamScore(fast, DEFAULT_RISK, 'leader')).toBeGreaterThan(teamScore(safe, DEFAULT_RISK, 'leader'));
+    expect(teamScore(safe, DEFAULT_RISK, 'boss')).toBeCloseTo(10);
+    expect(teamScore(fast, DEFAULT_RISK, 'leader')).toBeCloseTo(22);
+  });
+
+  it('reports the shield-breaking opener selected for Sierra', () => {
+    const opt = new Optimizer(ctx, DEFAULT_RISK);
+    const sierra = findRocket('sierra');
+    const spec = buildRocket(ctx, sierra);
+    const members = [
+      opt.candidate({ ...build('annihilape:normal'), ivs: { atk: 14, def: 14, hp: 12 } }, { fast: 'COUNTER', charged: ['RAGE_FIST', 'NIGHT_SLASH'] }),
+      opt.candidate(build('machamp:shadow'), counter),
+      opt.candidate(build('kartana:normal'), { fast: 'RAZOR_LEAF', charged: ['LEAF_BLADE', 'SACRED_SWORD'] }),
+    ];
+    const pick = opt.evaluate(spec, members);
+    const result = teamResult(opt, sierra, spec, pick.members, pick.outcome, pick.shieldBait);
+    expect(result.attackers[0]?.speciesId).toBe('annihilape');
+    expect(result.shieldBaitMove).toBe('RAGE_FIST');
+    expect(pick.outcome.expectedFaints).toBeLessThan(0.05);
+  });
+
+  it('shows Sierra’s first fighter and preserves Conkeldurr as the risky Houndoom fallback', () => {
+    const opt = new Optimizer(ctx, DEFAULT_RISK);
+    const sierra = findRocket('sierra');
+    const spec = buildRocket(ctx, sierra);
+    const members = [
+      opt.candidate(build('conkeldurr:shadow'), { fast: 'FORCE_PALM', charged: ['DYNAMIC_PUNCH', 'FOCUS_BLAST'] }),
+      opt.candidate(build('alakazam:shadow'), { fast: 'CONFUSION', charged: ['FIRE_PUNCH', 'FOCUS_BLAST'] }),
+      opt.candidate(build('kartana:normal'), { fast: 'RAZOR_LEAF', charged: ['LEAF_BLADE', 'SACRED_SWORD'] }),
+    ];
+    const battle = evaluateTeam(new TeamEvaluator(ctx, members.map((m) => m.combatant)), spec, 0);
+    const result = teamResult(opt, sierra, spec, members, battle);
+
+    expect(result.attackers[0]?.speciesId).toBe('conkeldurr');
+    expect(result.attackOrder).toEqual([1, 2, 0]);
+    expect(result.matchups[2]?.find((matchup) => matchup.speciesId === 'houndoom')).toMatchObject({
+      attacker: null,
+      soloRisk: { attacker: 0, faintChance: 0.6 },
+    });
+  });
+
   it('returns the best lead first and reuses the evaluated outcome for reordered members', () => {
     const opt = new Optimizer(ctx, DEFAULT_RISK);
     const charizard = opt.candidate(build('charizard:normal'), { fast: 'FIRE_SPIN', charged: ['BLAST_BURN'] });
     const kartana = opt.candidate(build('kartana:normal'), { fast: 'RAZOR_LEAF', charged: ['LEAF_BLADE'] });
     const evaluator = new TeamEvaluator(ctx, [charizard.combatant, kartana.combatant]);
-    const charizardScore = teamScore(evaluateTeam(evaluator, waterSpec, 0), DEFAULT_RISK);
-    const kartanaScore = teamScore(evaluateTeam(evaluator, waterSpec, 1), DEFAULT_RISK);
+    const charizardScore = teamScore(evaluateTeam(evaluator, waterSpec, 0), DEFAULT_RISK, waterSpec.kind);
+    const kartanaScore = teamScore(evaluateTeam(evaluator, waterSpec, 1), DEFAULT_RISK, waterSpec.kind);
     expect(kartanaScore).toBeLessThan(charizardScore);
 
     const first = opt.evaluate(waterSpec, [charizard, kartana]);

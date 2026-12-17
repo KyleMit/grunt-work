@@ -81,10 +81,13 @@ export interface SiteMatchup {
   via: 'fast' | 'charged' | null;
   threat: boolean;
   trap: boolean;
+  soloRisk?: { attacker: number; faintChance: number };
 }
 
 export interface SiteTeam {
   attackers: SiteAttacker[];
+  attackOrder?: number[];
+  shieldBaitMove?: string;
   typicalSeconds: number;
   worstSeconds: number;
   faintChance: number;

@@ -45,6 +45,10 @@ export function defaultOption(options: TeamOption[]): OptionKind | null {
   return options.find((o) => o.kind === 'yours')?.kind ?? options[0]?.kind ?? null;
 }
 
+export function orderedAttackers(team: SiteTeam): SiteAttacker[] {
+  return team.attackOrder?.map((index) => team.attackers[index]!) ?? team.attackers;
+}
+
 // ---------------------------------------------------------------------------
 // Weakness grid
 
@@ -61,7 +65,8 @@ export interface GridCell {
   /** Every other weakness. */
   dim: WeaknessIcon[];
   trap: boolean;
-  noAnswer: boolean;
+  risky: boolean;
+  soloRisk?: { attacker: SiteAttacker; faintChance: number };
   attackType: string | null;
 }
 
@@ -102,7 +107,7 @@ function* rowPlacements(cells: GridCell[], width: number): Generator<GridRow> {
 }
 
 function answerType(cell: GridCell | null | undefined): string | null {
-  return cell && !cell.trap && !cell.noAnswer ? cell.attackType : null;
+  return cell && !cell.trap && !cell.risky ? cell.attackType : null;
 }
 
 function alignmentScore(rows: GridRow[]): number {
@@ -184,7 +189,8 @@ export function weaknessGrid(
       const sp = data.species[o.speciesId];
       const m = team?.matchups[i]?.[j];
       const weak = (sp?.weaknesses ?? []).map((w) => ({ type: w.type, double: w.multiplier > 2 }));
-      const noAnswer = !!m && m.attacker === null;
+      const risky = !!m && m.attacker === null;
+      const fallback = m?.soloRisk && team?.attackers[m.soloRisk.attacker];
       const trap = !!m?.trap;
       const rank = m?.attackType ? typeRank.indexOf(m.attackType) : typeRank.length;
       return {
@@ -194,9 +200,10 @@ export function weaknessGrid(
         lit: weak.filter((w) => attackTypes.has(w.type)),
         dim: weak.filter((w) => !attackTypes.has(w.type)),
         trap,
-        noAnswer,
+        risky,
+        ...(fallback && m?.soloRisk ? { soloRisk: { attacker: fallback, faintChance: m.soloRisk.faintChance } } : {}),
         attackType: m?.attackType ?? null,
-        order: team ? [noAnswer ? 2 : trap ? 1 : 0, rank, m?.attacker ?? 99, j] : [j],
+        order: team ? [risky ? 2 : trap ? 1 : 0, rank, m?.attacker ?? 99, j] : [j],
       };
     });
     cells.sort((a, b) => {

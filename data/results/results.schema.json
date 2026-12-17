@@ -89,8 +89,16 @@
                       "required": ["speciesId", "variant", "level", "ivs", "fastMove", "chargedMoves"],
                       "additionalProperties": false
                     },
-                    "description": "2 for grunts, 3 for leaders and Giovanni."
+                    "description": "Party slots, with the simulated lead first."
                   },
+                  "attackOrder": {
+                    "description": "Party indices in typical order of first attack, when different from party slot order.",
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": { "type": "integer", "minimum": 0, "maximum": 2 }
+                  },
+                  "shieldBaitMove": { "description": "Charged move the lead uses while enemy shields remain.", "type": "string" },
                   "typicalSeconds": {
                     "type": "number",
                     "minimum": 0,
@@ -154,6 +162,16 @@
                           "trap": {
                             "type": "boolean",
                             "description": "Shares the lineup's main type but isn't weak to the team's main attack types (e.g. Sableye)."
+                          },
+                          "soloRisk": {
+                            "description": "Best fallback and its faint risk when every team member has a risky solo matchup.",
+                            "type": "object",
+                            "properties": {
+                              "attacker": { "type": "integer", "minimum": 0, "maximum": 2 },
+                              "faintChance": { "type": "number", "minimum": 0, "maximum": 1 }
+                            },
+                            "required": ["attacker", "faintChance"],
+                            "additionalProperties": false
                           }
                         },
                         "required": ["speciesId", "attacker", "attackType", "via", "threat", "trap"],
@@ -213,8 +231,16 @@
                     "required": ["speciesId", "variant", "level", "ivs", "fastMove", "chargedMoves"],
                     "additionalProperties": false
                   },
-                  "description": "2 for grunts, 3 for leaders and Giovanni."
+                  "description": "Party slots, with the simulated lead first."
                 },
+                "attackOrder": {
+                  "description": "Party indices in typical order of first attack, when different from party slot order.",
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "type": "array",
+                  "items": { "type": "integer", "minimum": 0, "maximum": 2 }
+                },
+                "shieldBaitMove": { "description": "Charged move the lead uses while enemy shields remain.", "type": "string" },
                 "typicalSeconds": {
                   "type": "number",
                   "minimum": 0,
@@ -278,6 +304,16 @@
                         "trap": {
                           "type": "boolean",
                           "description": "Shares the lineup's main type but isn't weak to the team's main attack types (e.g. Sableye)."
+                        },
+                        "soloRisk": {
+                          "description": "Best fallback and its faint risk when every team member has a risky solo matchup.",
+                          "type": "object",
+                          "properties": {
+                            "attacker": { "type": "integer", "minimum": 0, "maximum": 2 },
+                            "faintChance": { "type": "number", "minimum": 0, "maximum": 1 }
+                          },
+                          "required": ["attacker", "faintChance"],
+                          "additionalProperties": false
                         }
                       },
                       "required": ["speciesId", "attacker", "attackType", "via", "threat", "trap"],

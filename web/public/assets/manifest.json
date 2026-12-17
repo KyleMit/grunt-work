@@ -10,6 +10,10 @@
       "from": "Images/Pokemon - 256x256/Addressable Assets/pm359.icon.png",
       "sha": "e6aece0b8738af883d739fb26fc18ca8e4d443bc"
     },
+    "pokemon/aerodactyl.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm142.icon.png",
+      "sha": "b64805dff2a423a04918aa2ebd5b0b8f6229ab47"
+    },
     "pokemon/aggron.png": {
       "from": "Images/Pokemon - 256x256/Addressable Assets/pm306.icon.png",
       "sha": "2ae22601dc01e8ffbdeccafb330ced0117aa43ab"
@@ -534,6 +538,10 @@
       "from": "Images/Pokemon - 256x256/Addressable Assets/pm484.fORIGIN.icon.png",
       "sha": "50738ae74ae32802a349ed8d63a66ea513ae11be"
     },
+    "pokemon/palkia.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm484.icon.png",
+      "sha": "4ea5c7856757724071ea850a292bf8f578df9ec1"
+    },
     "pokemon/pancham.png": {
       "from": "Images/Pokemon - 256x256/Addressable Assets/pm674.icon.png",
       "sha": "0c6bb7ac705804a8b1eae5809e33ece0f8642af6"
@@ -577,6 +585,10 @@
     "pokemon/porygon.png": {
       "from": "Images/Pokemon - 256x256/Addressable Assets/pm137.icon.png",
       "sha": "3dca232c5efb41be7816c09b68c396e5c5531629"
+    },
+    "pokemon/primarina.png": {
+      "from": "Images/Pokemon - 256x256/Addressable Assets/pm730.icon.png",
+      "sha": "c958ff0a944bcd25f7c7892d89b7dba64cb2fe12"
     },
     "pokemon/probopass.png": {
       "from": "Images/Pokemon - 256x256/Addressable Assets/pm476.icon.png",

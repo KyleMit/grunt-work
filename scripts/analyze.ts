@@ -4,7 +4,7 @@
  *
  *   pnpm analyze                                # budget profile, trainer level 80, latest season
  *   pnpm analyze --profile max --trainer-level 50
- *   pnpm analyze --risk 0.5                     # half the default risk weights
+ *   pnpm analyze --risk 0.5                     # half the default survival and slow-lineup penalties
  *   pnpm analyze --rockets cliff,ghost-type-male-grunt --dry-run
  *   pnpm analyze --workers 0                    # single-threaded
  */

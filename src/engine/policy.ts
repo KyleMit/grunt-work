@@ -84,6 +84,43 @@ function turnsToKill(b: Battle, i: number): number {
   return Math.ceil(b.nHp / b.playerDamage(0, i)) * b.team[i]!.fast.turns;
 }
 
+/** Prefer cheap shield baits. Guaranteed buffs still apply through a shield. */
+export function shieldBaitIndex(moves: readonly BattleMove[]): number {
+  const cost = (move: BattleMove) => {
+    const [attack, defense] = move.selfBuffs ?? [0, 0];
+    const [enemyAttack, enemyDefense] = move.opponentBuffs ?? [0, 0];
+    return move.energy - 6 * (attack + defense - enemyAttack - enemyDefense);
+  };
+  return moves.reduce((best, move, i) => (cost(move) < cost(moves[best]!) ? i : best), 0);
+}
+
+/** Model using a finishing charge when the fast-move race has little room for a late input. */
+function gruntFinisher(b: Battle): number | undefined {
+  const active = b.team[b.active]!;
+  const hp = b.hp[b.active]!;
+  if (b.npcShields > 0 || hp > active.hp * 0.25) return;
+  const turnsToFaint = Math.ceil(hp / b.npcDamage(0)) * b.npc.fast.turns;
+  if (turnsToKill(b, b.active) + b.npc.fast.turns < turnsToFaint) return;
+  const finishers = affordable(b).filter((i) => b.playerDamage(i + 1) >= b.nHp);
+  if (finishers.length) return cheapest(b, finishers);
+}
+
+/** A policy override for the actual battle. The underlying policy's playouts stay lightweight. */
+export function battlePolicy(base: PlayerPolicy, grunt: boolean, shieldLead?: { index: number; bait: number }): PlayerPolicy {
+  if (!grunt && !shieldLead) return base;
+  return {
+    decide(b) {
+      if (shieldLead && b.active === shieldLead.index && b.npcShields > 0) {
+        const move = b.team[b.active]!.charged[shieldLead.bait]!;
+        return b.energy[b.active]! >= move.energy ? shieldLead.bait : FAST;
+      }
+      return (grunt ? gruntFinisher(b) : undefined) ?? base.decide(b);
+    },
+    replacement: (b) => base.replacement(b),
+    shield: (b, damage) => base.shield(b, damage),
+  };
+}
+
 /** Turns to knock the defender out over turns until attacker `i` falls to its fast moves alone. */
 function matchupRatio(b: Battle, i: number): number {
   const toDie = Math.ceil(b.hp[i]! / b.npcDamage(0, i)) * b.npc.fast.turns;

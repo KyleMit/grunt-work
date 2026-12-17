@@ -20,6 +20,7 @@ export type LevelProfile = (typeof LEVEL_PROFILES)[number];
 const probability = z.number().min(0).max(1);
 const seconds = z.number().min(0);
 const iv = z.int().min(0).max(15);
+const attackerIndex = z.int().min(0).max(2);
 
 export const AttackerSchema = z
   .object({
@@ -50,12 +51,24 @@ export const MatchupSchema = z
     via: z.enum(['fast', 'charged']).nullable().describe('Whether that type comes from the fast move or a charged move.'),
     threat: z.boolean().describe('The defender can use a move that is super effective against that attacker.'),
     trap: z.boolean().describe("Shares the lineup's main type but isn't weak to the team's main attack types (e.g. Sableye)."),
+    soloRisk: z
+      .object({ attacker: attackerIndex, faintChance: probability })
+      .strict()
+      .optional()
+      .describe('Best fallback and its faint risk when every team member has a risky solo matchup.'),
   })
   .strict();
 
 export const TeamResultSchema = z
   .object({
-    attackers: z.array(AttackerSchema).min(1).max(3).describe('2 for grunts, 3 for leaders and Giovanni.'),
+    attackers: z.array(AttackerSchema).min(1).max(3).describe('Party slots, with the simulated lead first.'),
+    attackOrder: z
+      .array(attackerIndex)
+      .min(1)
+      .max(3)
+      .optional()
+      .describe('Party indices in typical order of first attack, when different from party slot order.'),
+    shieldBaitMove: z.string().optional().describe('Charged move the lead uses while enemy shields remain.'),
     typicalSeconds: seconds.describe('Mean wall-clock time to win over every lineup and defender moveset.'),
     worstSeconds: seconds.describe('Slowest lineup, averaged over defender movesets.'),
     faintChance: probability.describe('Share of simulated battles where at least one attacker faints.'),
@@ -141,6 +154,17 @@ export function crossCheckResults(results: ResultsFile, lineups: LineupSnapshot)
     for (const [label, team] of teams) {
       const where = `${result.rocketId} ${label}`;
       if (team.attackers.length !== size) issues.push(`${where}: ${team.attackers.length} attackers, expected ${size}`);
+      if (team.shieldBaitMove && (rocket.kind === 'grunt' || !team.attackers[0]?.chargedMoves.includes(team.shieldBaitMove))) {
+        issues.push(`${where}: shield bait must be a charged move of the lead against a shielded Rocket`);
+      }
+      if (
+        team.attackOrder &&
+        (new Set(team.attackOrder).size !== team.attackers.length ||
+          team.attackOrder.length !== team.attackers.length ||
+          team.attackOrder.some((index) => index >= team.attackers.length))
+      ) {
+        issues.push(`${where}: attack order must list each attacker once`);
+      }
       team.matchups.forEach((slot, i) => {
         const expected = rocket.slots[i]!.options.map((o) => o.speciesId).join(',');
         const actual = slot.map((m) => m.speciesId).join(',');
@@ -148,6 +172,9 @@ export function crossCheckResults(results: ResultsFile, lineups: LineupSnapshot)
         for (const m of slot) {
           if (m.attacker !== null && m.attacker >= team.attackers.length) {
             issues.push(`${where} slot ${i + 1}: ${m.speciesId} points at attacker ${m.attacker}`);
+          }
+          if (m.soloRisk && m.soloRisk.attacker >= team.attackers.length) {
+            issues.push(`${where} slot ${i + 1}: ${m.speciesId} points at solo fallback ${m.soloRisk.attacker}`);
           }
         }
       });

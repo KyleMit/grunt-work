@@ -1,14 +1,16 @@
 import type { Rocket } from '../data/lineups.ts';
 import type { Attacker, Matchup, TeamResult } from '../data/results.ts';
 import type { BattleMove } from '../engine/moves.ts';
+import { battlePolicy } from '../engine/policy.ts';
+import type { Combatant } from '../engine/stats.ts';
+import { evaluateTeam, TeamEvaluator, type DefenderSpec, type EngineContext, type RocketSpec, type TeamOutcome } from '../engine/team.ts';
 import { effectivenessSteps } from '../engine/type-chart.ts';
-import type { DefenderSpec, RocketSpec, TeamOutcome } from '../engine/team.ts';
 import type { Candidate } from './candidates.ts';
 import { duelCost } from './objective.ts';
 import type { Optimizer } from './search.ts';
 
-/** A defender has no good answer on the team when even its best 1v1 faints more often than this. */
-const NO_ANSWER_FAINT_CHANCE = 0.5;
+/** Above this faint chance a Pokémon is a risky solo counter. */
+const SOLO_FAINT_THRESHOLD = 0.5;
 /** Untyped lineups have a main type when this share of their defender options carry it. */
 const MAIN_TYPE_SHARE = 0.6;
 
@@ -52,14 +54,22 @@ function superEffective(move: Pick<BattleMove, 'type'>, types: readonly string[]
 export function matchups(opt: Optimizer, rocket: Rocket, spec: RocketSpec, members: readonly Candidate[]): Matchup[][] {
   const answer = (def: DefenderSpec): Omit<Matchup, 'speciesId' | 'trap'> => {
     const duels = members.map((m) => opt.duel(m, def));
+    const risky = (index: number) => duels[index]!.faintChance > SOLO_FAINT_THRESHOLD;
     let best = 0;
     duels.forEach((d, i) => {
-      if (duelCost(d) < duelCost(duels[best]!)) best = i;
+      const safer = Number(risky(best)) - Number(risky(i));
+      if (safer > 0 || (safer === 0 && duelCost(d) < duelCost(duels[best]!))) best = i;
     });
     const enemyMoves = [...def.fast, ...def.charged];
-    if (duels[best]!.faintChance > NO_ANSWER_FAINT_CHANCE) {
+    if (risky(best)) {
       const threat = members.some((m) => enemyMoves.some((mv) => superEffective(mv, m.combatant.types)));
-      return { attacker: null, attackType: null, via: null, threat };
+      return {
+        attacker: null,
+        attackType: null,
+        via: null,
+        threat,
+        soloRisk: { attacker: best, faintChance: round(duels[best]!.faintChance, 3) },
+      };
     }
     const a = members[best]!.combatant;
     let attackType: string | null = null;
@@ -99,12 +109,9 @@ export function matchups(opt: Optimizer, rocket: Rocket, spec: RocketSpec, membe
   if (!teamTypes.length && used.size) teamTypes = [[...used].sort((a, b) => b[1] - a[1])[0]![0]];
 
   return slots.map((slot) =>
-    slot.map(({ def, attacker, attackType, via, threat }) => ({
+    slot.map(({ def, ...matchup }) => ({
       speciesId: def.speciesId,
-      attacker,
-      attackType,
-      via,
-      threat,
+      ...matchup,
       trap:
         main !== null &&
         def.types.includes(main) &&
@@ -114,15 +121,26 @@ export function matchups(opt: Optimizer, rocket: Rocket, spec: RocketSpec, membe
   );
 }
 
+function teamAttackOrder(ctx: EngineContext, spec: RocketSpec, party: readonly Combatant[], shieldBait?: number): number[] | undefined {
+  const shieldLead = shieldBait === undefined ? undefined : { index: 0, bait: shieldBait };
+  const evaluator = new TeamEvaluator(ctx, party, battlePolicy(ctx.policy, spec.kind === 'grunt', shieldLead), true);
+  const order = evaluateTeam(evaluator, spec, 0).attackOrder;
+  return order?.some((member, index) => member !== index) ? order : undefined;
+}
+
 export function teamResult(
   opt: Optimizer,
   rocket: Rocket,
   spec: RocketSpec,
   members: readonly Candidate[],
   outcome: TeamOutcome,
+  shieldBait?: number,
 ): TeamResult {
+  const attackOrder = teamAttackOrder(opt.ctx, spec, members.map((member) => member.combatant), shieldBait);
   return {
     attackers: members.map(attackerOf),
+    ...(attackOrder ? { attackOrder } : {}),
+    ...(shieldBait === undefined ? {} : { shieldBaitMove: members[0]!.combatant.charged[shieldBait]!.id }),
     typicalSeconds: round(outcome.typicalSeconds, 1),
     worstSeconds: round(outcome.worstSeconds, 1),
     faintChance: round(outcome.faintChance, 3),

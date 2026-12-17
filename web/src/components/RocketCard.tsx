@@ -6,6 +6,7 @@ import {
   defaultOption,
   formatSeconds,
   memberMoves,
+  orderedAttackers,
   teamOptions,
   timeRange,
   weaknessGrid,
@@ -116,6 +117,10 @@ export function RocketDetail({ rocket, wide }: { rocket: SiteRocket; wide: boole
   const [choice, setChoice] = useState<OptionKind | null>(null);
   const selected = options.find((o) => o.kind === choice) ?? options.find((o) => o.kind === defaultOption(options)) ?? null;
   const grid = useMemo(() => weaknessGrid(rocket, selected?.team ?? null, data), [rocket, selected]);
+  const fighters = selected ? orderedAttackers(selected.team) : [];
+  const lead = selected?.team.attackers[0];
+  const first = fighters[0];
+  const bait = selected?.team.shieldBaitMove;
 
   const team = selected ? (
     <div className="rdetail__team">
@@ -127,7 +132,17 @@ export function RocketDetail({ rocket, wide }: { rocket: SiteRocket; wide: boole
           <TierBadge option={selected} />
         </p>
       )}
-      <Members attackers={selected.team.attackers} yours={selected.kind === 'yours'} wide={wide} />
+      {lead && first && lead !== first && (
+        <p className="opening-switch">
+          Usually open by switching from {monName(lead.speciesId, lead.variant)} to {monName(first.speciesId, first.variant)}.
+        </p>
+      )}
+      {lead && bait && (
+        <p className="opening-switch">
+          Lead with {monName(lead.speciesId, lead.variant)} and use {data.moves[bait]?.name ?? bait} to draw shields.
+        </p>
+      )}
+      <Members attackers={fighters} yours={selected.kind === 'yours'} wide={wide} />
     </div>
   ) : (
     <p className="no-results" role="status">
@@ -165,7 +180,8 @@ function TeamPicker({
     <div className="picker" role="radiogroup" aria-label="Team">
       {options.map((o) => {
         const t = o.team;
-        const summary = `${o.label}: ${t.attackers.map((a) => monName(a.speciesId, a.variant)).join(', ')}. Typical ${formatSeconds(t.typicalSeconds)}, worst ${formatSeconds(t.worstSeconds)}, faint risk ${Math.round(t.faintChance * 100)}%.`;
+        const fighters = orderedAttackers(t);
+        const summary = `${o.label}: ${fighters.map((a) => monName(a.speciesId, a.variant)).join(', ')}. Typical ${formatSeconds(t.typicalSeconds)}, worst ${formatSeconds(t.worstSeconds)}, faint risk ${Math.round(t.faintChance * 100)}%.`;
         return (
           <button
             key={o.kind}
@@ -178,7 +194,7 @@ function TeamPicker({
             onClick={() => onPick(o.kind)}
           >
             <span className="pick__mons">
-              {t.attackers.map((a, i) => (
+              {fighters.map((a, i) => (
                 <MonIcon key={i} speciesId={a.speciesId} variant={a.variant} size={size} decorative />
               ))}
             </span>
@@ -195,7 +211,7 @@ function TeamPicker({
 
 function Members({ attackers, yours, wide }: { attackers: SiteAttacker[]; yours: boolean; wide: boolean }) {
   return (
-    <ul className="members">
+    <ol className="members" aria-label="Typical attack order">
       {attackers.map((a, i) => {
         const owned = yours && a.inventoryId ? ownedById.get(a.inventoryId) : undefined;
         const moves = memberMoves(a, owned, data);
@@ -213,7 +229,7 @@ function Members({ attackers, yours, wide }: { attackers: SiteAttacker[]; yours:
           </li>
         );
       })}
-    </ul>
+    </ol>
   );
 }
 
@@ -270,8 +286,9 @@ function WeaknessGrid({ rows, wide, plain }: { rows: (GridCell | null)[][]; wide
 function Cell({ cell, wide, plain }: { cell: GridCell; wide: boolean; plain: boolean }) {
   const lit = wide ? 24 : 20;
   const dim = plain ? (wide ? 20 : 17) : wide ? 17 : 15;
-  const flags = [cell.trap && 'odd one out', cell.noAnswer && 'no answer'].filter(Boolean).join(', ');
-  const state = cell.noAnswer ? 'none' : cell.trap ? 'trap' : undefined;
+  const flags = [cell.trap && 'odd one out', cell.risky && 'risky solo matchup'].filter(Boolean).join(', ');
+  const state = cell.risky ? 'risky' : cell.trap ? 'trap' : undefined;
+  const risk = cell.soloRisk;
   return (
     <div className="cell" data-state={state} aria-label={`Shadow ${cell.name}${flags ? `, ${flags}` : ''}`} role="group">
       <MonIcon speciesId={cell.speciesId} variant="shadow" size={wide ? 68 : 52} decorative />
@@ -291,6 +308,12 @@ function Cell({ cell, wide, plain }: { cell: GridCell; wide: boolean; plain: boo
         </span>
       )}
       {cell.lit.length === 0 && cell.dim.length === 0 && <span className="cell__none">No weaknesses</span>}
+      {risk ? (
+        <span className="cell__risk">
+          <span>{monName(risk.attacker.speciesId, risk.attacker.variant)}</span>
+          <span>{Math.round(risk.faintChance * 100)}% solo faint risk</span>
+        </span>
+      ) : cell.risky && <span className="cell__risk">Risky solo matchup</span>}
     </div>
   );
 }
@@ -311,8 +334,8 @@ export function Legend() {
         Other weakness
       </span>
       <span className="legend__item">
-        <span className="legend__box legend__box--none" aria-hidden="true" />
-        No answer
+        <span className="legend__box legend__box--risky" aria-hidden="true" />
+        Risky solo matchup
       </span>
     </div>
   );

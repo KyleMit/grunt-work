@@ -18,17 +18,18 @@ Rulings that shape the engine and data. Update this file when a new one is made.
 - **No megas, no weather.** Parties are saved and reused every time a grunt shows up. Megas would need re-evolving (and may be on cooldown), and weather changes, so teams must be "anytime" teams.
 - **Lineups are not visible before battle.** Each grunt gets one fixed team that is robust across every possible lineup. How likely each defender is per slot is unknown: default uniform, with optional per-option weights in the lineup data.
 - **Trainer level** defaults to 80 and is configurable (Rocket stats scale with it).
-- **Shields:** grunts never shield; leaders shield your first two charged moves, so bait with the cheapest move.
+- **Shields:** grunts never shield. Leaders and Giovanni shield your first two charged moves. The search also tries keeping a durable lead in to use a cheap or guaranteed stat-boosting Charged Attack until the shields are gone.
 
 ## Objective
 
-- **Wall-clock time to win, risk-adjusted.** A safer plan beats a slightly faster one, e.g. finishing a defender with a banked charged move rather than risking a faint, especially against the 3rd defender. Results report expected time, worst-case time, and risk (chance an attacker faints, chance the buddy has to come in). A risk-tolerance setting picks between them.
+- **Grunts weigh speed 90% and survivability 10%. Leaders and Giovanni weigh speed 20% and survivability 80%.** Speed uses wall-clock time including charge animations, slower lineups and the time cost of losing. Survivability uses the expected share of the attacking party that faints. The comparison scales one minute of battle time against a full party fainting. The `--risk` multiplier scales the survivability term and the extra weight on the slowest lineup.
+- **Close grunt finishes.** At or below 25% HP, the simulator uses a banked Charged Attack that will finish the defender if the fast-move race has a margin of at most one opposing hit. The simulation counts the animation time.
 - **Defender movesets** are random (one fast, one charged from the current pool), so results average over them and also show the worst case. Survivability counts: Darkrai beats Chandelure against the Ghost grunt because it resists the ghost moves coming back.
 - **Dual-type traps** (Sableye in the Ghost grunt's lineup) are handled by charged-move coverage and swap planning, not by type alone.
 
 ## Display
 
-- **Show matchups, not instructions.** Screens show each defender's weaknesses with the team's attack types highlighted, arranged so defenders line up by the type that answers them (e.g. the Normal grunt's flying defenders sit together under rock). When to swap and which move to fire is left to the player. The engine still simulates swap plans internally to rank teams.
+- **Show matchups and the simulated opening.** Screens highlight the team's attack types against each defender and group defenders with shared weaknesses. The team card calls out an immediate switch or the lead's shield-bait move when the simulation uses one.
 - **Grunt teams are shown as 2 attackers.** The buddy slot isn't displayed.
 - **Use real Pokémon GO art** (Pokémon icons, type icons, shadow treatment) so lineups read at a glance.
 
