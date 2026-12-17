@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { indexGamemaster, loadGamemaster, type GamemasterMeta } from '../data/gamemaster.ts';
-import { loadInventory } from '../data/inventory.ts';
+import { exclusiveMoves, gamemasterIdFor, loadInventory, retainsExclusiveMoves } from '../data/inventory.ts';
 import { listSeasons, loadLineups, type LineupSnapshot } from '../data/lineups.ts';
 import { listMechanicsProfiles, loadMechanics } from '../data/mechanics.ts';
 import { paths, repoRoot } from '../data/paths.ts';
@@ -88,6 +88,15 @@ export function buildSiteData({
   const meta = JSON.parse(readFileSync(paths.gamemasterMeta, 'utf8')) as GamemasterMeta;
   const lineups = loadLineups(lineupSeason);
   const inventory = loadInventory(inventoryFile);
+  const knownSpecies = new Set(idx.pokemon.keys());
+  const owned = new Map(inventory.pokemon.map((p) => {
+    const exclusive = exclusiveMoves(idx.pokemon.get(gamemasterIdFor(p, knownSpecies)));
+    return [p.id, { pokemon: p, exclusive }];
+  }));
+  function preservesOwnedMoves(suggestion: { inventoryId?: string; fastMove: string; chargedMoves: string[] }): boolean {
+    const entry = suggestion.inventoryId ? owned.get(suggestion.inventoryId) : undefined;
+    return !entry || retainsExclusiveMoves(entry.pokemon, suggestion, entry.exclusive);
+  }
   const mechanicsProfile = listMechanicsProfiles().at(-1)!;
   const mechanics = loadMechanics(mechanicsProfile);
   const inventorySha256 = sha256File(inventoryFile);
@@ -101,20 +110,32 @@ export function buildSiteData({
 
   const profiles: SiteResults[] = loaded.map(({ profile, file, results }) => {
     const { rockets, issues } = alignedRockets(results, lineups);
-    const inventory = results.inventory.flatMap((assignment) => {
+    const stale = staleReasons(results, current);
+    let blocked = false;
+    for (const entry of Object.values(rockets)) {
+      if (!entry.yours || entry.yours.attackers.every(preservesOwnedMoves)) continue;
+      rockets[entry.rocketId] = { ...entry, yours: null };
+      blocked = true;
+    }
+    const assignments = results.inventory.flatMap((assignment) => {
+      if (!preservesOwnedMoves(assignment)) {
+        blocked ||= assignment.rocketIds.length > 0;
+        return [];
+      }
       const rocketIds = assignment.rocketIds.filter((id) => rockets[id]?.yours);
       return rocketIds.length ? [{ ...assignment, rocketIds }] : [];
     });
+    if (blocked) stale.push('Saved teams that would replace protected moves need a fresh analysis');
     return {
       profile,
       file: repoRel(file),
       sample: results.sample === true,
       generatedAt: results.generatedAt,
       inputs: results.inputs,
-      stale: staleReasons(results, current),
+      stale,
       issues,
       rockets,
-      inventory,
+      inventory: assignments,
     };
   });
 
@@ -169,7 +190,10 @@ export function buildSiteData({
     })),
     species,
     moves,
-    inventory: inventory.pokemon.map((p) => ({ ...p, chargedMoves: [...p.chargedMoves] })),
+    inventory: [...owned.values()].map(({ pokemon, exclusive }) => {
+      const protectedMoves = [pokemon.fastMove, ...pokemon.chargedMoves].filter((move) => exclusive.has(move));
+      return { ...pokemon, chargedMoves: [...pokemon.chargedMoves], ...(protectedMoves.length ? { protectedMoves } : {}) };
+    }),
     profiles,
     versions: {
       gamemaster: {

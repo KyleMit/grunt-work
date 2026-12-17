@@ -1,5 +1,5 @@
 import type { GmPokemon } from '../data/gamemaster.ts';
-import type { Inventory } from '../data/inventory.ts';
+import { exclusiveMoves, type Inventory } from '../data/inventory.ts';
 import type { LevelProfile } from '../data/results.ts';
 import { EXCLUDED_MOVES } from '../engine/moves.ts';
 import type { Ivs } from '../engine/stats.ts';
@@ -19,6 +19,8 @@ export interface Build {
   inventoryId?: string;
   fastMoves: readonly string[];
   chargedMoves: readonly string[];
+  /** The owned exclusive charged moves that every candidate must include. */
+  requiredChargedMoves?: readonly string[];
   /** Charged moves it runs: 2, or 1 for an owned Pokémon without its second move unlocked. */
   chargedCount: 1 | 2;
 }
@@ -109,17 +111,16 @@ export function idealBuilds(ctx: EngineContext, levelProfile: LevelProfile): Bui
 /**
  * Each owned Pokémon at its real level and IVs, with every moveset a regular TM can give it: the
  * species' current pool (no elite or legacy moves) plus the moves it already knows. It keeps its
- * number of unlocked charged moves. `lockedMoveset` Pokémon keep their moves.
+ * number of unlocked charged moves and all learned exclusive moves. `lockedMoveset` keeps the entire moveset.
  */
 export function ownedBuilds(ctx: EngineContext, inventory: Inventory): Build[] {
   return inventory.pokemon.map((p) => {
     if (!ctx.pokemon.has(p.speciesId)) throw new Error(`Inventory ${p.id}: unknown species ${p.speciesId}`);
     const species = movePoolEntry(ctx, p.speciesId, p.variant === 'shadow');
-    const special = new Set([...(species.eliteMoves ?? []), ...(species.legacyMoves ?? [])]);
+    const special = exclusiveMoves(species);
+    const requiredChargedMoves = p.chargedMoves.filter((move) => special.has(move));
     const tm = (pool: string[], known: readonly string[]) =>
-      p.lockedMoveset
-        ? [...known]
-        : [...new Set([...known, ...pool.filter((m) => !special.has(m) && !EXCLUDED_MOVES.has(m))])];
+      [...new Set([...known, ...pool.filter((m) => !special.has(m) && !EXCLUDED_MOVES.has(m))])];
     return {
       key: p.id,
       group: p.id,
@@ -128,8 +129,11 @@ export function ownedBuilds(ctx: EngineContext, inventory: Inventory): Build[] {
       level: p.level,
       ivs: p.ivs,
       inventoryId: p.id,
-      fastMoves: tm(species.fastMoves, [p.fastMove]),
-      chargedMoves: tm(species.chargedMoves, p.chargedMoves),
+      fastMoves: p.lockedMoveset || special.has(p.fastMove) ? [p.fastMove] : tm(species.fastMoves, [p.fastMove]),
+      chargedMoves: p.lockedMoveset || requiredChargedMoves.length === p.chargedMoves.length
+        ? [...p.chargedMoves]
+        : tm(species.chargedMoves, p.chargedMoves),
+      ...(requiredChargedMoves.length ? { requiredChargedMoves } : {}),
       chargedCount: p.chargedMoves.length as 1 | 2,
     };
   });
@@ -137,5 +141,14 @@ export function ownedBuilds(ctx: EngineContext, inventory: Inventory): Build[] {
 
 /** The build restricted to one moveset (a Pokémon whose moveset is settled for the season). */
 export function lockBuild(build: Build, moveset: Moveset): Build {
+  if (
+    !build.fastMoves.includes(moveset.fast) ||
+    moveset.charged.length !== build.chargedCount ||
+    new Set(moveset.charged).size !== moveset.charged.length ||
+    moveset.charged.some((move) => !build.chargedMoves.includes(move)) ||
+    build.requiredChargedMoves?.some((move) => !moveset.charged.includes(move))
+  ) {
+    throw new Error(`Unavailable moveset for ${build.key}: ${movesetKey(moveset)}`);
+  }
   return { ...build, fastMoves: [moveset.fast], chargedMoves: [...moveset.charged] };
 }

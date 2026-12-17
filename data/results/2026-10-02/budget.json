@@ -3,7 +3,7 @@
   "version": 1,
   "season": "2026-10-02",
   "levelProfile": "budget",
-  "generatedAt": "2026-12-17T02:39:55.469Z",
+  "generatedAt": "2026-12-17T03:02:29.450Z",
   "inputs": {
     "gamemasterRelevantHash": "f6d9245cde576cc42858d7de2fa4a6cd2242a42479fde50110aa4db221e3e9e2",
     "lineupSeason": "2026-10-02",
@@ -35,18 +35,18 @@
             "inventoryId": "dialga-shadow-1"
           },
           {
-            "speciesId": "excadrill",
+            "speciesId": "gardevoir",
             "variant": "shadow",
             "level": 50,
-            "ivs": { "atk": 15, "def": 15, "hp": 5 },
-            "fastMove": "MUD_SLAP",
-            "chargedMoves": ["DRILL_RUN", "ROCK_SLIDE"],
-            "inventoryId": "excadrill-shadow-1"
+            "ivs": { "atk": 14, "def": 15, "hp": 13 },
+            "fastMove": "CHARM",
+            "chargedMoves": ["DAZZLING_GLEAM", "TRIPLE_AXEL"],
+            "inventoryId": "gardevoir-shadow-1"
           }
         ],
         "shieldBaitMove": "RAGE_FIST",
-        "typicalSeconds": 92.9,
-        "worstSeconds": 96.8,
+        "typicalSeconds": 91.6,
+        "worstSeconds": 95.4,
         "faintChance": 0,
         "buddyChance": 0,
         "matchups": [
@@ -71,10 +71,10 @@
             },
             {
               "speciesId": "rhyperior",
-              "attacker": 2,
-              "attackType": "ground",
+              "attacker": 0,
+              "attackType": "fighting",
               "via": "fast",
-              "threat": true,
+              "threat": false,
               "trap": false
             },
             {
@@ -90,9 +90,9 @@
             {
               "speciesId": "zekrom",
               "attacker": 2,
-              "attackType": "ground",
+              "attackType": "fairy",
               "via": "fast",
-              "threat": false,
+              "threat": true,
               "trap": false
             }
           ]
@@ -354,22 +354,13 @@
       "yours": {
         "attackers": [
           {
-            "speciesId": "gardevoir",
+            "speciesId": "hydreigon",
             "variant": "shadow",
             "level": 50,
-            "ivs": { "atk": 14, "def": 15, "hp": 13 },
-            "fastMove": "CONFUSION",
-            "chargedMoves": ["DAZZLING_GLEAM", "TRIPLE_AXEL"],
-            "inventoryId": "gardevoir-shadow-1"
-          },
-          {
-            "speciesId": "blaziken",
-            "variant": "shadow",
-            "level": 43.5,
-            "ivs": { "atk": 14, "def": 4, "hp": 8 },
-            "fastMove": "COUNTER",
-            "chargedMoves": ["AURA_SPHERE", "BLAZE_KICK"],
-            "inventoryId": "blaziken-shadow-1"
+            "ivs": { "atk": 13, "def": 13, "hp": 15 },
+            "fastMove": "DRAGON_BREATH",
+            "chargedMoves": ["BRUTAL_SWING", "DRAGON_PULSE"],
+            "inventoryId": "hydreigon-shadow-1"
           },
           {
             "speciesId": "kyogre",
@@ -379,19 +370,27 @@
             "fastMove": "WATERFALL",
             "chargedMoves": ["ORIGIN_PULSE", "AVALANCHE"],
             "inventoryId": "kyogre-shadow-1"
+          },
+          {
+            "speciesId": "vikavolt",
+            "variant": "shadow",
+            "level": 50,
+            "ivs": { "atk": 15, "def": 14, "hp": 14 },
+            "fastMove": "BUG_BITE",
+            "chargedMoves": ["X_SCISSOR", "FLY"],
+            "inventoryId": "vikavolt-shadow-1"
           }
         ],
-        "attackOrder": [0, 2, 1],
-        "shieldBaitMove": "TRIPLE_AXEL",
-        "typicalSeconds": 78.4,
-        "worstSeconds": 92.4,
-        "faintChance": 0.028,
+        "shieldBaitMove": "BRUTAL_SWING",
+        "typicalSeconds": 77.2,
+        "worstSeconds": 93.1,
+        "faintChance": 0.063,
         "buddyChance": 0,
         "matchups": [
           [
             {
               "speciesId": "cubone",
-              "attacker": 2,
+              "attacker": 1,
               "attackType": "water",
               "via": "fast",
               "threat": false,
@@ -401,7 +400,7 @@
           [
             {
               "speciesId": "snorlax",
-              "attacker": 2,
+              "attacker": 1,
               "attackType": null,
               "via": null,
               "threat": false,
@@ -409,15 +408,15 @@
             },
             {
               "speciesId": "golurk",
-              "attacker": 2,
-              "attackType": "water",
-              "via": "fast",
-              "threat": false,
+              "attacker": 0,
+              "attackType": "dark",
+              "via": "charged",
+              "threat": true,
               "trap": false
             },
             {
               "speciesId": "weezing_galarian",
-              "attacker": 2,
+              "attacker": 1,
               "attackType": null,
               "via": null,
               "threat": false,
@@ -427,7 +426,7 @@
           [
             {
               "speciesId": "tyranitar",
-              "attacker": 2,
+              "attacker": 1,
               "attackType": "water",
               "via": "fast",
               "threat": false,
@@ -435,7 +434,7 @@
             },
             {
               "speciesId": "camerupt",
-              "attacker": 2,
+              "attacker": 1,
               "attackType": "water",
               "via": "fast",
               "threat": true,
@@ -443,7 +442,7 @@
             },
             {
               "speciesId": "gallade",
-              "attacker": 2,
+              "attacker": 1,
               "attackType": null,
               "via": null,
               "threat": true,
@@ -1167,8 +1166,17 @@
             "level": 50,
             "ivs": { "atk": 15, "def": 15, "hp": 12 },
             "fastMove": "ICE_FANG",
-            "chargedMoves": ["ICE_BURN", "FUSION_FLARE"],
+            "chargedMoves": ["FUSION_FLARE", "ICE_BURN"],
             "inventoryId": "kyurem-white-1"
+          },
+          {
+            "speciesId": "blaziken",
+            "variant": "shadow",
+            "level": 43.5,
+            "ivs": { "atk": 14, "def": 4, "hp": 8 },
+            "fastMove": "COUNTER",
+            "chargedMoves": ["AURA_SPHERE", "OVERHEAT"],
+            "inventoryId": "blaziken-shadow-1"
           },
           {
             "speciesId": "kartana",
@@ -1178,38 +1186,29 @@
             "fastMove": "RAZOR_LEAF",
             "chargedMoves": ["LEAF_BLADE", "SACRED_SWORD"],
             "inventoryId": "kartana-1"
-          },
-          {
-            "speciesId": "reshiram",
-            "variant": "shadow",
-            "level": 45,
-            "ivs": { "atk": 15, "def": 9, "hp": 15 },
-            "fastMove": "FIRE_FANG",
-            "chargedMoves": ["OVERHEAT", "DRACO_METEOR"],
-            "inventoryId": "reshiram-shadow-1"
           }
         ],
         "attackOrder": [0, 2, 1],
         "shieldBaitMove": "FUSION_FLARE",
-        "typicalSeconds": 77.6,
-        "worstSeconds": 90.9,
-        "faintChance": 0.001,
+        "typicalSeconds": 80.7,
+        "worstSeconds": 90.8,
+        "faintChance": 0.008,
         "buddyChance": 0,
         "matchups": [
           [
             {
               "speciesId": "pancham",
-              "attacker": 2,
+              "attacker": 0,
               "attackType": null,
               "via": null,
-              "threat": false,
+              "threat": true,
               "trap": false
             }
           ],
           [
             {
               "speciesId": "blastoise",
-              "attacker": 1,
+              "attacker": 2,
               "attackType": "grass",
               "via": "fast",
               "threat": false,
@@ -1225,8 +1224,8 @@
             },
             {
               "speciesId": "ferrothorn",
-              "attacker": 2,
-              "attackType": "fire",
+              "attacker": 1,
+              "attackType": "fighting",
               "via": "fast",
               "threat": false,
               "trap": false
@@ -1235,7 +1234,7 @@
           [
             {
               "speciesId": "milotic",
-              "attacker": 1,
+              "attacker": 2,
               "attackType": "grass",
               "via": "fast",
               "threat": false,
@@ -1243,16 +1242,16 @@
             },
             {
               "speciesId": "houndoom",
-              "attacker": 2,
-              "attackType": null,
-              "via": null,
+              "attacker": 1,
+              "attackType": "fighting",
+              "via": "fast",
               "threat": false,
               "trap": false
             },
             {
               "speciesId": "steelix",
-              "attacker": 2,
-              "attackType": "fire",
+              "attacker": 1,
+              "attackType": "fighting",
               "via": "fast",
               "threat": true,
               "trap": false
@@ -1272,26 +1271,26 @@
               "chargedMoves": ["DAZZLING_GLEAM", "TRIPLE_AXEL"]
             },
             {
+              "speciesId": "chandelure",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "INCINERATE",
+              "chargedMoves": ["ENERGY_BALL", "OVERHEAT"]
+            },
+            {
               "speciesId": "conkeldurr",
               "variant": "shadow",
               "level": 50,
               "ivs": { "atk": 15, "def": 15, "hp": 15 },
               "fastMove": "FORCE_PALM",
               "chargedMoves": ["DYNAMIC_PUNCH", "FOCUS_BLAST"]
-            },
-            {
-              "speciesId": "gallade",
-              "variant": "shadow",
-              "level": 50,
-              "ivs": { "atk": 15, "def": 15, "hp": 15 },
-              "fastMove": "LOW_KICK",
-              "chargedMoves": ["CLOSE_COMBAT", "LEAF_BLADE"]
             }
           ],
           "shieldBaitMove": "TRIPLE_AXEL",
-          "typicalSeconds": 77.8,
-          "worstSeconds": 87.9,
-          "faintChance": 0.028,
+          "typicalSeconds": 75.1,
+          "worstSeconds": 83.1,
+          "faintChance": 0.002,
           "buddyChance": 0,
           "matchups": [
             [
@@ -1308,8 +1307,8 @@
               {
                 "speciesId": "blastoise",
                 "attacker": 2,
-                "attackType": "grass",
-                "via": "charged",
+                "attackType": null,
+                "via": null,
                 "threat": false,
                 "trap": false
               },
@@ -1323,8 +1322,8 @@
               },
               {
                 "speciesId": "ferrothorn",
-                "attacker": 2,
-                "attackType": "fighting",
+                "attacker": 1,
+                "attackType": "fire",
                 "via": "fast",
                 "threat": false,
                 "trap": false
@@ -1333,7 +1332,7 @@
             [
               {
                 "speciesId": "milotic",
-                "attacker": 1,
+                "attacker": 2,
                 "attackType": null,
                 "via": null,
                 "threat": false,
@@ -1341,16 +1340,17 @@
               },
               {
                 "speciesId": "houndoom",
-                "attacker": 2,
-                "attackType": "fighting",
-                "via": "fast",
-                "threat": false,
-                "trap": false
+                "attacker": null,
+                "attackType": null,
+                "via": null,
+                "threat": true,
+                "trap": false,
+                "soloRisk": { "attacker": 2, "faintChance": 0.6 }
               },
               {
                 "speciesId": "steelix",
                 "attacker": 1,
-                "attackType": "fighting",
+                "attackType": "fire",
                 "via": "fast",
                 "threat": true,
                 "trap": false
@@ -1370,27 +1370,26 @@
               "chargedMoves": ["DAZZLING_GLEAM", "TRIPLE_AXEL"]
             },
             {
-              "speciesId": "annihilape",
-              "variant": "normal",
-              "level": 50,
-              "ivs": { "atk": 15, "def": 15, "hp": 15 },
-              "fastMove": "COUNTER",
-              "chargedMoves": ["RAGE_FIST", "CLOSE_COMBAT"]
-            },
-            {
               "speciesId": "conkeldurr",
               "variant": "shadow",
               "level": 50,
               "ivs": { "atk": 15, "def": 15, "hp": 15 },
               "fastMove": "FORCE_PALM",
               "chargedMoves": ["DYNAMIC_PUNCH", "FOCUS_BLAST"]
+            },
+            {
+              "speciesId": "reshiram",
+              "variant": "shadow",
+              "level": 40,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "FIRE_FANG",
+              "chargedMoves": ["OVERHEAT", "DRACO_METEOR"]
             }
           ],
-          "attackOrder": [0, 2, 1],
           "shieldBaitMove": "TRIPLE_AXEL",
-          "typicalSeconds": 77.6,
-          "worstSeconds": 89.6,
-          "faintChance": 0.028,
+          "typicalSeconds": 74.6,
+          "worstSeconds": 83.1,
+          "faintChance": 0.019,
           "buddyChance": 0,
           "matchups": [
             [
@@ -1406,7 +1405,7 @@
             [
               {
                 "speciesId": "blastoise",
-                "attacker": 2,
+                "attacker": 1,
                 "attackType": null,
                 "via": null,
                 "threat": false,
@@ -1423,7 +1422,7 @@
               {
                 "speciesId": "ferrothorn",
                 "attacker": 2,
-                "attackType": "fighting",
+                "attackType": "fire",
                 "via": "fast",
                 "threat": false,
                 "trap": false
@@ -1432,7 +1431,7 @@
             [
               {
                 "speciesId": "milotic",
-                "attacker": 2,
+                "attacker": 1,
                 "attackType": null,
                 "via": null,
                 "threat": false,
@@ -1440,15 +1439,15 @@
               },
               {
                 "speciesId": "houndoom",
-                "attacker": 1,
-                "attackType": "fighting",
-                "via": "fast",
+                "attacker": 2,
+                "attackType": null,
+                "via": null,
                 "threat": false,
                 "trap": false
               },
               {
                 "speciesId": "steelix",
-                "attacker": 2,
+                "attacker": 1,
                 "attackType": "fighting",
                 "via": "fast",
                 "threat": true,
@@ -1461,42 +1460,42 @@
         {
           "attackers": [
             {
-              "speciesId": "annihilape",
+              "speciesId": "gardevoir",
               "variant": "shadow",
               "level": 50,
               "ivs": { "atk": 15, "def": 15, "hp": 15 },
-              "fastMove": "LOW_KICK",
-              "chargedMoves": ["CLOSE_COMBAT", "RAGE_FIST"]
+              "fastMove": "CONFUSION",
+              "chargedMoves": ["DAZZLING_GLEAM", "TRIPLE_AXEL"]
             },
             {
-              "speciesId": "gallade",
+              "speciesId": "chandelure",
               "variant": "shadow",
               "level": 50,
               "ivs": { "atk": 15, "def": 15, "hp": 15 },
-              "fastMove": "LOW_KICK",
-              "chargedMoves": ["CLOSE_COMBAT", "LEAF_BLADE"]
+              "fastMove": "INCINERATE",
+              "chargedMoves": ["ENERGY_BALL", "OVERHEAT"]
             },
             {
-              "speciesId": "machamp",
-              "variant": "normal",
+              "speciesId": "dragonite",
+              "variant": "shadow",
               "level": 50,
               "ivs": { "atk": 15, "def": 15, "hp": 15 },
-              "fastMove": "KARATE_CHOP",
-              "chargedMoves": ["CLOSE_COMBAT", "CROSS_CHOP"]
+              "fastMove": "DRAGON_BREATH",
+              "chargedMoves": ["THUNDER_PUNCH", "SUPER_POWER"]
             }
           ],
-          "shieldBaitMove": "RAGE_FIST",
-          "typicalSeconds": 81,
-          "worstSeconds": 89.9,
-          "faintChance": 0,
+          "shieldBaitMove": "TRIPLE_AXEL",
+          "typicalSeconds": 76.6,
+          "worstSeconds": 85.4,
+          "faintChance": 0.002,
           "buddyChance": 0,
           "matchups": [
             [
               {
                 "speciesId": "pancham",
                 "attacker": 0,
-                "attackType": null,
-                "via": null,
+                "attackType": "psychic",
+                "via": "fast",
                 "threat": false,
                 "trap": false
               }
@@ -1504,24 +1503,24 @@
             [
               {
                 "speciesId": "blastoise",
-                "attacker": 1,
-                "attackType": "grass",
+                "attacker": 2,
+                "attackType": "electric",
                 "via": "charged",
-                "threat": false,
+                "threat": true,
                 "trap": false
               },
               {
                 "speciesId": "flygon",
-                "attacker": 1,
-                "attackType": null,
-                "via": null,
+                "attacker": 0,
+                "attackType": "ice",
+                "via": "charged",
                 "threat": false,
                 "trap": false
               },
               {
                 "speciesId": "ferrothorn",
                 "attacker": 1,
-                "attackType": "fighting",
+                "attackType": "fire",
                 "via": "fast",
                 "threat": false,
                 "trap": false
@@ -1530,26 +1529,26 @@
             [
               {
                 "speciesId": "milotic",
-                "attacker": 1,
-                "attackType": "grass",
+                "attacker": 2,
+                "attackType": "electric",
                 "via": "charged",
-                "threat": false,
+                "threat": true,
                 "trap": false
               },
               {
                 "speciesId": "houndoom",
                 "attacker": 2,
                 "attackType": "fighting",
-                "via": "fast",
+                "via": "charged",
                 "threat": false,
                 "trap": false
               },
               {
                 "speciesId": "steelix",
                 "attacker": 1,
-                "attackType": "fighting",
+                "attackType": "fire",
                 "via": "fast",
-                "threat": false,
+                "threat": true,
                 "trap": false
               }
             ]
@@ -3162,7 +3161,7 @@
             "level": 45,
             "ivs": { "atk": 15, "def": 9, "hp": 15 },
             "fastMove": "FIRE_FANG",
-            "chargedMoves": ["OVERHEAT", "DRACO_METEOR"],
+            "chargedMoves": ["FUSION_FLARE", "OVERHEAT"],
             "inventoryId": "reshiram-shadow-1"
           }
         ],
@@ -3574,6 +3573,15 @@
       "yours": {
         "attackers": [
           {
+            "speciesId": "vikavolt",
+            "variant": "shadow",
+            "level": 50,
+            "ivs": { "atk": 15, "def": 14, "hp": 14 },
+            "fastMove": "BUG_BITE",
+            "chargedMoves": ["X_SCISSOR", "FLY"],
+            "inventoryId": "vikavolt-shadow-1"
+          },
+          {
             "speciesId": "kyurem_white",
             "variant": "normal",
             "level": 50,
@@ -3581,26 +3589,18 @@
             "fastMove": "ICE_FANG",
             "chargedMoves": ["ICE_BURN", "FUSION_FLARE"],
             "inventoryId": "kyurem-white-1"
-          },
-          {
-            "speciesId": "reshiram",
-            "variant": "shadow",
-            "level": 45,
-            "ivs": { "atk": 15, "def": 9, "hp": 15 },
-            "fastMove": "FIRE_FANG",
-            "chargedMoves": ["OVERHEAT", "DRACO_METEOR"],
-            "inventoryId": "reshiram-shadow-1"
           }
         ],
-        "typicalSeconds": 31.7,
-        "worstSeconds": 45.6,
-        "faintChance": 0.006,
+        "attackOrder": [1, 0],
+        "typicalSeconds": 32.8,
+        "worstSeconds": 45.1,
+        "faintChance": 0,
         "buddyChance": 0,
         "matchups": [
           [
             {
               "speciesId": "phantump",
-              "attacker": 0,
+              "attacker": 1,
               "attackType": "ice",
               "via": "fast",
               "threat": false,
@@ -3609,7 +3609,7 @@
             {
               "speciesId": "fomantis",
               "attacker": 1,
-              "attackType": "fire",
+              "attackType": "ice",
               "via": "fast",
               "threat": false,
               "trap": false
@@ -3617,7 +3617,7 @@
             {
               "speciesId": "tangela",
               "attacker": 1,
-              "attackType": "fire",
+              "attackType": "ice",
               "via": "fast",
               "threat": false,
               "trap": false
@@ -3626,7 +3626,7 @@
           [
             {
               "speciesId": "lileep",
-              "attacker": 0,
+              "attacker": 1,
               "attackType": "ice",
               "via": "fast",
               "threat": true,
@@ -3635,14 +3635,14 @@
             {
               "speciesId": "sceptile",
               "attacker": 1,
-              "attackType": "fire",
+              "attackType": "ice",
               "via": "fast",
               "threat": true,
               "trap": false
             },
             {
               "speciesId": "morelull",
-              "attacker": 0,
+              "attacker": 1,
               "attackType": "ice",
               "via": "fast",
               "threat": true,
@@ -3652,7 +3652,7 @@
           [
             {
               "speciesId": "chesnaught",
-              "attacker": 0,
+              "attacker": 1,
               "attackType": "ice",
               "via": "fast",
               "threat": true,
@@ -3660,7 +3660,7 @@
             },
             {
               "speciesId": "trevenant",
-              "attacker": 0,
+              "attacker": 1,
               "attackType": "ice",
               "via": "fast",
               "threat": false,
@@ -3669,7 +3669,7 @@
             {
               "speciesId": "cradily",
               "attacker": 0,
-              "attackType": "ice",
+              "attackType": "bug",
               "via": "fast",
               "threat": true,
               "trap": false
@@ -4858,7 +4858,7 @@
             "level": 47.5,
             "ivs": { "atk": 5, "def": 14, "hp": 5 },
             "fastMove": "CONFUSION",
-            "chargedMoves": ["FUTURE_SIGHT", "FIRE_PUNCH"],
+            "chargedMoves": ["FUTURE_SIGHT", "FOCUS_BLAST"],
             "inventoryId": "alakazam-shadow-1"
           },
           {
@@ -4871,10 +4871,9 @@
             "inventoryId": "mewtwo-1"
           }
         ],
-        "attackOrder": [1, 0],
-        "typicalSeconds": 33.7,
+        "typicalSeconds": 34.4,
         "worstSeconds": 43.4,
-        "faintChance": 0.003,
+        "faintChance": 0.004,
         "buddyChance": 0,
         "matchups": [
           [
@@ -6569,21 +6568,21 @@
             "level": 45,
             "ivs": { "atk": 15, "def": 9, "hp": 15 },
             "fastMove": "FIRE_FANG",
-            "chargedMoves": ["OVERHEAT", "DRACO_METEOR"],
+            "chargedMoves": ["FUSION_FLARE", "OVERHEAT"],
             "inventoryId": "reshiram-shadow-1"
           },
           {
-            "speciesId": "darmanitan_standard",
-            "variant": "shadow",
-            "level": 41.5,
-            "ivs": { "atk": 13, "def": 6, "hp": 13 },
+            "speciesId": "reshiram",
+            "variant": "normal",
+            "level": 35,
+            "ivs": { "atk": 14, "def": 12, "hp": 14 },
             "fastMove": "FIRE_FANG",
-            "chargedMoves": ["OVERHEAT", "ROCK_SLIDE"],
-            "inventoryId": "darmanitan-standard-shadow-1"
+            "chargedMoves": ["FUSION_FLARE"],
+            "inventoryId": "reshiram-1"
           }
         ],
-        "typicalSeconds": 26.7,
-        "worstSeconds": 36.9,
+        "typicalSeconds": 26.2,
+        "worstSeconds": 34.2,
         "faintChance": 0,
         "buddyChance": 0,
         "matchups": [
@@ -6776,111 +6775,6 @@
         {
           "attackers": [
             {
-              "speciesId": "reshiram",
-              "variant": "shadow",
-              "level": 40,
-              "ivs": { "atk": 15, "def": 15, "hp": 15 },
-              "fastMove": "FIRE_FANG",
-              "chargedMoves": ["OVERHEAT", "DRACO_METEOR"]
-            },
-            {
-              "speciesId": "chandelure",
-              "variant": "shadow",
-              "level": 50,
-              "ivs": { "atk": 15, "def": 15, "hp": 15 },
-              "fastMove": "INCINERATE",
-              "chargedMoves": ["FLAME_CHARGE", "OVERHEAT"]
-            }
-          ],
-          "typicalSeconds": 28,
-          "worstSeconds": 36,
-          "faintChance": 0,
-          "buddyChance": 0,
-          "matchups": [
-            [
-              {
-                "speciesId": "venonat",
-                "attacker": 0,
-                "attackType": "fire",
-                "via": "fast",
-                "threat": false,
-                "trap": false
-              },
-              {
-                "speciesId": "weedle",
-                "attacker": 0,
-                "attackType": "fire",
-                "via": "fast",
-                "threat": false,
-                "trap": false
-              },
-              {
-                "speciesId": "wimpod",
-                "attacker": 1,
-                "attackType": null,
-                "via": null,
-                "threat": false,
-                "trap": true
-              }
-            ],
-            [
-              {
-                "speciesId": "pinsir",
-                "attacker": 1,
-                "attackType": "fire",
-                "via": "fast",
-                "threat": false,
-                "trap": false
-              },
-              {
-                "speciesId": "anorith",
-                "attacker": 0,
-                "attackType": null,
-                "via": null,
-                "threat": true,
-                "trap": true
-              },
-              {
-                "speciesId": "dewpider",
-                "attacker": 0,
-                "attackType": null,
-                "via": null,
-                "threat": false,
-                "trap": true
-              }
-            ],
-            [
-              {
-                "speciesId": "scizor",
-                "attacker": 0,
-                "attackType": "fire",
-                "via": "fast",
-                "threat": false,
-                "trap": false
-              },
-              {
-                "speciesId": "scolipede",
-                "attacker": 1,
-                "attackType": "fire",
-                "via": "fast",
-                "threat": true,
-                "trap": false
-              },
-              {
-                "speciesId": "vikavolt",
-                "attacker": 0,
-                "attackType": "fire",
-                "via": "fast",
-                "threat": true,
-                "trap": false
-              }
-            ]
-          ],
-          "tier": "AA"
-        },
-        {
-          "attackers": [
-            {
               "speciesId": "darmanitan_standard",
               "variant": "shadow",
               "level": 50,
@@ -6981,6 +6875,111 @@
               }
             ]
           ],
+          "tier": "AA"
+        },
+        {
+          "attackers": [
+            {
+              "speciesId": "darmanitan_standard",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "FIRE_FANG",
+              "chargedMoves": ["OVERHEAT", "ROCK_SLIDE"]
+            },
+            {
+              "speciesId": "blacephalon",
+              "variant": "normal",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "INCINERATE",
+              "chargedMoves": ["OVERHEAT", "MIND_BLOWN"]
+            }
+          ],
+          "typicalSeconds": 28,
+          "worstSeconds": 36.5,
+          "faintChance": 0,
+          "buddyChance": 0,
+          "matchups": [
+            [
+              {
+                "speciesId": "venonat",
+                "attacker": 0,
+                "attackType": "fire",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "weedle",
+                "attacker": 0,
+                "attackType": "fire",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "wimpod",
+                "attacker": 1,
+                "attackType": null,
+                "via": null,
+                "threat": false,
+                "trap": true
+              }
+            ],
+            [
+              {
+                "speciesId": "pinsir",
+                "attacker": 1,
+                "attackType": "fire",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "anorith",
+                "attacker": 1,
+                "attackType": null,
+                "via": null,
+                "threat": true,
+                "trap": true
+              },
+              {
+                "speciesId": "dewpider",
+                "attacker": 0,
+                "attackType": "rock",
+                "via": "charged",
+                "threat": true,
+                "trap": true
+              }
+            ],
+            [
+              {
+                "speciesId": "scizor",
+                "attacker": 0,
+                "attackType": "fire",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "scolipede",
+                "attacker": 1,
+                "attackType": "fire",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              },
+              {
+                "speciesId": "vikavolt",
+                "attacker": 1,
+                "attackType": "fire",
+                "via": "fast",
+                "threat": true,
+                "trap": false
+              }
+            ]
+          ],
           "tier": "A"
         }
       ]
@@ -6999,17 +6998,17 @@
             "inventoryId": "kartana-1"
           },
           {
-            "speciesId": "rhyperior",
+            "speciesId": "blaziken",
             "variant": "shadow",
-            "level": 50,
-            "ivs": { "atk": 13, "def": 13, "hp": 10 },
-            "fastMove": "MUD_SLAP",
-            "chargedMoves": ["SURF", "SUPER_POWER"],
-            "inventoryId": "rhyperior-shadow-1"
+            "level": 43.5,
+            "ivs": { "atk": 14, "def": 4, "hp": 8 },
+            "fastMove": "COUNTER",
+            "chargedMoves": ["AURA_SPHERE", "OVERHEAT"],
+            "inventoryId": "blaziken-shadow-1"
           }
         ],
-        "typicalSeconds": 28,
-        "worstSeconds": 33.8,
+        "typicalSeconds": 28.2,
+        "worstSeconds": 34.2,
         "faintChance": 0,
         "buddyChance": 0,
         "matchups": [
@@ -7043,9 +7042,9 @@
             {
               "speciesId": "shieldon",
               "attacker": 1,
-              "attackType": "ground",
+              "attackType": "fighting",
               "via": "fast",
-              "threat": true,
+              "threat": false,
               "trap": false
             },
             {
@@ -7068,10 +7067,10 @@
           [
             {
               "speciesId": "tyrantrum",
-              "attacker": 1,
-              "attackType": "ground",
-              "via": "fast",
-              "threat": true,
+              "attacker": 0,
+              "attackType": "fighting",
+              "via": "charged",
+              "threat": false,
               "trap": false
             },
             {
@@ -7085,9 +7084,9 @@
             {
               "speciesId": "aurorus",
               "attacker": 1,
-              "attackType": "ground",
+              "attackType": "fighting",
               "via": "fast",
-              "threat": true,
+              "threat": false,
               "trap": false
             }
           ]
@@ -8676,23 +8675,23 @@
             "level": 45,
             "ivs": { "atk": 15, "def": 9, "hp": 15 },
             "fastMove": "FIRE_FANG",
-            "chargedMoves": ["OVERHEAT", "DRACO_METEOR"],
+            "chargedMoves": ["FUSION_FLARE", "OVERHEAT"],
             "inventoryId": "reshiram-shadow-1"
           },
           {
-            "speciesId": "machamp",
+            "speciesId": "blaziken",
             "variant": "shadow",
-            "level": 50,
-            "ivs": { "atk": 15, "def": 15, "hp": 15 },
+            "level": 43.5,
+            "ivs": { "atk": 14, "def": 4, "hp": 8 },
             "fastMove": "COUNTER",
-            "chargedMoves": ["ROCK_SLIDE", "CLOSE_COMBAT"],
-            "inventoryId": "machamp-shadow-1"
+            "chargedMoves": ["AURA_SPHERE", "OVERHEAT"],
+            "inventoryId": "blaziken-shadow-1"
           }
         ],
-        "typicalSeconds": 34.1,
-        "worstSeconds": 51.6,
-        "faintChance": 0.037,
-        "buddyChance": 0.003,
+        "typicalSeconds": 35.5,
+        "worstSeconds": 48.8,
+        "faintChance": 0,
+        "buddyChance": 0,
         "matchups": [
           [
             {
@@ -9950,29 +9949,29 @@
       "yours": {
         "attackers": [
           {
-            "speciesId": "kyurem_white",
-            "variant": "normal",
-            "level": 50,
-            "ivs": { "atk": 15, "def": 15, "hp": 12 },
-            "fastMove": "ICE_FANG",
-            "chargedMoves": ["ICE_BURN", "FUSION_FLARE"],
-            "inventoryId": "kyurem-white-1"
+            "speciesId": "kyogre",
+            "variant": "shadow",
+            "level": 49,
+            "ivs": { "atk": 14, "def": 9, "hp": 8 },
+            "fastMove": "WATERFALL",
+            "chargedMoves": ["ORIGIN_PULSE", "AVALANCHE"],
+            "inventoryId": "kyogre-shadow-1"
           },
           {
-            "speciesId": "machamp",
+            "speciesId": "raikou",
             "variant": "shadow",
-            "level": 50,
-            "ivs": { "atk": 15, "def": 15, "hp": 15 },
-            "fastMove": "COUNTER",
-            "chargedMoves": ["ROCK_SLIDE", "CLOSE_COMBAT"],
-            "inventoryId": "machamp-shadow-1"
+            "level": 41.5,
+            "ivs": { "atk": 12, "def": 9, "hp": 13 },
+            "fastMove": "VOLT_SWITCH",
+            "chargedMoves": ["WILD_CHARGE"],
+            "inventoryId": "raikou-shadow-1"
           }
         ],
         "attackOrder": [1, 0],
-        "typicalSeconds": 75.8,
-        "worstSeconds": 86.3,
-        "faintChance": 0.999,
-        "buddyChance": 0.182,
+        "typicalSeconds": 77.4,
+        "worstSeconds": 98.7,
+        "faintChance": 0.572,
+        "buddyChance": 0.01,
         "matchups": [
           [
             {
@@ -9980,15 +9979,15 @@
               "attacker": 0,
               "attackType": null,
               "via": null,
-              "threat": true,
+              "threat": false,
               "trap": false
             },
             {
               "speciesId": "lapras",
               "attacker": 1,
-              "attackType": "fighting",
+              "attackType": "electric",
               "via": "fast",
-              "threat": true,
+              "threat": false,
               "trap": false
             }
           ],
@@ -9996,52 +9995,52 @@
             {
               "speciesId": "poliwrath",
               "attacker": 1,
-              "attackType": null,
-              "via": null,
-              "threat": false,
+              "attackType": "electric",
+              "via": "fast",
+              "threat": true,
               "trap": false
             },
             {
               "speciesId": "gardevoir",
-              "attacker": 0,
+              "attacker": null,
               "attackType": null,
               "via": null,
               "threat": true,
-              "trap": false
+              "trap": false,
+              "soloRisk": { "attacker": 0, "faintChance": 0.625 }
             },
             {
               "speciesId": "snorlax",
               "attacker": 0,
               "attackType": null,
               "via": null,
-              "threat": true,
+              "threat": false,
               "trap": false
             }
           ],
           [
             {
               "speciesId": "gyarados",
-              "attacker": 0,
-              "attackType": null,
-              "via": null,
-              "threat": true,
+              "attacker": 1,
+              "attackType": "electric",
+              "via": "fast",
+              "threat": false,
               "trap": false
             },
             {
               "speciesId": "dragonite",
-              "attacker": null,
-              "attackType": null,
-              "via": null,
+              "attacker": 0,
+              "attackType": "ice",
+              "via": "charged",
               "threat": true,
-              "trap": false,
-              "soloRisk": { "attacker": 0, "faintChance": 0.778 }
+              "trap": false
             },
             {
               "speciesId": "snorlax",
               "attacker": 0,
               "attackType": null,
               "via": null,
-              "threat": true,
+              "threat": false,
               "trap": false
             }
           ]
@@ -10354,21 +10353,21 @@
             "level": 47.5,
             "ivs": { "atk": 5, "def": 14, "hp": 5 },
             "fastMove": "CONFUSION",
-            "chargedMoves": ["FUTURE_SIGHT", "FIRE_PUNCH"],
+            "chargedMoves": ["FUTURE_SIGHT", "FOCUS_BLAST"],
             "inventoryId": "alakazam-shadow-1"
           },
           {
-            "speciesId": "machamp",
+            "speciesId": "blaziken",
             "variant": "shadow",
-            "level": 50,
-            "ivs": { "atk": 15, "def": 15, "hp": 15 },
+            "level": 43.5,
+            "ivs": { "atk": 14, "def": 4, "hp": 8 },
             "fastMove": "COUNTER",
-            "chargedMoves": ["ROCK_SLIDE", "CLOSE_COMBAT"],
-            "inventoryId": "machamp-shadow-1"
+            "chargedMoves": ["AURA_SPHERE", "OVERHEAT"],
+            "inventoryId": "blaziken-shadow-1"
           }
         ],
-        "typicalSeconds": 30.8,
-        "worstSeconds": 40.3,
+        "typicalSeconds": 31.5,
+        "worstSeconds": 45,
         "faintChance": 0,
         "buddyChance": 0,
         "matchups": [
@@ -10388,7 +10387,7 @@
               "attacker": 1,
               "attackType": "fighting",
               "via": "fast",
-              "threat": false,
+              "threat": true,
               "trap": false
             },
             {
@@ -10406,14 +10405,14 @@
               "attacker": 1,
               "attackType": "fighting",
               "via": "fast",
-              "threat": false,
+              "threat": true,
               "trap": false
             },
             {
               "speciesId": "snorlax",
               "attacker": 0,
-              "attackType": null,
-              "via": null,
+              "attackType": "fighting",
+              "via": "charged",
               "threat": true,
               "trap": false
             }
@@ -10497,6 +10496,79 @@
         {
           "attackers": [
             {
+              "speciesId": "alakazam",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "CONFUSION",
+              "chargedMoves": ["FUTURE_SIGHT", "FOCUS_BLAST"]
+            },
+            {
+              "speciesId": "conkeldurr",
+              "variant": "shadow",
+              "level": 50,
+              "ivs": { "atk": 15, "def": 15, "hp": 15 },
+              "fastMove": "FORCE_PALM",
+              "chargedMoves": ["DYNAMIC_PUNCH", "STONE_EDGE"]
+            }
+          ],
+          "typicalSeconds": 28.4,
+          "worstSeconds": 39.8,
+          "faintChance": 0,
+          "buddyChance": 0,
+          "matchups": [
+            [
+              {
+                "speciesId": "bellsprout",
+                "attacker": 0,
+                "attackType": "psychic",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "raticate",
+                "attacker": 1,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "weepinbell",
+                "attacker": 0,
+                "attackType": "psychic",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              }
+            ],
+            [
+              {
+                "speciesId": "raticate",
+                "attacker": 1,
+                "attackType": "fighting",
+                "via": "fast",
+                "threat": false,
+                "trap": false
+              },
+              {
+                "speciesId": "snorlax",
+                "attacker": 0,
+                "attackType": "fighting",
+                "via": "charged",
+                "threat": true,
+                "trap": false
+              }
+            ]
+          ],
+          "tier": "AA"
+        },
+        {
+          "attackers": [
+            {
               "speciesId": "darmanitan_standard",
               "variant": "shadow",
               "level": 50,
@@ -10565,80 +10637,6 @@
               }
             ]
           ],
-          "tier": "AA"
-        },
-        {
-          "attackers": [
-            {
-              "speciesId": "darmanitan_standard",
-              "variant": "shadow",
-              "level": 50,
-              "ivs": { "atk": 15, "def": 15, "hp": 15 },
-              "fastMove": "FIRE_FANG",
-              "chargedMoves": ["OVERHEAT", "FOCUS_BLAST"]
-            },
-            {
-              "speciesId": "conkeldurr",
-              "variant": "shadow",
-              "level": 50,
-              "ivs": { "atk": 15, "def": 15, "hp": 15 },
-              "fastMove": "FORCE_PALM",
-              "chargedMoves": ["DYNAMIC_PUNCH", "STONE_EDGE"]
-            }
-          ],
-          "typicalSeconds": 30.2,
-          "worstSeconds": 39.8,
-          "faintChance": 0,
-          "buddyChance": 0,
-          "matchups": [
-            [
-              {
-                "speciesId": "bellsprout",
-                "attacker": 0,
-                "attackType": "fire",
-                "via": "fast",
-                "threat": false,
-                "trap": false
-              }
-            ],
-            [
-              {
-                "speciesId": "raticate",
-                "attacker": 1,
-                "attackType": "fighting",
-                "via": "fast",
-                "threat": false,
-                "trap": false
-              },
-              {
-                "speciesId": "weepinbell",
-                "attacker": 0,
-                "attackType": "fire",
-                "via": "fast",
-                "threat": false,
-                "trap": false
-              }
-            ],
-            [
-              {
-                "speciesId": "raticate",
-                "attacker": 1,
-                "attackType": "fighting",
-                "via": "fast",
-                "threat": false,
-                "trap": false
-              },
-              {
-                "speciesId": "snorlax",
-                "attacker": null,
-                "attackType": null,
-                "via": null,
-                "threat": true,
-                "trap": false,
-                "soloRisk": { "attacker": 1, "faintChance": 0.524 }
-              }
-            ]
-          ],
           "tier": "A"
         }
       ]
@@ -10648,8 +10646,8 @@
     {
       "inventoryId": "reshiram-shadow-1",
       "fastMove": "FIRE_FANG",
-      "chargedMoves": ["OVERHEAT", "DRACO_METEOR"],
-      "rocketIds": ["sierra", "electric-type-female-grunt", "grass-type-male-grunt", "bug-type-male-grunt", "steel-type-male-grunt"]
+      "chargedMoves": ["FUSION_FLARE", "OVERHEAT"],
+      "rocketIds": ["electric-type-female-grunt", "bug-type-male-grunt", "steel-type-male-grunt"]
     },
     {
       "inventoryId": "annihilape-1",
@@ -10671,9 +10669,9 @@
     },
     {
       "inventoryId": "hydreigon-shadow-1",
-      "fastMove": "BITE",
-      "chargedMoves": ["BRUTAL_SWING", "FLY"],
-      "rocketIds": []
+      "fastMove": "DRAGON_BREATH",
+      "chargedMoves": ["BRUTAL_SWING", "DRAGON_PULSE"],
+      "rocketIds": ["cliff"]
     },
     {
       "inventoryId": "chandelure-shadow-1",
@@ -10695,15 +10693,15 @@
     },
     {
       "inventoryId": "raikou-shadow-1",
-      "fastMove": "THUNDER_SHOCK",
+      "fastMove": "VOLT_SWITCH",
       "chargedMoves": ["WILD_CHARGE"],
-      "rocketIds": []
+      "rocketIds": ["female-grunt"]
     },
     {
       "inventoryId": "gardevoir-shadow-1",
-      "fastMove": "CONFUSION",
+      "fastMove": "CHARM",
       "chargedMoves": ["DAZZLING_GLEAM", "TRIPLE_AXEL"],
-      "rocketIds": ["cliff"]
+      "rocketIds": ["giovanni"]
     },
     {
       "inventoryId": "darkrai-shadow-1",
@@ -10733,7 +10731,7 @@
       "inventoryId": "darmanitan-standard-shadow-1",
       "fastMove": "FIRE_FANG",
       "chargedMoves": ["OVERHEAT", "ROCK_SLIDE"],
-      "rocketIds": ["bug-type-male-grunt"]
+      "rocketIds": []
     },
     {
       "inventoryId": "xurkitree-1",
@@ -10745,19 +10743,19 @@
       "inventoryId": "excadrill-shadow-1",
       "fastMove": "MUD_SLAP",
       "chargedMoves": ["DRILL_RUN", "ROCK_SLIDE"],
-      "rocketIds": ["giovanni", "arlo", "electric-type-female-grunt"]
+      "rocketIds": ["arlo", "electric-type-female-grunt"]
     },
     {
       "inventoryId": "machamp-shadow-1",
       "fastMove": "COUNTER",
       "chargedMoves": ["ROCK_SLIDE", "CLOSE_COMBAT"],
-      "rocketIds": ["normal-type-male-grunt", "dark-type-female-grunt", "steel-type-male-grunt", "female-grunt", "decoy-female-grunt"]
+      "rocketIds": ["normal-type-male-grunt", "dark-type-female-grunt"]
     },
     {
       "inventoryId": "vikavolt-shadow-1",
       "fastMove": "BUG_BITE",
       "chargedMoves": ["X_SCISSOR", "FLY"],
-      "rocketIds": ["psychic-type-male-grunt", "dark-type-female-grunt"]
+      "rocketIds": ["cliff", "grass-type-male-grunt", "psychic-type-male-grunt", "dark-type-female-grunt"]
     },
     {
       "inventoryId": "dragapult-1",
@@ -10769,7 +10767,7 @@
       "inventoryId": "kyogre-shadow-1",
       "fastMove": "WATERFALL",
       "chargedMoves": ["ORIGIN_PULSE", "AVALANCHE"],
-      "rocketIds": ["cliff", "fire-type-female-grunt", "ground-type-male-grunt"]
+      "rocketIds": ["cliff", "fire-type-female-grunt", "ground-type-male-grunt", "female-grunt"]
     },
     {
       "inventoryId": "terrakion-1",
@@ -10797,9 +10795,9 @@
     },
     {
       "inventoryId": "rhyperior-shadow-1",
-      "fastMove": "MUD_SLAP",
-      "chargedMoves": ["SURF", "SUPER_POWER"],
-      "rocketIds": ["rock-type-male-grunt"]
+      "fastMove": "SMACK_DOWN",
+      "chargedMoves": ["BREAKING_SWIPE", "ROCK_WRECKER"],
+      "rocketIds": []
     },
     {
       "inventoryId": "blacephalon-1",
@@ -10811,13 +10809,13 @@
       "inventoryId": "kyurem-white-1",
       "fastMove": "ICE_FANG",
       "chargedMoves": ["ICE_BURN", "FUSION_FLARE"],
-      "rocketIds": ["arlo", "sierra", "grass-type-male-grunt", "ground-type-male-grunt", "flying-type-female-grunt", "dragon-type-female-grunt", "female-grunt"]
+      "rocketIds": ["arlo", "sierra", "grass-type-male-grunt", "ground-type-male-grunt", "flying-type-female-grunt", "dragon-type-female-grunt"]
     },
     {
       "inventoryId": "reshiram-1",
       "fastMove": "FIRE_FANG",
       "chargedMoves": ["FUSION_FLARE"],
-      "rocketIds": []
+      "rocketIds": ["bug-type-male-grunt"]
     },
     {
       "inventoryId": "hoopa-unbound-1",
@@ -10828,8 +10826,8 @@
     {
       "inventoryId": "blaziken-shadow-1",
       "fastMove": "COUNTER",
-      "chargedMoves": ["AURA_SPHERE", "BLAZE_KICK"],
-      "rocketIds": ["cliff"]
+      "chargedMoves": ["AURA_SPHERE", "OVERHEAT"],
+      "rocketIds": ["sierra", "rock-type-male-grunt", "steel-type-male-grunt", "decoy-female-grunt"]
     },
     {
       "inventoryId": "staraptor-shadow-1",
@@ -10858,7 +10856,7 @@
     {
       "inventoryId": "alakazam-shadow-1",
       "fastMove": "CONFUSION",
-      "chargedMoves": ["FUTURE_SIGHT", "FIRE_PUNCH"],
+      "chargedMoves": ["FUTURE_SIGHT", "FOCUS_BLAST"],
       "rocketIds": ["poison-type-female-grunt", "decoy-female-grunt"]
     },
     {

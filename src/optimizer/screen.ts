@@ -126,13 +126,13 @@ export function screenBuild(ctx: EngineContext, build: Build, defenders: readonl
   });
 
   const k = Math.min(build.chargedCount, chargeds.length);
+  const indices = chargeds.map((_, i) => i);
+  const required = (build.requiredChargedMoves ?? []).map((move) => build.chargedMoves.indexOf(move));
+  const sets = [...choose(indices, k)].filter((set) => required.every((index) => set.includes(index)));
   const out: Screened[] = [];
   fasts.forEach((f, fi) => {
     let best: Screened | undefined;
-    for (const set of choose(
-      chargeds.map((_, i) => i),
-      k,
-    )) {
+    for (const set of sets) {
       let score = 0;
       const perDefender = defenders.map(({ weight }, di) => {
         let c = cost[fi]![chargeds.length]![di]!;
@@ -167,7 +167,7 @@ export function screenShieldLeads(ctx: EngineContext, rocket: RocketSpec, screen
       }, 0);
       const charged = option.moveset.charged.includes(bait.id)
         ? option.moveset.charged
-        : [bait.id, ...option.moveset.charged].slice(0, build.chargedCount);
+        : [...new Set([bait.id, ...(build.requiredChargedMoves ?? []), ...option.moveset.charged])].slice(0, build.chargedCount);
       return { ...option, moveset: { fast: fast.id, charged }, score: turns * ctx.rules.turnSeconds + 25 * hpLoss };
     });
   }).sort((a, b) => a.score - b.score);

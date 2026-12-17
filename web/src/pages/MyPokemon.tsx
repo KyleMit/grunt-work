@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
-import { MonIcon } from '../components/art.tsx';
+import { MonIcon, monName } from '../components/art.tsx';
 import { MoveList } from '../components/RocketCard.tsx';
 import { SearchButton, SearchPanel } from '../components/chrome.tsx';
 import { data, rocketById } from '../data.ts';
-import { memberMoves, ownedRows, type OwnedRow } from '../model.ts';
+import { memberMoves, missingPokemon, ownedRows, type OwnedRow } from '../model.ts';
 import { useProfile } from '../profile.tsx';
 
 const FILTERS: Record<string, (r: OwnedRow) => boolean> = {
@@ -16,6 +16,7 @@ const FILTERS: Record<string, (r: OwnedRow) => boolean> = {
 export function MyPokemon() {
   const { results } = useProfile();
   const rows = useMemo(() => ownedRows(data, results), [results]);
+  const missing = useMemo(() => missingPokemon(data, results), [results]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('All');
@@ -46,6 +47,23 @@ export function MyPokemon() {
         )}
       </header>
       <main className="owned-list">
+        {missing.length > 0 && (
+          <details className="missing-pokemon">
+            <summary>Top {missing.length} missing from inventory</summary>
+            <p>Each Rocket counts once across its ideal team tiers.</p>
+            <ol className="missing-pokemon__list">
+              {missing.map(({ speciesId, variant, rockets }) => (
+                <li key={`${speciesId}:${variant}`}>
+                  <div className="missing-pokemon__row">
+                    <MonIcon speciesId={speciesId} variant={variant} size={32} decorative />
+                    <span>{monName(speciesId, variant)}</span>
+                    <span className="missing-pokemon__count">{rockets} {rockets === 1 ? 'Rocket' : 'Rockets'}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
         {shown.map((r) => (
           <OwnedCard key={r.owned.id} row={r} />
         ))}

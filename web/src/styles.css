@@ -909,6 +909,41 @@ h2 {
   flex-direction: column;
   gap: 8px;
 }
+.missing-pokemon {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+.missing-pokemon summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+.missing-pokemon p {
+  margin: 8px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.missing-pokemon__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  column-gap: 32px;
+  margin: 0;
+  padding-left: 26px;
+}
+.missing-pokemon__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 13px;
+}
+.missing-pokemon__count {
+  margin-left: auto;
+  color: var(--muted);
+  white-space: nowrap;
+}
 .owned {
   display: flex;
   gap: 12px;

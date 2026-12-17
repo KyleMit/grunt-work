@@ -11,7 +11,7 @@ import { weaknesses } from '../src/data/type-chart.ts';
 import { expectedAssetFiles, listResultsFiles, missingAssetFiles, neededSpecies } from '../src/site/assets.ts';
 import { buildSiteData, resolveResultsFile } from '../src/site/site-data.ts';
 import type { SiteAttacker, SiteMatchup, SiteRocket, SiteTeam } from '../src/site/types.ts';
-import { memberMoves, orderedAttackers, ownedRows, searchText, teamOptions, weaknessGrid } from '../web/src/model.ts';
+import { memberMoves, missingPokemon, orderedAttackers, ownedRows, searchText, teamOptions, weaknessGrid } from '../web/src/model.ts';
 
 const m = loadMechanics().damage;
 const loadSample = () => ResultsFileSchema.parse(JSON.parse(readFileSync(paths.sampleResults, 'utf8')));
@@ -172,6 +172,49 @@ describe('site data', () => {
     expect(machamp.teams).toBe(2);
     expect(rows.find((r) => r.owned.id === 'metagross-shadow-1')!.tags.map((t) => t.text)).toContain('Needs TM');
     expect(rows.find((r) => r.owned.id === 'garchomp-shadow-1')!.tags.map((t) => t.text)).toEqual(['Unused', 'No 2nd move']);
+  });
+
+  it('deduplicates ideal tiers per Rocket and distinguishes unlisted Shadow forms', () => {
+    const team = results.rockets.cliff!.ideal[0]!;
+    const make = (tier: 'S' | 'AA' | 'A', speciesId: string, variant: 'normal' | 'shadow') => ({
+      ...team,
+      tier,
+      attackers: [{ ...team.attackers[0]!, speciesId, variant }],
+    });
+    const ranked = missingPokemon({
+      species: data.species,
+      inventory: [{ ...data.inventory[0]!, speciesId: 'mewtwo', variant: 'normal' }],
+    }, {
+      ...results,
+      sample: false,
+      rockets: {
+        cliff: { rocketId: 'cliff', yours: null, ideal: [make('S', 'mewtwo', 'shadow'), make('AA', 'mewtwo', 'shadow'), make('A', 'mewtwo', 'normal')] },
+        sierra: { rocketId: 'sierra', yours: null, ideal: [make('S', 'kartana', 'normal'), make('AA', 'mewtwo', 'shadow')] },
+      },
+    });
+    expect(ranked.map(({ speciesId, variant, rockets, topTierRockets }) => [speciesId, variant, rockets, topTierRockets])).toEqual([
+      ['mewtwo', 'shadow', 2, 1],
+      ['kartana', 'normal', 1, 1],
+    ]);
+  });
+
+  it('hides saved advice that would replace a protected move and keeps the ideal teams', () => {
+    const sample = loadSample();
+    const cliff = sample.rockets.find((r) => r.rocketId === 'cliff')!;
+    const metagross = cliff.yours!.attackers.find((a) => a.inventoryId === 'metagross-shadow-1')!;
+    metagross.chargedMoves = ['EARTHQUAKE', 'PSYCHIC'];
+    sample.inventory.find((a) => a.inventoryId === 'metagross-shadow-1')!.chargedMoves = metagross.chargedMoves;
+    const file = join(tempResultsDir(), 'budget.json');
+    writeFileSync(file, JSON.stringify(sample));
+
+    const filtered = buildSiteData({ lineupSeason, inventoryFile, resultsFiles: { budget: file } });
+    const profile = filtered.profiles[0]!;
+    expect(profile.rockets.cliff).toMatchObject({ yours: null, ideal: cliff.ideal });
+    expect(profile.stale).toEqual(expect.arrayContaining([expect.stringContaining('protected moves')]));
+    expect(ownedRows(filtered, profile).find((row) => row.owned.id === 'metagross-shadow-1')).toMatchObject({
+      seasonMoves: null,
+      tags: expect.arrayContaining([{ tone: 'info', text: 'Protected move' }]),
+    });
   });
 
   it('only uses assignments to visible Yours teams for team counts and TM advice', () => {

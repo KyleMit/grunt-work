@@ -14,7 +14,7 @@ import { DEFAULT_RISK, teamScore } from '../src/optimizer/objective.ts';
 import { WorkerPool, type Solver } from '../src/optimizer/pool.ts';
 import { lineups, segmentTable, teamProxy } from '../src/optimizer/proxy.ts';
 import { matchups, teamResult } from '../src/optimizer/report.ts';
-import { rocketDefenders, screenBuild } from '../src/optimizer/screen.ts';
+import { rocketDefenders, screenBuild, screenShieldLeads } from '../src/optimizer/screen.ts';
 import { DEFAULT_LIMITS, Optimizer, tiers } from '../src/optimizer/search.ts';
 import type { SolveJob, SolvedTeam } from '../src/optimizer/solve.ts';
 
@@ -82,7 +82,7 @@ describe('candidate builds', () => {
     expect(build('mewtwo:shadow').fastMoves).not.toContain('COUNTER');
   });
 
-  it('offers regular TMs and known special moves, preserving unlocks and locked movesets', () => {
+  it('preserves learned exclusive moves, charged slots, and locked movesets', () => {
     const kyurem: OwnedPokemon = {
       ...machamp,
       id: 'kyurem-white-1',
@@ -102,15 +102,43 @@ describe('candidate builds', () => {
     };
     const builds = ownedBuilds(ctx, inventory);
     const [legacy, regularKyurem, regularMachamp, elite, locked] = builds;
-    expect(legacy!.chargedMoves).toEqual(expect.arrayContaining(['ICE_BURN', 'BLIZZARD']));
+    expect(legacy!.chargedMoves).toEqual(['ICE_BURN']);
     expect(regularKyurem!.chargedMoves).not.toContain('ICE_BURN');
     expect(regularMachamp!.fastMoves).toContain('BULLET_PUNCH');
     expect(regularMachamp!.fastMoves).not.toContain('KARATE_CHOP');
     expect(regularMachamp!.chargedMoves).not.toContain('PAYBACK');
-    expect(elite!.fastMoves).toEqual(expect.arrayContaining(['KARATE_CHOP', 'COUNTER']));
-    expect(elite!.chargedMoves).toEqual(expect.arrayContaining(['PAYBACK', 'CROSS_CHOP']));
+    expect(elite!.fastMoves).toEqual(['KARATE_CHOP']);
+    expect(elite!.chargedMoves).toEqual(['PAYBACK']);
     expect(builds.map((entry) => entry.chargedCount)).toEqual([1, 1, 2, 1, 2]);
     expect(locked).toMatchObject({ fastMoves: ['COUNTER'], chargedMoves: ['CROSS_CHOP', 'ROCK_SLIDE'] });
+  });
+
+  it('keeps protected charged moves when screening damage and shield bait', () => {
+    const spec = buildRocket(ctx, findRocket('sierra'));
+    const builds = ownedBuilds(ctx, {
+      version: 1,
+      pokemon: [
+        { ...machamp, fastMove: 'KARATE_CHOP', chargedMoves: ['PAYBACK', 'ROCK_SLIDE'] },
+        { ...machamp, id: 'mewtwo-1', speciesId: 'mewtwo', fastMove: 'CONFUSION', chargedMoves: ['PSYSTRIKE', 'SHADOW_BALL'] },
+      ],
+    });
+    const screened = builds.map((entry) => screenBuild(ctx, entry, rocketDefenders(spec)));
+    for (const stage of [screened.flat(), screenShieldLeads(ctx, spec, screened)]) {
+      expect(stage.filter((entry) => entry.build.speciesId === 'machamp')).toHaveLength(1);
+      expect(stage.filter((entry) => entry.build.speciesId === 'mewtwo').length).toBeGreaterThan(0);
+      for (const entry of stage) {
+        const moves = entry.moveset.charged;
+        expect(moves).toHaveLength(2);
+        if (entry.build.speciesId === 'machamp') {
+          expect(entry.moveset.fast).toBe('KARATE_CHOP');
+          expect(moves).toContain('PAYBACK');
+          expect(moves).not.toContain('STONE_EDGE');
+        } else {
+          expect(moves).toEqual(['PSYSTRIKE', 'SHADOW_BALL']);
+        }
+      }
+    }
+    expect(() => lockBuild(builds[0]!, { fast: 'KARATE_CHOP', charged: ['CROSS_CHOP', 'ROCK_SLIDE'] })).toThrow('Unavailable moveset');
   });
 
   it('locks a build without changing its identity or original move pools', () => {

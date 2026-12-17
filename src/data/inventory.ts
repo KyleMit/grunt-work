@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
 import { cpmForLevel } from './cpm.ts';
-import { indexGamemaster, type Gamemaster } from './gamemaster.ts';
+import { indexGamemaster, type Gamemaster, type GmPokemon } from './gamemaster.ts';
 import { paths } from './paths.ts';
 
 /**
@@ -65,6 +65,19 @@ export function loadInventory(file = path.join(paths.inventoryDir, 'mine.json'))
 export function gamemasterIdFor(p: Pick<OwnedPokemon, 'speciesId' | 'variant'>, knownIds: ReadonlySet<string>) {
   const shadowId = `${p.speciesId}_shadow`;
   return p.variant === 'shadow' && knownIds.has(shadowId) ? shadowId : p.speciesId;
+}
+
+export function exclusiveMoves(entry: Pick<GmPokemon, 'eliteMoves' | 'legacyMoves'> | undefined): Set<string> {
+  return new Set([...(entry?.eliteMoves ?? []), ...(entry?.legacyMoves ?? [])]);
+}
+
+type CurrentMoves = { fastMove: string; chargedMoves: readonly string[] };
+
+export function retainsExclusiveMoves(current: CurrentMoves, suggested: CurrentMoves, exclusive: ReadonlySet<string>): boolean {
+  return (
+    (!exclusive.has(current.fastMove) || suggested.fastMove === current.fastMove) &&
+    current.chargedMoves.every((move) => !exclusive.has(move) || suggested.chargedMoves.includes(move))
+  );
 }
 
 export function computeCp(baseStats: { atk: number; def: number; hp: number }, ivs: OwnedPokemon['ivs'], level: number) {

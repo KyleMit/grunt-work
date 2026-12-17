@@ -60,6 +60,8 @@ export interface SiteOwned {
   cp?: number;
   fastMove: string;
   chargedMoves: string[];
+  /** Currently equipped moves that require an Elite TM or cannot be relearned with a regular TM. */
+  protectedMoves?: string[];
   nickname?: string;
   notes?: string;
 }
